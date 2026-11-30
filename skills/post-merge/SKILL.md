@@ -60,7 +60,7 @@ One draft per ticket — `draft-reply` posts a private note or returns the unpos
 
 ### 8. Clear the Workspace
 
-Identify the isolated workspace created for this PR via `workspace-isolation.md`. No match → report `none found`; ambiguous match → leave workspaces intact and report the gap. Verify that removal preserves local-only commits, modified files, untracked or ignored data, and any other content that cannot be recovered. If recovery is verified, run the documented removal without another approval and verify the result. If removal would irreversibly discard data, describe the exact operation and workspace path and obtain specific confirmation before running it. If you cannot establish the effects, leave the workspace intact and report why.
+Identify the isolated workspace created for this PR via `workspace-isolation.md`. No match → report `none found`; ambiguous match → leave workspaces intact and report the gap. Verify that removal preserves local-only commits, modified files, untracked or ignored data, and any other content that cannot be recovered. Diverging commits count as local-only only when they are not contained in the merged PR or default branch — check merge state (`git cherry`, `git branch --merged`, or the PR merge commit) before classifying divergence as data loss; squash-merged commits count as shipped. If recovery is verified, run the documented removal without another approval and verify the result. If removal would irreversibly discard data, describe the exact operation and workspace path and obtain specific confirmation before running it. If you cannot establish the effects, leave the workspace intact and report why.
 
 ### 9. Report
 
