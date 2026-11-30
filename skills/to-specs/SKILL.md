@@ -65,7 +65,7 @@ Only two outcomes: sync or revise — never offer to apply/implement/execute; us
 
 10. **Sync Ticket**: sync via the issue tracker sync tool (`issue-trackers.md`); the synced spec joins the in-session ticket context for downstream reuse. Final output: the ticket URL.
 - `title`: `<spec-title>`; `description`: `<spec-description>` (Destination/Problem/Solution and optional Notes — no items, no patch code).
-- `checklists`: JSON array matching `{name, items: [{name, completed}]}`; submit only the Implementation checklist:
+- `checklists`: JSON array matching `{name, items: [{name, completed}]}`; the sync replaces the ticket's checklists — submit only the Implementation checklist, superseding any legacy Validation checklist:
   - `{"name": "Implementation", "items": [{"name": "<requirement-item-encoded>", "completed": false}, ...]}`
   - `<requirement-item-encoded>`: `S1: <outcome> - <verified targets when useful>` (no `patch` code — checklists are short tracking items).
   - Verify the `checklists` schema against the sync tool's source before calling.
