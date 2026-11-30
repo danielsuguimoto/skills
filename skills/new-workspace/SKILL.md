@@ -65,6 +65,6 @@ All downstream work happens inside the workspace:
 |-----------|--------|
 | Already inside an isolated workspace | Reuse the verified workspace without comparing its HEAD to the default base. If targeting a PR, require a clean worktree and index before the common PR checkout and trust gate. Run `<downstream>` in place only after any required PR checkout succeeds |
 | PR fails to load (missing, auth) | Tell the user; ask whether to proceed on the default branch or stop — a PR-targeting `<downstream>` will retry the PR on its own |
-| No downstream request, or context-only input | Standalone mode: set up, report path, stop — the resolved ticket names the workspace only; subsequent instructions run inside the workspace |
+| No downstream request, or context-only input | Standalone mode: set up, report path, stop — a resolved target informs setup only; subsequent instructions run inside the workspace |
 | Workspace creation fails (sandbox/permissions) | Tell the user and stop; run `<downstream>` in place only on an explicit user choice — no default fallback |
 | `<downstream>` names an unknown skill | Set up, report, treat the text as a plain task |
