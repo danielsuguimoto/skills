@@ -49,7 +49,7 @@ Record facts from already loaded context:
 - **Supporting check:** ID, tested-state ID, mapped assertion or risk, command or entry point, prerequisites, result/status, and evidence references or blocker/proof gap.
 - **Assertion:** expected and observed behavior, supported behavioral finding, and evidence references. Keep behavioral findings separate from capture completeness. Record unverified assertions as unverified, not passed or failed.
 - **Evidence:** type, tested-state ID, action driver and observation supplier/verifier, supported assertions or checks, observed fact and proof limit, and relative artifact link or inline observation. Types include screenshot, command/test output, query plus result, blocking error, user observation, and agent observation.
-- **Exceptions:** blocker prerequisite, attempted paths, known untried alternatives, and unblock path; deferred source/reason and user approval; proof-gap assertion or check, missing capture, and error/limitation. Preserve earlier contradictory observations from permitted repeats. Record failure attribution under [Step 7](SKILL.md#7-exercise-or-guide-the-change).
+- **Exceptions:** blocker prerequisite, attempted paths, known untried alternatives, and unblock path; deferred source/reason and user approval; proof-gap assertion or check, missing capture, collection attempts, and error/limitation. Preserve earlier contradictory observations from permitted repeats. Record failure attribution under [Step 7](SKILL.md#7-exercise-or-guide-the-change).
 - **Boundaries:** unloaded defining tickets, missing implementation, premise drift, missing or unmet project testing requirements, untested scope, focused automated coverage, and sandbox/substitute limits. Distinguish user observations from agent execution.
 
 Display screenshots beside or immediately below their assertions using captioned figures, useful alt text, and links to the original image. Other assertions link directly to the image rather than embedding it again. Keep headings, observed mismatches, and evidence references visible; reserve native disclosure blocks for long steps or output. Show relevant escaped command/query excerpts and link longer sanitized captures when needed. Place check-only evidence in shared evidence and link the capture or describe the inline observation from the check entry. Apply [Step 7](SKILL.md#7-exercise-or-guide-the-change) to persistence claims.
@@ -66,9 +66,9 @@ For agent-driven UI scenarios, capture the visible result of each distinct visua
 
 For user-driven tests, preserve [user-driven.md](user-driven.md)'s observation and screenshot-request rules. Organize supplied images here.
 
-If a required agent-driven capture cannot be saved, preserve any behavioral finding supported by other recorded evidence and flag a proof gap against the affected assertion. Record the missing capture and error/limitation as text, not a broken image or nonexistent link. Without supporting evidence, leave the behavior unverified and apply the main workflow's blocker/defer rules. Step 8 determines the overall verdict; screenshot failure is not an application failure.
+If a required agent-driven capture cannot be saved, retry it and collect another suitable evidence type while the state remains available. Preserve any behavioral finding supported by other recorded evidence and flag a `<proof-gap>` against the affected assertion only after concrete collection attempts fail or the state cannot be reproduced. Record the missing capture, collection attempts, and error/limitation as text, not a broken image or nonexistent link. Without supporting evidence, keep the item pending under the main workflow while an authorized collection path remains; otherwise leave the behavior unverified and apply its blocker/defer rules. Step 8 determines the overall verdict; screenshot failure is not an application failure.
 
-**Done when:** each recorded assertion has appropriate proof, an explicit blocker/defer reason, or a disclosed capture gap; reused captures prove the assertions that reference them.
+**Done when:** each recorded assertion has appropriate proof, an explicit blocker/defer reason, or a disclosed `<proof-gap>`; reused captures prove the assertions that reference them.
 
 ## 5. Reconcile and deliver
 
@@ -84,7 +84,7 @@ Render the results reconciled in Step 7:
 Record the finish time, then write the report from the reconciled results to a staged `index.staged.html` in the report directory — the same directory, so relative links validate against the final base. Each delivery uses a fresh staged file. A Step 9 continuation repeats this cycle after new evidence and replaces the prior report only through validation and rename. Validate the staged artifact without reopening test scope:
 
 - Index rows, sections, assertions, supporting-check entries, evidence captions, tested-state references, and counts agree with the plan and results.
-- Each saved artifact has a report reference. Relative file links resolve to nonempty intended files inside the package; anchor references resolve to unique IDs. Missing required captures are explicit proof gaps, never broken links.
+- Each saved artifact has a report reference. Relative file links resolve to nonempty intended files inside the package; anchor references resolve to unique IDs. Missing required captures are explicit `<proof-gap>` entries with collection attempts, never broken links.
 - The report has no leftover slots, example QA claims, duplicated captures, raw untrusted markup, scripts, or remote dependencies. Moving the package preserves its artifact links.
 - Findings and boundaries match what the evidence proves, including provenance, missing captures, and unresolved scope.
 
