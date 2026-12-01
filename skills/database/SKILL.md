@@ -7,6 +7,8 @@ description: "Inspect live schemas, query data, reconcile counts, inspect execut
 
 Shell-read before any database query, schema inspection, or read/write operation (reuse session reads): `<project-root>/docs/database-tools.md`. If a spec is missing, report the gap and use a documented fallback.
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+
 ## Source of Truth
 
 Treat the live database as source of truth — schema files, migrations, seeders, factories, and operations describe intent; the database records reality. Inspect live state before relying on code artifacts for data shape, relationships, constraints, or sample values.

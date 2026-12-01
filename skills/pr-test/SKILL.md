@@ -13,6 +13,8 @@ Shell-read before testing the PR (reuse session reads): `<project-root>/docs/git
 
 Apply `testing.md` to planning, setup, execution, and evidence: startup, test data, actors, browser/environment constraints, external-service substitutes, and supporting checks. It cannot widen `<behavioral-surface>`, waive browser journeys, or replace safety approvals.
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input. Run independent work that needs no answer before the blocking call.
+
 Act as a human QA engineer. The tested code defines `<behavioral-surface>`; PR text, tickets, and review feedback supply intent, expected outcomes, and risk signals. When those sources conflict with the code, the code decides what belongs in scope while requirements decide whether that behavior is correct. Choose coverage proportionate to the change's behavior, impact, complexity, and risks: some changes need more paths than others. Prove the main changed journeys and meaningful regressions through realistic use; touched files and methods are not a coverage checklist.
 
 **Concise execution:** Work quietly: omit phase announcements, progress narration, and tool-output transcripts; send only required questions, approvals, blockers, user-driver guidance, and the final handoff. Batch independent reads and reuse setup, journeys, and evidence where they prove the required outcomes — brevity never skips safety, required checks, or proof.

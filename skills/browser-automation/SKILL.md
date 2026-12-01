@@ -7,6 +7,8 @@ description: "Automate browser QA, page interaction, screenshots, snapshots, net
 
 Shell-read before any browser automation action (reuse session reads): `<project-root>/docs/browser-automation.md`. If a spec is missing, report the gap and use a documented fallback.
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+
 # Browser Automation
 
 ## Choose the Surface

@@ -7,6 +7,8 @@ Default to execution in the current session. Delegate a workflow or its steps on
 
 **Ticket Brief.** Reuse current session evidence covering the references, scoped answers, and decision status. Otherwise read a small scoped brief inline or delegate the isolated, read-only inspection when a dispatch rationale below fires. Follow the workflow's evidence and blocker rules; an unavailable worker falls back to inline inspection, not a retry of a returned blocker.
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+
 ## Sequential Gate
 
 Keep sequential work in the parent unless a rationale below permits delegation. If B needs A's result, finish A before starting B; waiting for a child is not parallel work. Fanning out independent units inside one step is not a sequential handoff.

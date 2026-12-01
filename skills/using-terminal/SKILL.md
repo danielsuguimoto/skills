@@ -7,6 +7,8 @@ description: "Required before shell commands; apply wrapper and output limits."
 
 Shell-read before running terminal/shell commands (reuse session reads): `<project-root>/docs/terminal-wrappers.md`, `<project-root>/docs/terminal-tools.md`, `<project-root>/docs/container-clis.md` (only before a container command). If a spec is missing, report the gap and use a documented fallback.
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+
 ## Wrapper
 
 Follow `terminal-wrappers.md` for which commands to wrap. Use the matching subcommand or the raw proxy. Without a configured wrapper, run raw commands. Run raw for byte-exact output, interactive tools, commands already inside a proxy, and project or user exceptions.

@@ -7,6 +7,8 @@ description: "Use a configured container CLI for lifecycle, exec, logs, scripts,
 
 Shell-read before running any container CLI command (reuse session reads): `<project-root>/docs/container-clis.md`. If a spec is missing, report the gap and use a documented fallback.
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+
 ## Before Running a Container CLI Command
 
 - When the command requires project config, confirm the file named in the spec exists. If missing, stop and ask.

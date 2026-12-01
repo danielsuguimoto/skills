@@ -11,6 +11,8 @@ An explicit shipping request authorizes branch creation, commit, push, and PR cr
 
 Shell-read before shipping end-to-end (reuse session reads): `<project-root>/docs/git-hosts.md`. Missing spec or operation → report the gap; use available standard Git and host interfaces, or stop if unavailable.
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+
 ## Operations
 
 | Operation | Tool | CLI fallback |

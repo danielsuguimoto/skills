@@ -9,6 +9,8 @@ Shell-read **before** creating the workspace; may be gitignored and absent from 
 
 Companion skill: isolate first, then run whatever came next.
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+
 ## 1. Parse the Invocation
 
 Everything after `new-workspace` is downstream input:

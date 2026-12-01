@@ -7,6 +7,8 @@ description: "Fix PR review feedback, reply to reviews, or resolve addressed thr
 
 Shell-read before fixing PR review feedback (reuse session reads): `<project-root>/docs/git-hosts.md`. If a spec is missing, report the gap and use a documented fallback.
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+
 ### 1. Interpret Arguments
 `auto` → `<execution-mode>` = `auto`; extra guidance → `<additional-context>`; otherwise → `review`. Resolve `<pr-ref>` from the explicit PR number/URL, else the unambiguous PR targeted by the session's current work. Missing or ambiguous → ask; never pick an unrelated PR. Load current PR state even when its reference came from the session.
 
@@ -40,10 +42,10 @@ Critical first, existing patterns, `<active-branch>`, focused minimal changes �
 ### 8. Validate Changes
 Run checks appropriate to the changed behavior and risk, batching shared lint and tests once after the fixes. For a non-behavioral change, use a proportional check rather than running unrelated tests. Confirm fixes and proposed or existing evidence-backed replies address their feedback. For code-dependent replies or resolutions, verify evidence against `<pr-head-commit>` when no push is planned, or the exact tree to be pushed; record any ahead commits required to publish it → `<validation-results>`, `<validation-passing>` (`yes`/`no`).
 
-### 9. Approve the Batch (`review` mode)
-Stop on failed validation. Identify threads that will be fully addressed by a verified fix or a proposed or existing evidence-backed reply, including threads needing no code changes; list those that will meet Step 13's criteria after any proposed push and replies succeed. If no fixes, replies, or resolutions are planned, report and stop. In `auto` mode, the explicit `auto` argument authorizes the batch without this question, including any scope expansion approved in Step 5. Otherwise show the PR, one line per fix, file count, validation, any existing commits the push would publish, and feedback items to reply to and threads to resolve. Show comment-only and resolution-only work even when there are no code changes.
+### 9. Approve the Batch
+Stop on failed validation. Identify threads that will be fully addressed by a verified fix or a proposed or existing evidence-backed reply, including threads needing no code changes; list those that will meet Step 13's criteria after any proposed push and replies succeed. If no fixes, replies, or resolutions are planned, report and stop.
 
-Ask once: "Approve this batch for <pr-url>: commit the listed fixes (if any), push the listed fixes and existing commits (if any), post the listed replies, and resolve the listed fully addressed threads?" Offer `Go Ahead` and `Needs Review`. Only `Go Ahead` approves. An unanswered or declined gate stops publication.
+Show the PR, one line per fix, file count, validation, any existing commits the push would publish, and feedback items to reply to and threads to resolve — comment-only and resolution-only work included, even with no code changes. Then ask once (header `Approval`): "Approve this batch for <pr-url>: commit the listed fixes (if any), push the listed fixes and existing commits (if any), post the listed replies, and resolve the listed fully addressed threads?" Offer `Go Ahead` and `Needs Review`. Only `Go Ahead` on this question approves — earlier answers to other questions never do. No commit, push, reply, or resolution runs without it; an unanswered or declined gate stops publication. `<execution-mode>` = `auto` is the only skip: the explicit `auto` argument authorizes the batch without this question, including any scope expansion approved in Step 5.
 
 `Go Ahead` authorizes Steps 11-13 for this PR and listed batch. Execute them in order without asking again for individual commits, pushes, replies, or resolutions. Keep the same approval when switching to a documented fallback. Honor tool-enforced permissions and higher-priority safety gates; never bypass them. If the target or batch changes materially after approval, return to this gate in `review` mode, even if the run started in `auto`.
 

@@ -7,6 +7,8 @@ description: "Configure skill specs and project references on request or when fi
 
 Configure the docs in the Generate table.
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+
 ## Pre-flight
 
 1. **Detect project root**: `git rev-parse --show-toplevel` or fall back to `cwd` → `<project-root>`.
