@@ -7,6 +7,8 @@ description: "Watch a PR for review feedback and failing CI checks until review 
 
 Shell-read before watching a PR (reuse session reads): `<project-root>/docs/git-hosts.md`. If the spec is missing, report the gap and use a documented fallback.
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+
 ## 1. Select the PR
 
 Resolve `<pr-ref>` from the explicit PR number/URL, else the unambiguous PR targeted by the session's current work. Missing or ambiguous → ask; never select an unrelated PR. Record the repository, PR number, URL, and current head. Pass `auto` to fix skills only when the user explicitly supplied `auto`; otherwise use their default approval gates. Verify git host access and that `pr-fix` and `pr-fix-ci` are available; if either is missing, ask the user to install it and stop.

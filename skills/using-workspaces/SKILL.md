@@ -11,6 +11,8 @@ Ensure work happens in an isolated workspace — ordering: configured mechanism 
 
 When the caller passes `<setup-mode>` = `create-only`, detect or create and verify isolation, then return the absolute path and branch state before Step 2. If isolation fails, stop; do not fall back to in-place setup. The caller resumes at Step 2 inside the verified workspace after its checkout and approval gates pass.
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+
 ## Step 0: Detect Existing Isolation
 
 Check whether you're already isolated before creating anything:

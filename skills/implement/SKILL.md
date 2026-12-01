@@ -9,6 +9,8 @@ Shell-read before implementing: `<project-root>/docs/code-navigation.md`, `<proj
 
 Use git host operations (`<project-root>/docs/git-hosts.md`) for branch check and pull latest; all git host tools need `repo_path`.
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+
 1. **Capture Input**: Explicit ticket reference/URL → `<ticket-url>`. Otherwise, if the request explicitly selects an approved plan, use that plan. If neither is supplied, use the unambiguous ticket targeted by the session's current work. Ambiguous → ask; a ticket mentioned without a resolvable reference → ask for it. Without a ticket, use the approved plan in the request or conversation; no plan → ask for it.
 
 2. **Load Planning Context**: When `<ticket-url>` exists:

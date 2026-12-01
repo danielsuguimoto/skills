@@ -9,6 +9,8 @@ Shell-read before post-merge cleanup (reuse session reads): `<project-root>/docs
 
 Explicitly invoking `post-merge` authorizes verified spec-ticket closures, private draft notes, and recoverable cleanup of the workspace for that PR. Reuse that authorization across steps, tickets, and subskills. Follow tool-enforced permissions and the cleanup safeguards below.
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+
 ### 1. Interpret Arguments
 
 Explicit PR number/URL → `<pr-ref>`; extra guidance → `<additional-context>`. Without an explicit reference, use the unambiguous PR targeted by the session's current work; ambiguous → ask. No session target → use the most recently merged PR on the current branch (git host list PRs, merged state); unavailable or ambiguous → ask.

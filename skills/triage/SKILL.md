@@ -9,6 +9,8 @@ Shell-read before investigating the ticket (reuse session reads): `<project-root
 
 Load ticket context, determine mode (ask or debug), gather evidence, sync the result back. READ-ONLY — no code changes, no commits.
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+
 ## Additional Context
 
 Treat ticket systems generically. `<additional-context>` shapes focus. Update existing tickets; create replacements only when asked.

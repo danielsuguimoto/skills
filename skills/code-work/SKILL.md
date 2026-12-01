@@ -7,6 +7,8 @@ description: "Follow code conventions when reading, writing, or editing code; pa
 
 Shell-read before reading, writing, or editing code (reuse session reads): `<project-root>/docs/code-navigation.md`. If a spec is missing, report the gap and use a documented fallback.
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+
 ## 1. Think Before Coding
 
 - State assumptions explicitly; multiple interpretations → present them, pick one only with confirmation.

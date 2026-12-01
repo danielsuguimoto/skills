@@ -9,6 +9,8 @@ Shell-read `<project-root>/docs/code-navigation.md` before symbol lookups. Read 
 
 Troubleshoot and fix a user-reported issue. For read-only root-cause reporting use `triage`.
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+
 ## Grilling Discipline
 
 Use `grill-with-codebase` only for material decisions the request and evidence cannot resolve. Ask for the symptom or target first when it is too unclear to locate the code.

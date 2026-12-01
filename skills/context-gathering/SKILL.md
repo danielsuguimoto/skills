@@ -7,6 +7,8 @@ description: "Required before exploring, reading, writing, editing, or answering
 
 Shell-read `<project-root>/docs/<category>.md` before first use of that category — `code-navigation.md` for symbol lookups/references · `database-tools.md` when the task touches persisted state · `knowledge-graphs.md` when graph output exists · `doc-lookup.md` before fetching external docs. May be gitignored — missing → note gap, never invent.
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+
 ## Core Principle
 
 Gather the minimum evidence needed for the change, then stop; never write code from assumptions.

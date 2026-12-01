@@ -7,6 +7,8 @@ description: "Create a work branch from a description, ticket, issue, or current
 
 Shell-read before creating or switching to the branch (reuse session reads): `<project-root>/docs/git-hosts.md`. If a spec is missing, report the gap and use a documented fallback.
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+
 # Branch From Argument or Work
 
 Create and switch to a categorized branch. All git/gh operations follow `git-hosts.md`.

@@ -7,6 +7,8 @@ description: "Apply requested fixes, improvements, or refactors to existing code
 
 Works on the code as it exists — uncommitted, clean, or no VCS are all irrelevant.
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+
 ## Scope Boundary
 
 Act on the request only — no VCS operations, no review-thread replies, no follow-up suggestions, no scope widening unless asked. The user ships separately.

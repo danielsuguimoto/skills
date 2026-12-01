@@ -9,6 +9,8 @@ Shell-read before drafting the reply (reuse session reads): `<project-root>/docs
 
 Load and analyze the ticket, gather context if needed, draft a reply, post it as a private note for human review. READ-ONLY — the note is a draft the human sends; it promises no work (changes, commits, PRs) unless `<additional-context>` explicitly asks.
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+
 ## Additional Context
 
 Treat ticket systems generically. `<additional-context>` shapes tone, audience, depth — default audience is the customer/requester. One draft per ticket.

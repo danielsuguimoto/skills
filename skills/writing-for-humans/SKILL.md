@@ -3,6 +3,8 @@ name: writing-for-humans
 description: Draft, edit, or review human-facing prose, including third-party drafts shown in chat; excludes session replies and agent-facing documents.
 ---
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+
 ## Scope
 
 Governs text intended for other humans, including drafts shown to the user in chat for review. Replies to the user in session chat follow `code-work` → *Output Discipline* (a compression mode like `caveman` tightens further). Agent-facing documents (skills, `AGENTS.md`) follow `writing-for-agents`. Code, commands, paths, error strings, YAML, data, and link targets stay verbatim.

@@ -9,6 +9,8 @@ Resolve `<project-root>` to the PR's project. Shell-read before assessment (reus
 
 Assessment is read-only. Until Step 4 agreement, do not edit files, create or switch branches, rewrite commits, push, change PR metadata, or register a stack. Report in chat; do not post the assessment to PRs or tickets without permission.
 
+Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+
 ### 1. Identify and Snapshot the PR
 
 Explicit PR URL/number → `<pr-ref>`; extra constraints → `<additional-context>`. Without an explicit reference, use the unambiguous PR targeted by the session's current work; ambiguous → ask. No session target → use the current branch's PR only when it identifies one open PR unambiguously; otherwise ask.
