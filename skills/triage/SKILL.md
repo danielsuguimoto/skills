@@ -71,12 +71,13 @@ Explicitly invoking `triage` authorizes the reversible local fixture imports and
 
 ### Findings
 
-Two output shapes — nothing else:
+Three output shapes — nothing else:
 
 - **ask** → the answer. Direct, one or two sentences; a `file:line` citation only when it proves the answer.
 - **debug** → `**Root cause:**` what diverges and why, with `file:line` proof. Then `**Fixes:**` the smallest in-scope behavior change on the nearest existing surface. For a code fix, cite `<reuse-proof>`: nearest existing behavior owner or analog checked (`file:line`), governing-pattern fit or gap, contract/side-effect fit or gap, exact wiring or smallest compatible extension point, and — for new structure or copied behavior — the uncovered behavior plus why that extension cannot safely cover it. Use requester-required structure as a constraint; for any other new structure (service, class, layer, module, or file) or copied behavior, cite that proof or state the unchecked candidate as a proof gap. Include alternatives only when a material trade-off needs a decision. No implementing.
+- **blocked** → `**Blocked:**` verified facts, missing evidence, and who can resolve it. Keep hypotheses labeled; include root cause or fix only when already proven.
 
-Finish when evidence proves the cause and reproduction conditions and impact are known. Name an unconfirmed detail only when it changes the next action.
+For `debug`, finish when evidence proves the cause and reproduction conditions and impact are known. For `blocked`, finish when verified facts, missing evidence, and resolver are named. Name an unconfirmed detail only when it changes the next action.
 
 ### Route
 
