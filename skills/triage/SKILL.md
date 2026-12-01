@@ -46,11 +46,13 @@ Read the body and every comment in order. Classify:
 
 Ambiguous → ask the user before posting. Both apply → debug (root cause answers the question too). Store as `<triage-mode>`.
 
+For `debug`, derive `<request-shape>`: request type (`fix` restores expected behavior, `change` modifies existing code or behavior without adding a capability, `feature` adds a capability or workflow), requested outcome, explicit constraints, and smallest implied boundary. The investigation and fix proposal stay inside that boundary; mention adjacent issues only when they change the next action.
+
 ### Gather Evidence
 
 **Sync first:** fetch per `git-hosts.md`; the checked-out branch behind → fast-forward a clean tree, dirty/diverged → flag staleness in findings — `file:line` citations on stale code drift.
 
-Gather only evidence needed to answer the question or establish the cause, impact, and reproduction conditions. Start at the reported path; expand to another source only when it can resolve a material unknown. Reuse ticket and session evidence; stop when the finding is supported.
+Gather only evidence needed to answer the question or establish the cause, impact, and reproduction conditions. Start at the reported path; expand to another source only when it can resolve a material unknown. Reuse ticket and session evidence; stop when the finding is supported. Mark inference as hypothesis until evidence proves it; material unknowns stay unresolved rather than being filled by plausible detail.
 
 **Cold code scan:** when answering requires multiple searches or reads likely to add distracting intermediate context, and a cited brief suffices, prefer a read-only subagent. Scope it to the question or failure path, known ticket facts and relevant paths; request a concise brief with `file:line` evidence, counterevidence, and gaps. Skip when current context already answers the question. The parent evaluates the brief, checks decisive evidence when needed, and owns the finding; unavailable or insufficient scan → inspect the missing evidence inline.
 
@@ -69,19 +71,21 @@ Explicitly invoking `triage` authorizes the reversible local fixture imports and
 
 ### Findings
 
-Two output shapes — nothing else:
+Three output shapes — nothing else:
 
 - **ask** → the answer. Direct, one or two sentences; a `file:line` citation only when it proves the answer.
-- **debug** → `**Root cause:**` what diverges and why, with `file:line` proof. Then `**Fixes:**` the simplest viable fix. For a code fix, check the nearest analogous path and relevant shared code for the same behavior. Cite the reusable symbol and where to wire it in (`file:line`), or state what reuse remains unconfirmed. Include alternatives only when a material trade-off needs a decision. No implementing.
+- **debug** → `**Root cause:**` what diverges and why, with `file:line` proof. Then `**Fixes:**` the smallest in-scope behavior change on the nearest existing surface. For a code fix, cite `<reuse-proof>`: nearest existing behavior owner or analog checked (`file:line`), governing-pattern fit or gap, contract/side-effect fit or gap, exact wiring or smallest compatible extension point, and — for new structure or copied behavior — the uncovered behavior plus why that extension cannot safely cover it. Use requester-required structure as a constraint; for any other new structure (service, class, layer, module, or file) or copied behavior, cite that proof or state the unchecked candidate as a proof gap. Include alternatives only when a material trade-off needs a decision. No implementing.
+- **blocked** → `**Blocked:**` verified facts, missing evidence, and who can resolve it. Keep hypotheses labeled; include root cause or fix only when already proven.
 
-Finish when evidence proves the cause and reproduction conditions and impact are known. Name an unconfirmed detail only when it changes the next action.
+For `debug`, finish when evidence proves the cause and reproduction conditions and impact are known. For `blocked`, finish when verified facts, missing evidence, and resolver are named. Name an unconfirmed detail only when it changes the next action.
 
 ### Route
 
-The last output line names the follow-up skill — always exactly one:
+The last output line names exactly one follow-up skill or terminal outcome:
 
-- `Next: to-specs` — a code change is needed AND spec-ready: root cause proven (or the request unambiguous) and nothing remains that only the client can answer.
+- `Next: to-specs` — a code change is needed AND spec-ready: root cause proven (or the request unambiguous), `<request-shape>` resolved, no material unverified assumption remains, and nothing remains that only the client can answer.
 - `Next: draft-reply` — no code change needed (answered, not-a-bug, environment/config resolution), OR client input still missing (can't reproduce, missing information, a decision only the requester can make) — the drafted reply delivers the answer or asks the questions.
+- `Next: blocked` — a code change is needed but a material internal evidence gap prevents spec readiness after user escalation; the findings name the missing evidence and who can resolve it.
 
 **Debug Instrumentation** — only when the user grants write access for diagnosis: tag debug logs with a unique prefix `[DEBUG-a4f2]` (cleanup = one grep); one variable at a time; targeted logs at boundaries — never "log everything and grep".
 
