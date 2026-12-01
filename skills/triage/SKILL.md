@@ -80,10 +80,11 @@ Finish when evidence proves the cause and reproduction conditions and impact are
 
 ### Route
 
-The last output line names the follow-up skill — always exactly one:
+The last output line names exactly one follow-up skill or terminal outcome:
 
 - `Next: to-specs` — a code change is needed AND spec-ready: root cause proven (or the request unambiguous), `<request-shape>` resolved, no material unverified assumption remains, and nothing remains that only the client can answer.
 - `Next: draft-reply` — no code change needed (answered, not-a-bug, environment/config resolution), OR client input still missing (can't reproduce, missing information, a decision only the requester can make) — the drafted reply delivers the answer or asks the questions.
+- `Next: blocked` — a code change is needed but a material internal evidence gap prevents spec readiness after user escalation; the findings name the missing evidence and who can resolve it.
 
 **Debug Instrumentation** — only when the user grants write access for diagnosis: tag debug logs with a unique prefix `[DEBUG-a4f2]` (cleanup = one grep); one variable at a time; targeted logs at boundaries — never "log everything and grep".
 
