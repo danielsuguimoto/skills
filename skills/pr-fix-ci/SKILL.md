@@ -17,7 +17,7 @@ Ask every user-facing question via the interactive question tool when one exists
 `auto` → `<execution-mode>` = `auto`; extra guidance → `<additional-context>`; otherwise → `review`. Resolve `<pr-ref>` from the explicit PR number/URL, else the unambiguous PR targeted by the session's current work. Missing or ambiguous → ask; never pick an unrelated PR. Load current PR and check state even when the reference came from the session.
 
 ### 2. Load PR Context
-Verify git host auth (`git-hosts.md`). `git rev-parse --show-toplevel` → `<repo-path>` (use as `cwd`). View the current PR, including its `statusCheckRollup`, via git host view PR or the spec CLI fallback. Extract `<pr-branch>`, `<base-branch>`, `<pr-number>`, `<pr-url>`. `git branch --show-current` → `<current-branch>`.
+Verify git host auth (`git-hosts.md`). `git rev-parse --show-toplevel` → `<repo-path>` (use as `cwd`). View the current PR, including its `statusCheckRollup`, via git host view PR or the spec CLI fallback. Reuse an in-session copy of the same PR's state or check rollup loaded earlier this session when it still covers the needed fields; reload what is missing or changed — new check results count as changed. Extract `<pr-branch>`, `<base-branch>`, `<pr-number>`, `<pr-url>`. `git branch --show-current` → `<current-branch>`.
 
 ### 3. Identify Failing Checks
 Reuse Step 2's check rollup; if the host omitted it, load checks via `git-hosts.md` before deciding. Collect checks in `FAILURE`, `ERROR`, `CANCELLED`, `TIMED_OUT` → `<check>` with `<name>`, `<state>`, `<run-id>` (Actions only), `<url>`. If none failed, report pending checks if any, otherwise report no failing checks; stop without waiting.

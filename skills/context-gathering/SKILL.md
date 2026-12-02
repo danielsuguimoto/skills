@@ -11,7 +11,7 @@ Ask every user-facing question via the interactive question tool when one exists
 
 ## Core Principle
 
-Gather the minimum evidence needed for the change, then stop; never write code from assumptions.
+Gather the minimum evidence needed for the change, then stop; never write code from assumptions. Skills invoked in the same session share context — reuse reads, docs, and lookups already done this session; re-fetch only what changed or went stale.
 
 ### 1. Frame the questions
 
