@@ -36,7 +36,7 @@ Explicit ticket reference/URL → `<ticket-url>`; any other input → `<request>
 
 ## 3. Interpret Planning Context
 
-Derive from the full ticket (raw text + comments): `<planning-objective>`, `<request-shape>`, `<operative-constraints>`, `<proposed-technical-direction>`, unresolved `<open-questions>`, and `<spec-ticket-url>` (linked spec-destination ticket URL; empty when none). Keep earlier comments defining constraints, business rules, implementation decisions, migration rules, naming, sequencing, and scope.
+Derive from the full ticket (raw text + comments): `<planning-objective>`, `<request-shape>`, `<operative-constraints>`, `<proposed-technical-direction>`, unresolved `<open-questions>`, and `<spec-ticket-url>` (linked spec-destination ticket URL, or the verified destination already synced this session for the same request; empty when none). Keep earlier comments defining constraints, business rules, implementation decisions, migration rules, naming, sequencing, and scope.
 
 Anchor `<source-request>` — the requester's own statement (ticket body + requester comments), distinct from internal discussion and triage findings: those inform the spec as evidence but never replace what the requester asked. Multiple independent subsystems → flag immediately; help the user identify pieces, relationships, and build order; plan the first subsystem through the normal flow. Big problems: name the destination first, keep output on one ticket; split only when the user asks.
 
@@ -86,12 +86,13 @@ Continue directly to Step 10. Explicit invocation authorizes this spec's Step 10
 
 ## 10. Sync Ticket
 
-Sync via the issue tracker sync tool (`issue-trackers.md`); the synced spec joins in-session ticket context for downstream reuse. Final output: the ticket URL.
+Sync via the issue tracker sync tool (`issue-trackers.md`); the synced spec joins in-session ticket context for downstream reuse. After the sync response or reload confirms the destination, record its URL as `<spec-ticket-url>` for subsequent revisions and keep `<ticket-url>` reserved for the source ticket. Final output: the ticket URL.
 
 - `title`: `<spec-title>`; `description`: `<spec-description>` (Destination/Problem/Solution and optional Notes — no items, no patch code).
 - `checklists`: JSON array matching `{name, items: [{name, completed}]}`; the sync replaces the ticket's checklists — submit only the Implementation checklist, superseding any legacy Validation checklist:
-  - `{"name": "Implementation", "items": [{"name": "<requirement-item-encoded>", "completed": false}, ...]}`
+  - `{"name": "Implementation", "items": [{"name": "<requirement-item-encoded>", "completed": <completion>}, ...]}`
   - `<requirement-item-encoded>`: `S1: <outcome> - <verified targets when useful>` (no patch code — checklists are short tracking items).
+  - On creation, `<completion>` is `false`. On an update, derive `<completion>` from the destination's current Implementation checklist loaded during `refUrl` resolution: match retained requirements by unchanged outcome text, using stable IDs to disambiguate duplicates or reordering; preserve completion only when the outcome is unchanged, and initialize new or materially changed outcomes as `false`. When no requirement item changed and the sync tool supports partial writes, omit the checklist write; otherwise preserve current completion exactly on unchanged items.
   - Verify the `checklists` schema against the sync tool's source before calling.
 - `patches comment`: only when a patch clarifies a non-obvious decision, post it with its item ID as a ticket comment; if comments are unavailable, attach it as a file. When updating a ticket with older patches, identify them as superseded in the new comment or attachment, including when the revision has no patches.
 
