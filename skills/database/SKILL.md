@@ -7,11 +7,11 @@ description: "Inspect live schemas, query data, reconcile counts, inspect execut
 
 Shell-read before any database query, schema inspection, or read/write operation (reuse session reads): `<project-root>/docs/database-tools.md`. If a spec is missing, report the gap and use a documented fallback.
 
-Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+Use the interactive question tool for user-facing questions when available.
 
 ## Source of Truth
 
-Treat the live database as source of truth — schema files, migrations, seeders, factories, and operations describe intent; the database records reality. Inspect live state before relying on code artifacts for data shape, relationships, constraints, or sample values.
+Treat the live database as source of truth. Schema files, migrations, seeders, factories, and operations describe intent; the database records reality. Inspect live state before relying on code artifacts for data shape, relationships, constraints, or sample values.
 
 Use the schema, query, and application-runtime operations configured in `database-tools.md`. Prefer read-only operations for inspection.
 
@@ -29,10 +29,10 @@ For failures depending on test data, inspect the test database rather than assum
 
 ## Querying Guidelines
 
-- `EXPLAIN` before trusting query cost — confirm index usage, especially on large tables.
+- Use `EXPLAIN` before trusting query cost; confirm index usage, especially on large tables.
 - Qualify joined columns with table aliases.
 - Apply the application's tenant, access, and soft-delete filters when relevant; raw queries do not inherit application scopes.
-- `LIMIT` exploratory `SELECT`s — unbounded joins over large tables flood the response.
+- `LIMIT` exploratory `SELECT`s to avoid flooding the response.
 - Report `EXPLAIN` as prose ("Uses index X, scans N rows"), never raw output.
 
 ## Reconciling Counts

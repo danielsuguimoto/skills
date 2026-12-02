@@ -7,7 +7,7 @@ description: "Configure skill specs and project references on request or when fi
 
 Configure the docs in the Generate table.
 
-Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+Use the interactive question tool for user-facing questions when available.
 
 ## Pre-flight
 
@@ -20,7 +20,7 @@ Ask every user-facing question via the interactive question tool when one exists
 
 Ask only unresolved questions for target files, in native batches. Reuse supplied answers or existing configuration when it settles the question. Offer common choices, relevant detected tools, and a none option. Record selections as `<tool-selections>`.
 
-### Batch 1 — Tracking, Observability, Git, Database
+### Batch 1: Tracking, Observability, Git, Database
 
 | Question | Header | Options |
 |----------|--------|---------|
@@ -31,7 +31,7 @@ Ask only unresolved questions for target files, in native batches. Reuse supplie
 | What git hosting platform do you use? | Git host | GitHub, GitLab, Bitbucket, None |
 | What database inspection tools do you use? | Database | Laravel Boost MCP, Direct SQL client, None |
 
-### Batch 2 — Code, Browser, Containers, Testing
+### Batch 2: Code, Browser, Containers, Testing
 
 | Question | Header | Options |
 |----------|--------|---------|
@@ -41,7 +41,7 @@ Ask only unresolved questions for target files, in native batches. Reuse supplie
 | What container CLI do you use? | Container CLI | Kool, Docker Compose, None |
 | Does the project have testing requirements beyond standard local startup/browser execution? | Testing | Yes, No |
 
-### Batch 3 — Memory, Terminal, Workspaces, Docs, MCP, External Agents, Models
+### Batch 3: Memory, Terminal, Workspaces, Docs, MCP, External Agents, Models
 
 | Question | Header | Options |
 |----------|--------|---------|
@@ -65,7 +65,7 @@ A Yes answer to Testing → batch focused follow-ups for unresolved testing sect
 
 Create `<project-root>/docs/` if missing. Generate the target files from the table; leave other files unchanged. For tool specs, fill every Operations row and Tool Details line derivable from the selected tool; keep `<!-- Fill in: ... -->` markers only where the interface can't be derived. "None" selected for a tool → stub: `**Tool**: Not configured` + note that referencing skills use fallbacks or skip. No or unanswered testing requirements → a stub recording no project-specific requirements.
 
-Each tool spec documents the tool's interface only — no agent behavior rules. `testing.md` is the exception: it records project-specific testing environment facts and constraints using the structure in its note below. Tool-spec template:
+Each tool spec documents the tool's interface, not agent behavior rules. `testing.md` is the exception: it records project-specific testing environment facts and constraints using the structure in its note below. Tool-spec template:
 
 ```markdown
 # <Category>
@@ -103,10 +103,10 @@ Spec files:
 | `<project-root>/docs/terminal-wrappers.md` | Command prefixing, output filtering |
 | `<project-root>/docs/terminal-tools.md` | Non-standard terminal tools replacing usual defaults |
 | `<project-root>/docs/doc-lookup.md` | Framework/library/SDK docs, search fallbacks |
-| `<project-root>/docs/external-agents.md` | Other agent harness CLIs — headless invocation, output capture, auth |
-| `<project-root>/docs/models.md` | LLM models — inventory, tier/cost, selection mechanism (picker, config, profile pins) |
+| `<project-root>/docs/external-agents.md` | Other agent harness CLIs: headless invocation, output capture, auth |
+| `<project-root>/docs/models.md` | LLM models: inventory, tier/cost, selection mechanism (picker, config, profile pins) |
 
-`memory-providers.md`: document every catalog capability the provider exposes — native index operation and freshness signal, list filters and pagination, search semantics — plus activation requirements.
+`memory-providers.md`: document the provider's catalog capabilities (native index operation and freshness signal, list filters and pagination, search semantics) and activation requirements.
 
 `mcp-servers.md`: populate a server inventory section from `<mcp-inventory>` if the user chose to document detected servers.
 

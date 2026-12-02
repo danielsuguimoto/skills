@@ -7,13 +7,13 @@ description: "Discover the project memory catalog at task start; read, write, or
 
 Shell-read before memory operations (reuse session reads): `<project-root>/docs/memory-providers.md`. If a spec is missing, report the gap and use a documented fallback.
 
-Persistent memory holds facts that are expensive to re-derive and survive across sessions: lessons learned working with the user, written as short notes — not session summaries.
+Persistent memory holds facts that are expensive to re-derive and survive across sessions: lessons learned working with the user, written as short notes, not session summaries.
 
-This skill owns discovery, reads, writes, and in-session maintenance. `session-to-memory` owns bulk extraction at session end — invoke it after a session produced several lessons or the user asks to remember the session.
+This skill owns discovery, reads, writes, and in-session maintenance. `session-to-memory` owns bulk extraction at session end; invoke it after a session produced several lessons or the user asks to remember the session.
 
 ## Memory Catalog Gate
 
-Apply the catalog gate to trivial and non-trivial tasks alike.
+Apply the catalog gate to non-trivial tasks and tasks that depend on stored knowledge. Skip it for trivial tasks that do not.
 
 Before the first project exploration, answer, plan, or mutation, build `<memory-catalog>` for the active project:
 
@@ -40,7 +40,7 @@ Memory names come from the catalog. Match relevance from metadata first; use sea
 - User corrects you or states a preference → write the correction plus the rule to follow next time.
 - User asks to remember something → write it with the requested name.
 
-Write at the moment of learning — defer only bulk review to `session-to-memory`. Before writing, compare the candidate against the full `<memory-catalog>`; overlapping candidates edit the existing entry.
+Write at the moment of learning; defer only bulk review to `session-to-memory`. Before writing, compare the candidate against the full `<memory-catalog>`; overlapping candidates edit the existing entry.
 
 ### Do NOT write
 
@@ -50,7 +50,7 @@ Write at the moment of learning — defer only bulk review to `session-to-memory
 
 ## Entry Format
 
-- Short one-line bullets under topic headings, provenance per entry: `— [source: <session or task ref>; added: YYYY-MM-DD]`.
+- Short one-line bullets under topic headings, provenance per entry: `[source: <session or task ref>; added: YYYY-MM-DD]`.
 - `project_overview` records project shape and general preferences. It is not a discovery inventory; provider index/list remains authoritative.
 
 ## Maintain As You Go
@@ -60,27 +60,27 @@ Maintain memory only when requested or needed to use or update a relevant entry:
 - Consolidate overlapping entries into the better-named one.
 - Delete stale entries (transient details, reversed decisions, notes no session would use).
 - Repair broken or stale `mem:` references.
-- Prefer edit over delete-and-recreate — keeps `mem:` references stable.
+- Prefer edit over delete-and-recreate to keep `mem:` references stable.
 - Preserve provenance and explicit user preferences when consolidating or pruning.
 - A lesson that is a repeatable procedure belongs in a skill, not memory.
 
 ## Core Rules
 
-- Never duplicate codebase-readable truth — a quick `grep`/`read` recovers it, leave it in code.
+- Leave codebase-readable truth in code; a quick `grep`/`read` recovers it.
 - Structure with headings, bullets, tables; split entries past ~100 lines.
-- Cross-reference with `mem:<name>` — cite, don't paste bodies.
-- A memory written this session applies to future sessions — act on it now.
+- Cross-reference with `mem:<name>`; cite rather than paste bodies.
+- Act on memories written this session; they also apply to future sessions.
 
 ## Naming Conventions
 
 Slash-separated topic paths; specific, not generic.
 
-- `project_overview` — project shape and constraints.
-- `modules/<name>[/<subtopic>]` — module facts, architecture, relationships, narrow subtopics.
-- `pitfalls/<topic>` — non-obvious traps and avoidance.
-- `decisions/<topic>` — architectural decisions and rationale.
-- `global/<topic>` — truly cross-project knowledge only.
+- `project_overview`: project shape and constraints.
+- `modules/<name>[/<subtopic>]`: module facts, architecture, relationships, narrow subtopics.
+- `pitfalls/<topic>`: non-obvious traps and avoidance.
+- `decisions/<topic>`: architectural decisions and rationale.
+- `global/<topic>`: cross-project knowledge only.
 
 ## Operations
 
-Exact tool names and args live in `memory-providers.md`; use only operations the spec exposes. Read memories by cataloged names; when search returns a new relevant name, add it to `<memory-catalog>` before reading it. Many drivers require an active project — verify before memory operations and activate the correct one if none.
+Exact tool names and args live in `memory-providers.md`; use only operations the spec exposes. Read memories by cataloged names; when search returns a new relevant name, add it to `<memory-catalog>` before reading it. Many drivers require an active project; verify before memory operations and activate the correct one if none.

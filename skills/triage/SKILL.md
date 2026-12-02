@@ -5,12 +5,12 @@ description: "Investigate, diagnose, or answer a ticket without changing code; r
 
 ## Required `<project-root>/docs` reads
 
-Shell-read before investigating the ticket (reuse session reads): `<project-root>/docs/code-navigation.md`, `<project-root>/docs/issue-trackers.md`; when needed for the evidence — `<project-root>/docs/bug-trackers.md`, `<project-root>/docs/database-tools.md`, `<project-root>/docs/doc-lookup.md`, `<project-root>/docs/observability-tools.md`. If a spec is missing, report the gap and use a documented fallback.
+Shell-read before investigating the ticket (reuse session reads): `<project-root>/docs/code-navigation.md`, `<project-root>/docs/issue-trackers.md`; when needed for the evidence, read `<project-root>/docs/git-hosts.md`, `<project-root>/docs/bug-trackers.md`, `<project-root>/docs/database-tools.md`, `<project-root>/docs/doc-lookup.md`, or `<project-root>/docs/observability-tools.md`. If a spec is missing, report the gap and use a documented fallback.
 
 ## Canon
 
 - READ-ONLY: no code changes or commits. Treat ticket systems generically; the Step 7 findings note is part of the workflow. Restrict other ticket updates and replacement creation to explicit requests.
-- Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+- Use the interactive question tool for user-facing questions when available.
 - Investigate only the requested question or behavior. Before each search, read, query, or delegated scan, identify the unresolved request-specific question and how that evidence can answer it; otherwise skip it. Stop investigating that ask as soon as its answer or cause and necessary fix boundary are established.
 - Escalate blockers in order: exhaust relevant ticket/code/tools yourself → ask the user → post to the ticket only when the user cannot resolve it (another team, customer input, or outside authority).
 - Mark inference as hypothesis until evidence proves it; material unknowns stay unresolved rather than being filled by plausible detail.
@@ -29,14 +29,14 @@ Explicit ticket reference/URL → `<ticket-url>`; otherwise use the unambiguous 
 
 Read the body and every comment in order; do not discard earlier comments. Anchor each distinct requester ask to its source message and classify it separately; an internal diagnosis or proposed fix is evidence, not a new requester ask. Classify `<triage-mode>` per ask:
 
-- **ask** — a question needing an answer (most recent unanswered; explicit `<question>` takes precedence).
-- **debug** — a reported malfunction or requested change needing investigation. Derive applicable `<issue-description>`, `<expected-behavior>`, `<actual-behavior>`, `<reproduction-steps>`, `<error-messages>`, `<environment-context>`.
+- **ask:** a question needing an answer (most recent unanswered; explicit `<question>` takes precedence).
+- **debug:** a reported malfunction or requested change needing investigation. Derive applicable `<issue-description>`, `<expected-behavior>`, `<actual-behavior>`, `<reproduction-steps>`, `<error-messages>`, `<environment-context>`.
 
 An explicit user direction can refine the source ask. Ambiguous → ask the user to choose the mode. A question stays `ask` even when its answer reveals a defect, unless the user directs a change; a separate reported malfunction or requested change is `debug`. For each `debug` ask, derive `<request-shape>` from that ask and any user direction: type (`fix` restores expected behavior, `change` modifies existing code or behavior without adding a capability, `feature` adds a capability or workflow), requested outcome, explicit constraints, and smallest implied boundary. Keep investigation and fix proposal inside that boundary; mention adjacent issues only when they change the next action.
 
 ## 4. Gather Evidence
 
-Use the ticket and existing session evidence first. If they answer the ask, skip code, database, logs, and external research. When code evidence is needed, fetch per `git-hosts.md`; checked-out branch behind → fast-forward a clean tree; dirty/diverged → flag staleness because `file:line` citations can drift.
+Use the ticket and existing session evidence first. If they answer the ask, skip code, database, logs, and external research. When code freshness matters, inspect the relevant revision per `git-hosts.md` and flag stale evidence. Leave the checkout unchanged unless the user requests an update.
 
 Start at the reported entry point or the smallest known owner. Follow only the path needed to answer the ask or establish the reported failure and its fix boundary. Widen to a caller, dependency, tenant, platform, or data source only when a specific unresolved question requires it; stop that branch when answered. A shared module, possible edge case, adjacent defect, or chance to improve architecture is not a reason to widen. Do not survey the codebase, audit all callers, or investigate unrelated workflows.
 
@@ -71,18 +71,18 @@ Completion: `debug` finishes when the requested outcome is grounded and, for a m
 
 Name a follow-up per ask; group asks with the same follow-up. Give each ask a distinct stable ID and concise identifying text, plus its source-message reference when available. Include those identifiers in each `Next:` line and the synced findings so a ticket-only follow-up can distinguish asks even within one message.
 
-- `Next: to-specs` — a fix/change/feature was requested, including a reported malfunction implying repair, AND a code change is needed AND is spec-ready: root cause proven (or request unambiguous), `<request-shape>` resolved, no material unverified assumption remains, and nothing remains that only the client can answer.
-- `Next: draft-reply` — an answered question, no code change needed (not-a-bug, environment/config resolution), OR client input still missing; the drafted reply delivers the answer or asks the questions.
-- `Next: blocked` — code change needed but a material internal evidence gap prevents spec readiness after user escalation; findings name the missing evidence and resolver.
+- `Next: to-specs`: a fix/change/feature was requested, including a reported malfunction implying repair, AND a code change is needed AND is spec-ready: root cause proven (or request unambiguous), `<request-shape>` resolved, no material unverified assumption remains, and nothing remains that only the client can answer.
+- `Next: draft-reply`: an answered question, no code change needed (not-a-bug, environment/config resolution), OR client input still missing; the drafted reply delivers the answer or asks the questions.
+- `Next: blocked`: code change needed but a material internal evidence gap prevents spec readiness after user escalation; findings name the missing evidence and resolver.
 
-**Conditional debug instrumentation:** only when the user grants write access for diagnosis — tag debug logs with a unique prefix `[DEBUG-a4f2]` (cleanup = one grep), one variable at a time, targeted logs at boundaries; never log everything and grep.
+**Conditional debug instrumentation:** only when the user grants write access for diagnosis, tag targeted boundary logs with `[DEBUG-a4f2]` (cleanup = one grep) and test one variable at a time.
 
 ## 7. Sync
 
-Always sync findings back — the spec phase reads prior comments. Explicit invocation covers the findings note on the resolved ticket; do not ask again for that post.
+Sync findings back for the spec phase. Explicit invocation covers the findings note on the resolved ticket; do not ask again for that post.
 
 A `<ticket-url>` first identified here after loading context → reload the ticket thread before posting and confirm the findings still apply; material conflict → re-analyze, never post stale findings. Missing `<ticket-url>` → ask for the target. Sync via `issue-trackers.md` (`refUrl` = `<ticket-url>`). Write the note per `writing-for-agents`: compact, `file:line` citations, no code blocks, no client-facing tone; the posted note joins `<ticket-context>` for downstream reuse. Sync fails → report error and provide findings in chat.
 
 ## Output
 
-Ticket URL + findings + `Next:` line(s) — nothing more. When `<question>`/`<additional-context>` came from skill arguments and is not visible on the ticket, open findings with one `Question:`/`Context:` line.
+Return only the ticket URL, findings, and `Next:` line(s). When `<question>`/`<additional-context>` came from skill arguments and is not visible on the ticket, open findings with one `Question:`/`Context:` line.

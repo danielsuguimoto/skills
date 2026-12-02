@@ -5,7 +5,7 @@ description: "Turn a request or ticket into an implementation spec, standalone o
 
 ## Required `<project-root>/docs` reads
 
-Shell-read before turning the request into a spec (reuse session reads): `<project-root>/docs/code-navigation.md`, `<project-root>/docs/issue-trackers.md`; only when the spec touches them — `<project-root>/docs/database-tools.md` (persisted state/schema), `<project-root>/docs/doc-lookup.md` (library/API uncertainty). If a spec is missing, report the gap and use a documented fallback.
+Shell-read before turning the request into a spec (reuse session reads): `<project-root>/docs/code-navigation.md`, `<project-root>/docs/issue-trackers.md`; when relevant, also read `<project-root>/docs/git-hosts.md` (revision), `<project-root>/docs/database-tools.md` (persisted state/schema), or `<project-root>/docs/doc-lookup.md` (library/API uncertainty). If a spec is missing, report the gap and use a documented fallback.
 
 ## Canon
 
@@ -15,20 +15,20 @@ Shell-read before turning the request into a spec (reuse session reads): `<proje
 - **Proof before structure.** The nearest existing behavior owner is the default surface. Behavior fitting an existing class/module lands there. A new service, class, layer, module, file, or copied behavior requires `<reuse-proof>`: nearest owner/analog checked (`file:line`, or searched scope with `none found`), governing-pattern fit/gap, contract/side-effect fit/gap, exact wiring or smallest compatible entry point, and either the uncovered behavior plus why that extension cannot safely cover it or the explicit user requirement mandating the structure. Features also use existing owners/patterns until proof supports new structure.
 - **Verified or asked.** Ground material behavior, scope, target, and pattern claims in the authoritative request, current code, or explicit user decision. Resolve code-answerable unknowns in Step 4; unresolved material unknowns go to Step 5. Never use plausible defaults.
 - **Spec boundary: implementation.** Include code needed to deliver the behavior, including shipped scripts and queries; include unit tests when they cover meaningful regression risk or the request calls for them. Manual/visual checks, operational checks, and post-deploy verification, including queries or scripts used only for verification, belong to separate workflows.
-- **Loop with the user, never with yourself.** Iteration lives in Step 5 and user-requested revision loops: no internal review/refactor/self-critique cycles, drafts, or partial specs. Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+- **Loop with the user, never with yourself.** Iteration lives in Step 5 and user-requested revision loops: no internal review/refactor/self-critique cycles, drafts, or partial specs. Use the interactive question tool for user-facing questions when available.
 
 <spec-template>
 
-## Destination — the outcome this effort delivers.
-## Problem Statement — the user-facing problem or opportunity.
-## Solution — the simplest viable approach and explicit constraints; distinguish required decisions from suggested mechanics.
-## Notes — include only material context or dependencies. Implementation items sync as a checklist (Step 10).
+## Destination: the outcome this effort delivers.
+## Problem Statement: the user-facing problem or opportunity.
+## Solution: the simplest viable approach and explicit constraints; distinguish required decisions from suggested mechanics.
+## Notes: include only material context or dependencies. Implementation items sync as a checklist (Step 10).
 
 </spec-template>
 
 ## 1. Interpret Arguments
 
-Explicit ticket reference/URL → `<ticket-url>`; any other input → `<request>`; extra focus/constraints → `<additional-context>`. A written `<request>` is authoritative — skip session inference. Without a ticket or `<request>`, use the unambiguous ticket targeted by the session's current work; ambiguous → ask. Without a ticket or arguments → use the ticket list tool to discover unresolved assigned tickets first, then fall back to `<request>` from the conversation.
+Explicit ticket reference/URL → `<ticket-url>`; any other input → `<request>`; extra focus/constraints → `<additional-context>`. A written `<request>` is authoritative; skip session inference. Without a ticket or `<request>`, use the unambiguous ticket targeted by the session's current work; ambiguous → ask. Without a ticket or arguments → use the ticket list tool to discover unresolved assigned tickets first, then fall back to `<request>` from the conversation.
 
 ## 2. Load Planning Context
 
@@ -46,7 +46,7 @@ Anchor `<source-request>` per distinct ask in the requester's own statement, fol
 
 Run before any user question so the interview never asks what the codebase answers:
 
-- **Sync:** fetch per `git-hosts.md`; checked-out branch behind → fast-forward a clean tree; dirty/diverged → flag staleness because `file`/`location` targets drift.
+- **Revision:** when code freshness matters, inspect the relevant revision per `git-hosts.md` and flag stale targets. Leave the checkout unchanged unless the user requests an update.
 - **Project standards:** relevant `<project-root>/docs/` specs and active memory only when needed to decide the change → `<project-standards>`.
 - **Repo:** inspect the affected path and relevant callers; confirm current behavior and validate `<proposed-technical-direction>` → `<repo-context>`. Verify triage reuse leads against current code. If reuse is unresolved, check the nearest analogous flow and relevant shared code. Identify the owning module's governing pattern from the nearest analogous implementation. Produce `<reuse-proof>` for the chosen surface and any proposed structure. Use database tools when schema or live data matters.
 - **Docs:** resolve material library/API uncertainty per `doc-lookup.md` → `<doc-context>`.
@@ -82,13 +82,13 @@ Turn `<planning-objective>`, `<operative-constraints>`, `<proposed-technical-dir
 - `<spec-description>`: concise template; restate `<source-request>` in the requester's terms with its source reference and name request type, intended outcome, approach, material constraints, and smallest implied boundary. Cite any user decision that changes the source scope; label triage proposals as such. In Solution, cite the existing implementation and wiring point (`file:line`) when proposing reuse through new wiring. For an in-place edit, cite affected code when useful. For new structure or copied behavior, include `<reuse-proof>`; for explicitly required structure, cite that requirement and integration point as the structural rationale. Omit empty Notes. Suggested mechanics guide implementation; explicit requirements and user decisions bind it.
 - `<requirement-items>`: short, outcome-oriented items for the smallest set of deliverables. Use stable IDs (`S1`, `S2`, ...); group related edits serving one outcome instead of one item per patch or surface. Write outcomes as behavior on owning surfaces; structural names appear only for explicit user requirements or proven necessary structure. Name verified files/symbols when useful, not guessed locations. Include a minimal patch only when it clarifies a non-obvious decision.
 
-Check coverage, traceability, and evidence; trace each new or revised item to its source ask, explicit decision, or concrete dependency from Step 7, cut unneeded items, and resolve unverified material claims through Steps 4-5. Flag an unconfirmed target or material uncertainty for review. Code changes only — runtime operations belong to deploy. New and revised items cover only the selected scope.
+Check coverage, traceability, and evidence; trace each new or revised item to its source ask, explicit decision, or concrete dependency from Step 7, cut unneeded items, and resolve unverified material claims through Steps 4-5. Flag an unconfirmed target or material uncertainty for review. Include code changes only; runtime operations belong to deploy. New and revised items cover only the selected scope.
 
 After that check, finalize `<requirement-items>` and allocate unique IDs against the full destination. For a partial update, set `<spec-title>` to its existing title, merge the finalized revision into `<spec-description>`, and build the checklist payload from existing state plus those finalized items. Preserve all out-of-slice text, items, IDs, completion states, and patches, including legacy checklists. Use the same finalized items and IDs in the presentation, checklist payload, and patch references; if the revision changes, rebuild the payload and present the revision before syncing.
 
 ## 9. Present Spec
 
-Present the full, concise spec exactly once in the chat window — `<spec-title>`, `<spec-description>`, `<requirement-items>` — and flag any material uncertainty. The chat message carries the spec; the question tool carries only clarification prompts.
+Present the full, concise spec exactly once in chat: `<spec-title>`, `<spec-description>`, `<requirement-items>`. Flag material uncertainty. The question tool carries only clarification prompts.
 
 Continue directly to Step 10. Explicit invocation authorizes this spec's Step 10 batch: create or update the resolved spec ticket, add or supersede any patches comment or attachment, and link it from the source ticket when applicable. Execute those writes without a posting prompt; honor tool-enforced permissions. A revision request returns to Step 5, reshapes the spec, presents the revision once, and syncs it as a superseding update through the same workflow authorization. Never offer to apply/implement/execute; user asks to implement → decline, point to the implementation workflow.
 
@@ -98,10 +98,10 @@ Sync via the issue tracker sync tool (`issue-trackers.md`); the synced spec join
 
 Before updating an existing destination, verify its loaded state is current. If it changed, rebuild the merge and IDs in Step 8 and present the revised spec in Step 9 before syncing.
 
-- `title`: `<spec-title>`; `description`: `<spec-description>` (for full specs, Destination/Problem/Solution and optional Notes — no items, no patch code).
-- `checklists`: JSON array matching `{name, items: [{name, completed}]}`; reconcile only workflow-owned checklists — for full-scope updates, the desired owned state is one Implementation checklist superseding any legacy Validation checklist:
+- `title`: `<spec-title>`; `description`: `<spec-description>` (for full specs, Destination/Problem/Solution and optional Notes, without items or patch code).
+- `checklists`: JSON array matching `{name, items: [{name, completed}]}`; reconcile only workflow-owned checklists. For full-scope updates, the desired owned state is one Implementation checklist superseding any legacy Validation checklist:
   - `{"name": "Implementation", "items": [{"name": "<requirement-item-encoded>", "completed": <completion>}, ...]}`
-  - `<requirement-item-encoded>`: `S1: <outcome> - <verified targets when useful>` (no patch code — checklists are short tracking items).
+  - `<requirement-item-encoded>`: `S1: <outcome> - <verified targets when useful>` (no patch code; checklists are short tracking items).
   - On creation, `<completion>` is `false`.
   - On an update, derive `<completion>` from the destination's current spec and Implementation checklist loaded during `refUrl` resolution:
     - Match retained requirements by unchanged outcome text, using stable IDs to disambiguate duplicates or reordering.
@@ -111,9 +111,9 @@ Before updating an existing destination, verify its loaded state is current. If 
   - Verify the `checklists` schema against the sync tool's source before calling.
 - `patches comment`: only when a patch clarifies a non-obvious decision, post it with its item ID as a ticket comment; if comments are unavailable, attach it as a file. When updating a ticket with older patches in the selected scope, identify them as superseded in the new comment or attachment, including when the revision has no patches.
 
-**`refUrl` resolution** — perform in Step 8; deterministic, never by asking. Load the resolved ticket's state first; replace/delete an existing ticket only when the user asks:
+**`refUrl` resolution:** perform in Step 8; deterministic, never by asking. Load the resolved ticket's state first; replace/delete an existing ticket only when the user asks:
 
 - `<spec-ticket-url>` set and open → update it.
 - `<ticket-url>` points at an open ticket on the spec tracker itself → update it.
-- Resolved ticket flagged completed/done → never reopen/reuse — create instead.
+- Resolved ticket flagged completed/done → create instead; never reopen or reuse it.
 - No open spec ticket → omit `refUrl`, create the ticket (asking whether to create is a process violation), post its URL back to the source ticket when it lives on a different tracker and supports comments/links, output the new URL.

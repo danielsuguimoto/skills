@@ -1,6 +1,6 @@
 # Data preparation
 
-Conditional reference for `SKILL.md` Step 6 — load only when its pointers fire.
+Conditional reference for `SKILL.md` Step 6; load only when its pointers fire.
 
 ## Already-applied artifacts
 

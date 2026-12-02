@@ -3,7 +3,7 @@ name: writing-for-humans
 description: Draft, edit, or review human-facing prose, including third-party drafts shown in chat; excludes session replies and agent-facing documents.
 ---
 
-Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+Use the interactive question tool for user-facing questions when available.
 
 ## Scope
 
@@ -16,7 +16,7 @@ Every tell below is a default choice. The strongest justify an edit on one sight
 1. **Set the voice.** A writing sample from the user overrides every rule below. Match its sentence length, punctuation, word choice, and quirks, including its dash rate. No sample → take voice from the text type: personal writing keeps opinion, humor, and asides; reference and factual text stays neutral and plain.
 2. **Write or rewrite.** Every sentence must give the reader something they did not already have: a fact, a decision, an instruction. Drafting → apply the tells as you write. Editing → mark each tell, then rewrite the sentence around its point rather than patching the flagged phrase.
 3. **Audit.** Re-read asking "what here reads machine-written?" Staging, dashes, triads, and bold labels most often survive a first pass. Then verify the draft added or dropped no fact, name, number, date, quote, citation, or claim: never invent one, and a lost supported claim is an error unless a tell calls for the cut. Missing detail → ask or write the plainer sentence.
-4. **Keep the person.** Voiceless clean prose is its own tell — keep or restore the writer's opinions, uncertainty, odd specific details, era-bound references, and genuine asides where the voice allows. Vary sentence length; real writing alternates short and long.
+4. **Keep the person.** Preserve the writer's opinions, uncertainty, odd specific details, era-bound references, and genuine asides where the voice allows. Vary sentence length.
 
 ## Tells
 
@@ -47,7 +47,7 @@ Every tell below is a default choice. The strongest justify an edit on one sight
 - **Synonym cycling.** Pick the clearest word and repeat it.
 - **False ranges.** "from X to Y, and everything in between" where X and Y are not a scale. List the concrete topics.
 - **Repeated openings.** The same subject starting every sentence. Merge, change the subject, or lead with the action; deliberate anaphora can stay.
-- **Em dashes.** None in output. Replace each with a period, comma, colon, or parentheses; this covers ` — ` and ` -- ` used as dashes. Skip inside code, commands, paths, URLs. One dash in a source text is *weak*; a text full of them is not. A user's sample sets the rate.
+- **Em dashes.** Replace each with a period, comma, colon, or parentheses; also replace ` -- ` used as a dash. Skip inside code, commands, paths, URLs. One dash in a source text is *weak*; a text full of them is not. A user's sample sets the rate.
 - **Connector colons.** Fine before a list or example, not mid-sentence to prop up a clause. Let the point stand alone.
 - **Stacked qualifiers.** "could potentially possibly", "it's also possible that… might". Keep one qualifier. Scope statements, legal and safety notices, and real corrections stay; ordinary hedges like "perhaps" and "tends to" are human habits.
 - **Uniform sentences.** Dense sentences the reader must re-parse → split, one idea per sentence. Over-compressed fragments dropping articles and verbs → write the whole sentence. Vary the lengths.

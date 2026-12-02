@@ -7,7 +7,7 @@ description: "Create a work branch from a description, ticket, issue, or current
 
 Shell-read before creating or switching to the branch (reuse session reads): `<project-root>/docs/git-hosts.md`. If a spec is missing, report the gap and use a documented fallback.
 
-Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+Use the interactive question tool for user-facing questions when available.
 
 # Branch From Argument or Work
 
@@ -20,19 +20,19 @@ Create and switch to a categorized branch. All git/gh operations follow `git-hos
 
 ### 1. Interpret Arguments
 
-Classify the explicit argument first. A forwarded `<ticket-url>` counts as the ticket argument; a forwarded `<ticket-mode>` = `skip` suppresses session inference — `<arg-mode>` = `none`. Otherwise, without an explicit argument, use the unambiguous ticket targeted by the session's current work; ambiguous → ask. Classify the result → `<arg-mode>` (`description`|`ticket`|`none`) + `<branch-context>`:
+Classify the explicit argument first. A forwarded `<ticket-url>` counts as the ticket argument; a forwarded `<ticket-mode>` = `skip` suppresses session inference and sets `<arg-mode>` = `none`. Otherwise, without an explicit argument, use the unambiguous ticket targeted by the session's current work; ambiguous → ask. Classify the result → `<arg-mode>` (`description`|`ticket`|`none`) + `<branch-context>`:
 
-- **Description** — free-form text, not a URL/issue link → use directly as `<branch-context>`.
-- **Ticket/issue link** — get a ticket brief (see Ticket Brief) scoped to title and purpose — plus labels/type for branch naming only when no `<branch-category>` is forwarded → `<branch-context>`. A forwarded `<ticket-brief-result>` covering that scope → reuse it directly, no second read; a forwarded blocker for the same reference → accept it as the final lookup outcome, never retry. No usable brief → fall back to a slug-relevant fragment (issue number, path slug); note the gap.
-- **None** — no argument or session ticket; `<branch-context>` empty; name derived from git changes (Step 2).
+- **Description:** free-form text, not a URL/issue link → use directly as `<branch-context>`.
+- **Ticket/issue link:** get a ticket brief (see Ticket Brief) scoped to title and purpose, plus labels/type for branch naming only when no `<branch-category>` is forwarded → `<branch-context>`. A forwarded `<ticket-brief-result>` covering that scope → reuse it directly, no second read; a forwarded blocker for the same reference → accept it as the final lookup outcome, never retry. No usable brief → fall back to a slug-relevant fragment (issue number, path slug); note the gap.
+- **None:** no argument or session ticket; `<branch-context>` empty; name derived from git changes (Step 2).
 
 ### 2. Load Changes
 
-Always runs — git changes are validated every invocation.
+Validate git changes every invocation.
 
 Pre-scan forwarded → use `<current-branch>`, `<uncommitted>`, `<ahead-commits>`, `<change-summary>`, `<branch-category>` directly; skip to Step 3.
 
-Otherwise: (1) load change state per the table → `<current-branch>`, `<uncommitted>`; (2) `<uncommitted>` empty → check ahead — `origin/<current-branch>..<current-branch>`, or `origin/<default>..HEAD` on a detached `HEAD` (sync per `git-hosts.md` first — stale `origin/` refs lie) → `<ahead-commits>`; (3) analyze scope — primary `<uncommitted>`, fallback `<ahead-commits>` — group into logical themes, summarize what and why (not how) → `<change-summary>`.
+Otherwise: (1) load change state per the table → `<current-branch>`, `<uncommitted>`; (2) `<uncommitted>` empty → check ahead using `origin/<current-branch>..<current-branch>`, or `origin/<default>..HEAD` on a detached `HEAD` (sync per `git-hosts.md` first to avoid stale refs) → `<ahead-commits>`; (3) analyze `<uncommitted>`, or `<ahead-commits>` as fallback. Group into logical themes and summarize what and why → `<change-summary>`.
 
 ### 3. Check Blockers
 
@@ -55,7 +55,7 @@ Slug: concise kebab-case, 2-4 descriptive words → `<branch-slug>`. Source: `de
 
 ### 5. Create and Checkout Branch
 
-`<branch-category>/<branch-slug>` via git host branch create or `git checkout -b` per the table. Base: `<uncommitted>` or `<ahead-commits>` non-empty → current checkout; else `origin/<default>` (fresh from the Step-2 sync) — passed to the branch-create operation only when it accepts a base. Never track the base: the new branch must have no upstream, so a later publish establishes `origin/<new-branch>` — verify after creation. Branch exists → retry once with numeric suffix (`-2`) → `<new-branch>`.
+`<branch-category>/<branch-slug>` via git host branch create or `git checkout -b` per the table. Base: `<uncommitted>` or `<ahead-commits>` non-empty → current checkout; else `origin/<default>` (fresh from the Step-2 sync), passed to the branch-create operation only when it accepts a base. Never track the base: the new branch must have no upstream, so a later publish establishes `origin/<new-branch>`. Verify after creation. Branch exists → retry once with numeric suffix (`-2`) → `<new-branch>`.
 
 Output the new branch name. Pull or publish only when the user explicitly requests it.
 

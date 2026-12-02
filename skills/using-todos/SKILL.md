@@ -13,7 +13,7 @@ Create the list only when execution spans three or more steps, multiple files, d
 
 - One item = one outcome the session must produce or verify; split compounds.
 - Write each item as a short imperative naming the outcome and target.
-- Order by dependency; keep one `in_progress` item per active execution stream — exactly one for serial work.
+- Order by dependency; keep one `in_progress` item per active stream, exactly one for serial work.
 - Keep rich workflow metadata (file, symbol, patch, evidence, scenario, dependency) in the workflow's own artifact. When the native schema has only content and status, project one concise item per executable outcome instead of copying the artifact.
 - When execution and reasoning both need tracking, reserve the native list for execution outcomes; keep the thought chain in its reasoning medium.
 - Keep coverage maps, test plans, patch inventories, and ticket checklists in their workflows.

@@ -5,13 +5,13 @@ description: "Implement a ticket or planned change on an existing feature/fix br
 
 ## Required `<project-root>/docs` reads
 
-Shell-read before implementing: `<project-root>/docs/code-navigation.md`, `<project-root>/docs/git-hosts.md`; also read `<project-root>/docs/issue-trackers.md` when a ticket is supplied. Specs may be gitignored — missing → note gap, never invent.
+Shell-read before implementing: `<project-root>/docs/code-navigation.md`, `<project-root>/docs/git-hosts.md`; also read `<project-root>/docs/issue-trackers.md` when a ticket is supplied. Specs may be gitignored; if missing, note the gap and do not invent.
 
 Use git host operations (`git-hosts.md`) for branch check and pull latest; all git host tools need `repo_path`.
 
 ## Canon
 
-- Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+- Use the interactive question tool for user-facing questions when available.
 - **Request-shaped scope.** `<request-shape>` = type (`fix`, `change`, `feature`), requested outcome, explicit constraints, and smallest implied boundary. `fix` restores existing behavior at its owner; `change` modifies existing code/behavior through the module's current pattern without adding capability; `feature` adds a capability or workflow. Keep discoveries outside the boundary out of the diff; report them separately.
 - **Proof before structure.** Existing behavior owners are the default surfaces. A new service, class, layer, module, file, or copied behavior needs `<reuse-proof>`: nearest owner/analog checked (`file:line`, or searched scope with `none found`), governing-pattern fit/gap, contract/side-effect fit/gap, exact wiring or smallest compatible entry point, and either the uncovered behavior plus why that extension cannot safely cover it or the explicit user requirement mandating the structure. Structural names in specs, checklists, targets, or patches are suggested mechanics unless explicitly required.
 - **Verified or asked.** Ground material behavior, scope, target, and pattern claims in the authoritative request/spec, current code, or explicit user decision. Consume verified spec decisions, file targets, and constraints as settled; validate their current-code fit, but do not reopen ticket ambiguity or re-prove what the spec already settled. Resolve code-answerable unknowns in Step 4; unresolved material unknowns go to Step 6. Never use plausible defaults.
@@ -40,14 +40,14 @@ Primary ticket load fails or `BLOCKED` → report and stop. Without a ticket, de
 
 ## 3. Detect & Use Working Branch
 
-Load branch + status → `<current-branch>`; relevance uses the work title/summary slug, not the ticket id — same derivation as `new-branch`.
+Load branch + status → `<current-branch>`; relevance uses the work title/summary slug, not the ticket id, as in `new-branch`.
 
-**Hard rules — no exceptions:**
+**Hard rules:**
 
-- NEVER create a branch — no `git checkout -b`, branch-create tool, or `new-branch` invocation.
-- NEVER check out a branch other than `master`/`main` — no searching local/remote matches or switching to an existing feature/fix branch.
+- NEVER create a branch: no `git checkout -b`, branch-create tool, or `new-branch` invocation.
+- NEVER check out a branch other than `master`/`main`: no searching local/remote matches or switching to an existing feature/fix branch.
 - The only permitted switch is to `master`/`main`, only when the current branch is unrelated.
-- Uncommitted changes → STOP; ask the user to stash/commit first — never discard.
+- Uncommitted changes → STOP; ask the user to stash/commit first. Never discard them.
 
 **Resolution:**
 
@@ -58,7 +58,7 @@ Load branch + status → `<current-branch>`; relevance uses the work title/summa
 - Working branch is `master`/`main` only → pull latest (`git pull origin master` for master).
 - Confirm clean state before proceeding.
 
-**Conditional: upstream divergence** — rebase `@{u}` only when the replay range is linear. A merge in `@{u}..HEAD` → STOP. Clean replay → continue; conflict → `git rebase --abort`, STOP, and report. Merge commits can carry edits a clean replay silently drops.
+**Conditional: upstream divergence:** rebase `@{u}` only when the replay range is linear. A merge in `@{u}..HEAD` → STOP. Clean replay → continue; conflict → `git rebase --abort`, STOP, and report. Merge commits can carry edits a clean replay silently drops.
 
 ## 4. Gather Codebase Context
 
@@ -78,9 +78,9 @@ For each additional surface or behavior, record the concrete dependency on a req
 
 After the surface gate, derive deliverables from `<active-outcomes>`, `<implementation-shape>`, `<request-shape>`, `<spec-intent>`, `<requirement-items>`, `<acceptance-criteria>`, and checklists. Retain source item IDs; group related edits serving one outcome. Treat proposed targets and patches as starting points, not binding instructions.
 
-**Todo format** — `id` (inherited or `T1`, `T2`, …), `content` (short imperative naming the deliverable), `file` (proposed or `TBD`), `symbol`, `location`, `patch` (if useful), `status` (`pending`).
+**Todo format:** `id` (inherited or `T1`, `T2`, …), `content` (short imperative naming the deliverable), `file` (proposed or `TBD`), `symbol`, `location`, `patch` (if useful), `status` (`pending`).
 
-Rules: every active outcome maps to a deliverable; order by dependency; no workflow items (context, validation, presentation, commit); mark `in_progress` on start and `completed` once verified — never `in_progress` across context boundaries. Write outcomes as behavior on owning surfaces; structural names remain suggested unless explicit or proven. Missing active requirement → add `pending` with justification; revise when the approach changes.
+Rules: every active outcome maps to a deliverable; order by dependency; no workflow items (context, validation, presentation, commit); mark `in_progress` on start and `completed` once verified. Never leave an item `in_progress` across context boundaries. Write outcomes as behavior on owning surfaces; structural names remain suggested unless explicit or proven. Missing active requirement → add `pending` with justification; revise when the approach changes.
 
 ## 6. Resolve Open Questions (optional)
 
@@ -98,7 +98,7 @@ None hold for active outcomes → skip to Step 7. Deferred scope decisions wait 
 
 ## 7. Implement on Working Branch
 
-Implement focused, minimal changes on the resolved branch. `<spec-intent>` and `<request-shape>` bound the change — unrelated improvements, refactors, or hardening are flagged in the report, not implemented.
+Implement focused, minimal changes on the resolved branch. `<spec-intent>` and `<request-shape>` bound the change; report unrelated improvements, refactors, or hardening without implementing them.
 
 Drive off `<todo-list>`: next unimplemented `pending` → `in_progress` → implement the chosen approach. Verify immediately when useful; otherwise return the item to `pending` with an implemented-awaiting-verification note and proceed. Batch checks for related deliverables after implementation; mark `completed` only when its outcome is verified. Failed or unverified items remain pending and are reported. Fresh premise drift mid-edit → reevaluate in Step 4, reconcile the active todo, then resolve material questions in Step 6 before continuing. Exactly one `in_progress` at a time. Run focused checks as needed and relevant project checks after implementation.
 
@@ -114,4 +114,4 @@ Final report per `code-work` → *Output Discipline*: changed files (`path:line`
 
 Report `<deferred-outcomes>` and their dependencies as unfinished; ask for the scope decision after independent work is verified. Apply the Step 2 approval transition; declined or unanswered outcomes remain out of the diff.
 
-CRITICAL: STOP here. Never commit, push, or request publication approval — the user ships via commit-and-push / ship-changes.
+STOP here. Never commit, push, or request publication approval; the user ships via commit-and-push / ship-changes.

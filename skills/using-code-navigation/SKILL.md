@@ -7,16 +7,16 @@ description: "Navigate symbols, references, and implementations; use for refacto
 
 Shell-read before any code navigation lookup (reuse session reads): `<project-root>/docs/code-navigation.md`. If a spec is missing, report the gap and use a documented fallback.
 
-LSP-backed semantic ops (`code-navigation.md`) — prefer over `grep`/`read` for symbol-level work.
+Prefer LSP-backed semantic operations (`code-navigation.md`) over `grep`/`read` for symbol-level work.
 
 ## Project Activation (MANDATORY first step)
 
-Every code navigation tool requires an active project — no exceptions.
+Every code navigation tool requires an active project.
 
 1. List tools on the server once per session (`code-navigation.md`).
 2. Activate project by name (folder name; full path accepted).
 
-Re-activate: every new session, after `cwd` changes repos, or on any `No active project` error (pick the matching name from the error) — it's a missing-activation error, not an outage; activate and retry.
+Re-activate every new session, after `cwd` changes repos, or on a `No active project` error. For that error, pick the matching name, activate, and retry.
 
 ## When to Use Which Tool
 
@@ -51,12 +51,12 @@ Exact tool names and arguments: `code-navigation.md`.
 
 ## Project Setup
 
-- Activate project — switch by name or path · get current config — active project, available projects, modes · onboarding — once per project, generates initial memory · initial instructions — read once per session if unsure how to drive the tool.
+- Activate project: switch by name or path · get current config: active project, available projects, modes · onboarding: once per project, generates initial memory · initial instructions: read once per session if unsure how to drive the tool.
 
 ## Limits and Fallbacks
 
-- LSP must support the language — dynamic/eval'd symbols, Blade templates, config arrays → `grep`/`read`.
-- Find referencing symbols needs `relative_path` (a file, not a directory) from a prior find symbol; external deps use `<ext...>` identifiers — never guess.
-- Line numbers are 0-based — adjust against `read` output (1-based).
+- LSP must support the language; dynamic/eval'd symbols, Blade templates, config arrays → `grep`/`read`.
+- Find referencing symbols needs `relative_path` (a file, not a directory) from a prior find symbol; external deps use `<ext...>` identifiers. Never guess.
+- Line numbers are 0-based; adjust against `read` output (1-based).
 - `depth` before `include_body=true`; bodies only for needed methods.
-- Batch independent queries — find symbol, references, implementations in parallel.
+- Batch independent symbol, reference, and implementation queries.

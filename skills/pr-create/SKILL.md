@@ -5,13 +5,13 @@ description: "Open a pull request for the current branch, standalone or during s
 
 ## Required `<project-root>/docs` reads
 
-Shell-read before creating the PR (reuse session reads): `<project-root>/docs/git-hosts.md`, `<project-root>/docs/issue-trackers.md` (Step 9 only — a ticket to link). If a spec is missing, report the gap and use a documented fallback.
+Shell-read before creating the PR (reuse session reads): `<project-root>/docs/git-hosts.md`, `<project-root>/docs/issue-trackers.md` (Step 9 only when linking a ticket). If a spec is missing, report the gap and use a documented fallback.
 
-Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+Use the interactive question tool for user-facing questions when available.
 
 ## Operations
 
-MCP tools take business-level inputs (title, body, base, head) — no CLI flags. All git host ops per `git-hosts.md` (detect branch+default base, check uncommitted, fetch base+diff, push, create issue, create/view PR, auth). Ticket comments via issue tracker update-ticket (`issue-trackers.md`).
+MCP tools take business-level inputs (title, body, base, head), not CLI flags. All git host ops per `git-hosts.md` (detect branch+default base, check uncommitted, fetch base+diff, push, create issue, create/view PR, auth). Ticket comments via issue tracker update-ticket (`issue-trackers.md`).
 
 As a subskill, the invoking skill owns Steps 1-9; on "Nothing to ship.", proceed to Step 3 blockers.
 
@@ -23,8 +23,8 @@ Base branch → `<base>`; explicit auto-create ticket → `<ticket-mode>` = `aut
 
 ### 2. Load & Analyze Changes
 
-- **Context.** `git branch --show-current` → `<current-branch>` (`git-hosts.md`). No `<base>` → detect default base per spec fallback. `<resolved-base>` = user `<base>` or detected default (strip `origin/`). Use `<remote-base>` = `origin/<resolved-base>` for all comparisons — the local base is often stale.
-- **Changes.** Rescan worktree and index, listing individual untracked files; fetch `<resolved-base>` from `origin`. Diff against `<remote-base>` with **three-dot syntax** (`...`) — mandatory, excludes base-branch-only changes: ahead log, `git diff --stat`, `git diff` → `<changes>`.
+- **Context.** `git branch --show-current` → `<current-branch>` (`git-hosts.md`). No `<base>` → detect default base per spec fallback. `<resolved-base>` = user `<base>` or detected default (strip `origin/`). Use `<remote-base>` = `origin/<resolved-base>` for all comparisons; the local base is often stale.
+- **Changes.** Rescan worktree and index, listing individual untracked files; fetch `<resolved-base>` from `origin`. Diff against `<remote-base>` with **three-dot syntax** (`...`) to exclude base-branch-only changes: ahead log, `git diff --stat`, `git diff` → `<changes>`.
 
 ### 3. Check Blockers
 
@@ -34,9 +34,9 @@ Uncommitted changes outside `<excluded>` → STOP (report + list files). A stage
 
 `<change-summary>` forwarded → reuse verbatim, skip re-analysis. Otherwise derive from commits ahead of `<remote-base>`: review messages, group into 2-4 themes, summarize what and why (not how) → `<change-summary>`.
 
-### 5. Load PR Template — BLOCKER
+### 5. Load PR Template
 
-**Mandatory gate — do not compose `<pr-body>` until this completes. Most common failure mode.**
+Do not compose `<pr-body>` until this gate completes.
 
 Probe all repo PR-template locations once. Keep the selected template verbatim in `<pr-template>`; set it to `none` only when the completed probe finds none. Step 6 fills it.
 
@@ -44,7 +44,7 @@ Probe all repo PR-template locations once. Keep the selected template verbatim i
 
 Generate `<pr-title>`, `<issue-summary>`, `<pr-body>`, and (when `auto`) `<ticket-title>`/`<ticket-body>` from `<resolved-base>`, `<ticket-mode>`, `<ticket-url>` (when `provided`), `<additional-context>`, `<pr-template>`.
 
-`<pr-title>`: `<prefix>: <message>` — lowercase, under 50 chars. Prefixes: feat, fix, chore, docs, refactor, test, style; prefix = the dominant change type.
+`<pr-title>`: `<prefix>: <message>`, lowercase, under 50 chars. Prefixes: feat, fix, chore, docs, refactor, test, style; prefix = the dominant change type.
 
 `<issue-summary>`: 1-2 sentences explaining the problem the PR solves. For `provided`, use the forwarded `<ticket-brief-result>` if it matches `<ticket-url>`, including a blocker as the final lookup result. Only without a matching result, get a ticket brief (see Ticket Brief) for that reference, scoped to the problem the PR addresses. No usable brief → note the gap outside the PR and infer from `<changes>`. For `auto` or `skip`, infer from `<changes>` directly. Include only details appropriate for the PR audience. Restate the problem even when linking `<ticket-url>`.
 
@@ -52,7 +52,7 @@ Generate `<pr-title>`, `<issue-summary>`, `<pr-body>`, and (when `auto`) `<ticke
 
 Otherwise: `provided` → use it; `skip` → `SKIPPED`.
 
-**Compose `<pr-body>` from `<pr-template>`:** ≠ `none` → template verbatim as skeleton; fill placeholders/sections (`## Ticket`, `## Description`, `## Checklist`) from `<changes>` + `<ticket-url>` + `<issue-summary>`; preserve structure, headings, reviewer checkboxes — fill only, don't restructure; do NOT use the Step-8 hardcoded body. `<issue-summary>` must appear in the body: merge into the template's description section, else append a `## Issue` section — the sole permitted structure change. `none` → the Step-8 default structure.
+**Compose `<pr-body>` from `<pr-template>`:** ≠ `none` → template verbatim as skeleton; fill placeholders/sections (`## Ticket`, `## Description`, `## Checklist`) from `<changes>` + `<ticket-url>` + `<issue-summary>`; preserve structure, headings, and reviewer checkboxes. Do not use the Step-8 hardcoded body. `<issue-summary>` must appear in the body: merge into the template's description section, else append a `## Issue` section as the sole permitted structure change. `none` → the Step-8 default structure.
 
 ### 7. Push Branch
 
@@ -86,7 +86,7 @@ Skip when `<ticket-url>` = `SKIPPED` AND `<pr-body>` references no issues.
 
 Reuse the creation workflow's authorization for verified, in-scope tickets. A stray or ambiguous reference is not consent to post; ask only if the target or intended link remains unresolved.
 
-Collect every unique issue reference: `<ticket-url>` (unless `SKIPPED`) + issue URLs or `#N`/`OWNER/REPO#N` in `<pr-body>` (`#N` resolves against the current repo). For each verified, in-scope reference, post `PR: <pr-url>` via the issue tracker update-ticket operation (`issue-trackers.md`); CLI fallback `gh issue comment <issue-ref> --body "PR: <pr-url>"`. Report any ticket lacking a matching tracker operation — don't skip silently.
+Collect every unique issue reference: `<ticket-url>` (unless `SKIPPED`) + issue URLs or `#N`/`OWNER/REPO#N` in `<pr-body>` (`#N` resolves against the current repo). For each verified, in-scope reference, post `PR: <pr-url>` via the issue tracker update-ticket operation (`issue-trackers.md`); CLI fallback `gh issue comment <issue-ref> --body "PR: <pr-url>"`. Report any ticket lacking a matching tracker operation.
 
 ## Ticket Brief
 

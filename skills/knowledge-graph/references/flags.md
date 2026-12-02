@@ -4,25 +4,25 @@ Load only when the flag was passed or the feature is invoked. Scripts live in `s
 
 ## --obsidian
 
-Skip unless given. `Obsidian vault` script — run before Step 9 while `graphify-out/.graphify_labels.json` is still available:
+Skip unless given. Run the `Obsidian vault` script before Step 9 while `graphify-out/.graphify_labels.json` is still available:
 
 <!-- script: see references/scripts.md §Step 6 - Obsidian vault (only if --obsidian) -->
 
 ## --wiki
 
-Agent-crawlable export — `index.md` plus one article per community and god-node articles. Run before Step 9 while `graphify-out/.graphify_labels.json` is still available:
+Agent-crawlable export: `index.md` plus one article per community and god-node articles. Run before Step 9 while `graphify-out/.graphify_labels.json` is still available:
 
 <!-- script: see references/scripts.md §Step 6b - Wiki (only if --wiki) -->
 
 ## --neo4j / --neo4j-push <uri>
 
-`--neo4j` — Cypher file for manual import:
+`--neo4j`: Cypher file for manual import:
 <!-- script: see references/scripts.md §Step 7 - Neo4j export (only if --neo4j) -->
 
-`--neo4j-push [<uri>]` — push to a running Neo4j; an omitted URI reuses the session per the Usage rule in `build.md` before falling back to the default; ask for credentials if not provided:
+`--neo4j-push [<uri>]`: push to a running Neo4j; an omitted URI reuses the session per the Usage rule in `build.md` before falling back to the default; ask for credentials if not provided:
 <!-- script: see references/scripts.md §Step 7 - Neo4j push (only if --neo4j-push) -->
 
-Defaults: URI `bolt://localhost:7687`, user `neo4j`. MERGE-based — safe to re-run, no duplicates.
+Defaults: URI `bolt://localhost:7687`, user `neo4j`. MERGE-based; safe to re-run without duplicates.
 
 ## --svg / --graphml
 
@@ -48,11 +48,11 @@ Debounce (default 3s): waits for file activity to stop so parallel writes trigge
 
 ## git commit hook
 
-Post-commit hook auto-rebuilds the graph after every commit — no background process:
+Post-commit hook rebuilds the graph after every commit without a background process:
 
 <!-- script: see references/scripts.md §git commit hook -->
 
-Detects changed code files, re-runs AST on them, rebuilds `graph.json`/`GRAPH_REPORT.md`. Doc/image changes ignored — run `/graphify --update` manually.
+Detects changed code files, re-runs AST on them, and rebuilds `graph.json`/`GRAPH_REPORT.md`. Doc/image changes are ignored; run `/graphify --update` manually.
 
 ## Devin always-on context
 

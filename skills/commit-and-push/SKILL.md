@@ -45,13 +45,13 @@ Otherwise:
 
 Skip if `<included>` is empty (push ahead commits only).
 
-Commit message: `<prefix>: <message>` — lowercase, under 50 chars, no body. Prefixes: feat, fix, chore, docs, refactor, test, style.
+Commit message: `<prefix>: <message>`, lowercase, under 50 chars, no body. Prefixes: feat, fix, chore, docs, refactor, test, style.
 
 Commit:
-1. Stage `<included>` explicitly (file paths from Step 2). A staged `<excluded>` path must not enter the commit — unstage it or keep the commit pathspec-limited to `<included>`; a committed excluded file reaches the remote on push.
+1. Stage `<included>` explicitly (file paths from Step 2). A staged `<excluded>` path must not enter the commit; unstage it or keep the commit pathspec-limited to `<included>`.
 2. Generate message from `<change-summary>` and `<additional-context>`.
 3. Commit via git host commit or `git commit -m`; store `<hash>`.
 
 ### 5. Push to Remote
 
-Record the push destination's remote tip before pushing → `<remote-tip>` (`@{u}`, else `origin/<branch>`). Push via git host push or `git push`; no upstream → `git push -u origin <branch>`. Rejected non-fast-forward (remote moved) → fetch the pushed-to remote ref — not `@{u}` when it names a different ref; a rejected first `push -u` → fetch `origin <branch>` — then `git rebase --onto <new-tip> <remote-tip>`: only local commits replay, a plain rebase could republish replaced upstream commits; linear range only (no merge commits): clean → retry the push once; conflict → `git rebase --abort`, STOP and report — never force-push. Any other failure → STOP, report the error. Success → output HEAD's `<hash>` + actual `<push-target>` (remote and full branch ref); if the destination cannot be established, mark it unknown.
+Record the push destination's remote tip before pushing → `<remote-tip>` (`@{u}`, else `origin/<branch>`). Push via git host push or `git push`; no upstream → `git push -u origin <branch>`. Rejected non-fast-forward → fetch the pushed-to remote ref, not `@{u}` when it names a different ref. For a rejected first `push -u`, fetch `origin <branch>`. Then `git rebase --onto <new-tip> <remote-tip>` to replay only local commits; a plain rebase could republish replaced upstream commits. Allow only a linear range without merge commits. Clean → retry once; conflict → `git rebase --abort`, stop and report. Never force-push. Any other failure → stop and report. Success → output HEAD's `<hash>` and actual `<push-target>` (remote and full branch ref); if the destination cannot be established, mark it unknown.

@@ -14,13 +14,13 @@
 | `--obsidian` | Generate Obsidian vault (one file per node) |
 | `--wiki` | Build agent-crawlable wiki |
 | `--svg`/`--graphml` | Export graph.svg/graph.graphml |
-| `--neo4j` / `--neo4j-push [<url>]` | Export Cypher file / push to running Neo4j — omitted URL reuses the session per the rule below |
+| `--neo4j` / `--neo4j-push [<url>]` | Export Cypher file / push to running Neo4j; omitted URL reuses the session per the rule below |
 | `--mcp` | Start MCP stdio server |
 | `--watch` | Watch folder, auto-rebuild on changes |
-| `add [<url>]` | Fetch URL, save under the corpus root's `raw/`, update graph — omitted URL reuses the session per the rule below |
+| `add [<url>]` | Fetch URL, save under the corpus root's `raw/`, update graph; omitted URL reuses the session per the rule below |
 | `query "<q>"` / `path "A" "B"` / `explain "X"` | Query operations (`--dfs` chain tracing, `--budget N` token cap) |
 
-`UPPER_SNAKE` tokens in scripts (`INPUT_PATH`, `LABELS_DICT`, `IS_DIRECTED`, `NEO4J_URI`…) are placeholders — substitute resolved values. For `add`, use the explicit URL first, else the unambiguous source URL from the session's current work; missing or ambiguous → ask. For `--neo4j-push`, use the explicit URL first, else the unambiguous destination URL from the session's current work. If multiple destinations fit, ask before pushing; if none fit, use the documented default in `references/flags.md`. A session URL identifies the target only; it does not authorize an unrequested add or push.
+`UPPER_SNAKE` tokens in scripts (`INPUT_PATH`, `LABELS_DICT`, `IS_DIRECTED`, `NEO4J_URI`…) are placeholders; substitute resolved values. For `add`, use the explicit URL first, else the unambiguous source URL from the session's current work; missing or ambiguous → ask. For `--neo4j-push`, use the explicit URL first, else the unambiguous destination URL from the session's current work. If multiple destinations fit, ask before pushing; if none fit, use the documented default in `references/flags.md`. A session URL identifies the target only; it does not authorize an unrequested add or push.
 
 ## When Invoked
 
@@ -57,13 +57,13 @@ After: read `graphify-out/.graphify_transcripts.json` and add transcripts to the
 
 ### Step 3 - Extract entities and relationships
 
-`--mode deep` given → `DEEP_MODE=true` on every extraction chunk in Step B2 — track from the original invocation.
+`--mode deep` given → `DEEP_MODE=true` on every extraction chunk in Step B2; track from the original invocation.
 
 Two parts: **structural** (AST, deterministic, free) and **semantic** (your model, costs tokens).
 
-> **No external API key needed — never ask or block on one.** Code extracts structurally (AST); semantic extraction (docs/papers/images only) uses your model.
+> No external API key is needed; never ask or block on one. Code extracts structurally (AST); semantic extraction (docs/papers/images only) uses your model.
 
-**Run Part A (AST) and Part B (semantic) in parallel — start both in the same message, merge in Part C.**
+**Run Part A (AST) and Part B (semantic) in parallel.** Start both in the same message and merge in Part C.
 
 #### Part A - Structural extraction for code files
 
@@ -85,7 +85,7 @@ Process only files in `graphify-out/.graphify_uncached.txt`; all cached → skip
 
 **B1 - Split into chunks:** load `graphify-out/.graphify_uncached.txt`; chunks of 20-25 files; each image its own chunk; group same-directory files together.
 
-**B2 - Extract each chunk — ALL in parallel.** For each chunk run the extraction prompt in `references/extraction-prompt.md`, filling `FILE_LIST`.
+**B2 - Extract each chunk in parallel.** For each chunk run the extraction prompt in `references/extraction-prompt.md`, filling `FILE_LIST`.
 
 **B3 - Cache and merge.** Wait for all chunks. `graphify-out/.graphify_chunk_N.json` on disk = success signal. Valid JSON with `nodes`+`edges` → include and save to cache. Missing/invalid → warn, skip the chunk, do not abort. More than half failed/missing → stop and tell the user to re-run.
 
@@ -107,7 +107,7 @@ Clean up: `rm -f graphify-out/.graphify_cached.json graphify-out/.graphify_uncac
 
 ### Step 4 - Build graph, cluster, analyze, generate outputs
 
-`build_from_json()` takes `directed=IS_DIRECTED` — `True` if `--directed` was given, else `False`, except for updates as specified below. `ALLOW_UPDATE_SHRINK` defaults to `False`; the `--update` section sets it on the verified update path.
+`build_from_json()` takes `directed=IS_DIRECTED`: `True` if `--directed` was given, else `False`, except for updates as specified below. `ALLOW_UPDATE_SHRINK` defaults to `False`; the `--update` section sets it on the verified update path.
 
 <!-- script: see references/scripts.md §Step 4 - Build graph, cluster, analyze, generate outputs -->
 
@@ -145,13 +145,13 @@ Report the output directory, requested outputs, and any failures. Summarize repo
 
 A complete fresh extraction on change avoids grafting deltas onto the lossy exported graph; cached semantic results are reused and unchanged runs still stop early. Identify the original corpus root independently of the requested path: use reliable session evidence or the root in `graphify-out/GRAPH_REPORT.md`'s `Graph Report - <root>` heading when it can be resolved unambiguously against the original build's working directory. If the report is missing, stale, or its relative path cannot be resolved reliably, ask the user for the original root before detection. Compare any requested path to that root after resolving both paths; a different root is a separate build, never an update of this graph.
 
-Run incremental detection. No changed or deleted files → stop. Snapshot the published graph to a run-local `<old-graph>` — on snapshot failure, stop before publishing. Read its node-link `directed` boolean; use it for `IS_DIRECTED` throughout Steps 4–9 unless the user explicitly requests a direction change. Missing or invalid direction → stop and report. Run Steps 2–3 on the full current corpus with the semantic cache. If any required input was skipped or failed, stop before Step 4 and leave the published graph and manifest unchanged. Otherwise enable `ALLOW_UPDATE_SHRINK` and run Steps 4–9; publish a smaller nonempty graph only through the staged export — leave the existing graph intact on failed export. Diff after successful Step 4; on success or failure remove only the run-created `<old-graph>` file.
+Run incremental detection. No changed or deleted files → stop. Snapshot the published graph to a run-local `<old-graph>`; on snapshot failure, stop before publishing. Read its node-link `directed` boolean; use it for `IS_DIRECTED` throughout Steps 4–9 unless the user explicitly requests a direction change. Missing or invalid direction → stop and report. Run Steps 2–3 on the full current corpus with the semantic cache. If any required input was skipped or failed, stop before Step 4 and leave the published graph and manifest unchanged. Otherwise run Steps 4–9 with the shrink guard below. Diff after successful Step 4; on success or failure remove only the run-created `<old-graph>` file.
 
 <!-- script: see references/scripts.md §--update - Detect incremental changes -->
 
 <!-- script: see references/scripts.md §--update - Save old graph for diff -->
 
-Set `ALLOW_UPDATE_SHRINK` = `True` in Step 4 only on this verified update path — complete extraction with no skipped or failed required inputs plus a verified deletion or changed content; default `False`. On `True`, Step 4 exports to a run-local temp in the same filesystem and atomically replaces `graphify-out/graph.json` on success; the empty-graph guard still applies.
+Set `ALLOW_UPDATE_SHRINK` = `True` only after a verified change and complete extraction. Step 4 uses a same-filesystem temporary export and atomic replacement; the empty-graph guard still applies. Leave the existing graph intact on failed export.
 
 After successful Step 4, diff the saved and published graphs:
 
@@ -175,6 +175,6 @@ Fetch a URL, add to the corpus, update the graph:
 
 <!-- script: see references/scripts.md §/graphify add - Fetch URL and add to corpus -->
 
-Set `AUTHOR`/`CONTRIBUTOR` to the user's name when provided. Resolve the existing graph's corpus root as in `--update`, or ask before fetching. Save under `<corpus-root>/raw`, then run `--update` on `<corpus-root>` — do not rebuild from `./raw` alone.
+Set `AUTHOR`/`CONTRIBUTOR` to the user's name when provided. Resolve the existing graph's corpus root as in `--update`, or ask before fetching. Save under `<corpus-root>/raw`, then run `--update` on `<corpus-root>`; do not rebuild from `./raw` alone.
 
 URL types (auto-detected): Twitter/X → oEmbed → `.md` · arXiv → abstract+metadata `.md` · PDF → `.pdf` · images → downloaded, vision extraction next build · any webpage → html2text → markdown.

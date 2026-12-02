@@ -7,7 +7,7 @@ description: "Merge the latest master or main branch into a PR branch and resolv
 
 Shell-read before loading PR metadata: `<project-root>/docs/git-hosts.md`. If missing or incomplete, note the gap; use a supported git host or CLI fallback.
 
-Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+Use the interactive question tool for user-facing questions when available.
 
 ## 1. Identify the PR and branches
 
@@ -19,9 +19,9 @@ Choose the source branch from the base repository: the PR base if it is `master`
 
 Inspect the worktree, index, and Git operation state before switching or merging. If there are uncommitted or untracked changes, an existing merge/rebase, or a PR branch checked out in another worktree, stop and preserve them.
 
-Fetch the PR head from its head repository and record its commit → `<pr-head-commit>`. Check out the PR branch at that commit — an existing local `<pr-branch>` counts only when its upstream is the head repository's `refs/heads/<pr-branch>`; a same-named branch without that upstream is a collision → check out a distinct ref at `<pr-head-commit>`, never modify it. An existing local branch behind → sync it yourself: fast-forward to `<pr-head-commit>` — behind alone never blocks. Ahead of it → continue; the push publishes the local commits with the merge — flag them in the report. Diverged → `git rebase <pr-head-commit>` only when the replay range is linear — merge commits can carry edits a clean replay silently drops → a merge in the range → stop; a clean replay — already-upstream commits drop on their own — → continue, flag the replayed commits in the report; conflict → `git rebase --abort`, stop and report. Verify the checked-out branch and that `<pr-head-commit>` is an ancestor of it; record the checked-out tip → `<aligned-tip>`. Never reset, overwrite, or discard local work.
+Fetch the PR head from its head repository and record its commit → `<pr-head-commit>`. Check out the PR branch at that commit. An existing local `<pr-branch>` counts only when its upstream is the head repository's `refs/heads/<pr-branch>`; a same-named branch without that upstream is a collision → check out a distinct ref at `<pr-head-commit>`, never modify it. An existing local branch behind → fast-forward to `<pr-head-commit>`; behind alone never blocks. Ahead of it → continue; the push publishes the local commits with the merge, so flag them in the report. Diverged → `git rebase <pr-head-commit>` only when the replay range is linear; merge commits can carry edits a clean replay silently drops. A merge in the range → stop; a clean replay (already-upstream commits drop on their own) → continue, flag the replayed commits in the report; conflict → `git rebase --abort`, stop and report. Verify the checked-out branch and that `<pr-head-commit>` is an ancestor of it; record the checked-out tip → `<aligned-tip>`. Never reset, overwrite, or discard local work.
 
-Fetch the chosen source branch from the base repository and record its fetched commit → `<source-commit>`. Already an ancestor of `<pr-head-commit>` → report that the branch is current and stop. Already an ancestor of `<aligned-tip>` → the merge exists locally unpublished — skip to Step 4's approval gate; Step 5 then pushes the tip with nothing to complete.
+Fetch the chosen source branch from the base repository and record its fetched commit → `<source-commit>`. Already an ancestor of `<pr-head-commit>` → report that the branch is current and stop. Already an ancestor of `<aligned-tip>` → the merge exists locally unpublished; skip to Step 4's approval gate. Step 5 then pushes the tip with nothing to complete.
 
 ## 3. Merge and resolve
 
@@ -29,7 +29,7 @@ Prepare `<merge-message>` using the repository's commit convention. Start a non-
 
 If conflicts exist, anchor `<pr-intent>` at the smallest sufficient scope. A localized mechanical conflict fully explained by both sides → use title, body, and the conflicting hunks. Behavioral or product-shaping conflicts → add ticket briefs (see Ticket Brief) for the issue/card references needed to settle the intent or constraints behind those hunks. For each scope-relevant target PR decision reference returned by a needed brief, reuse loaded feedback or retrieve only that decision and its status context (`git-hosts.md`); unavailable or ambiguous → note the gap. A needed but unusable brief → fall back to title/body plus any verified decision; note the gap.
 
-Investigate each conflict using the merge base, both sides, and the surrounding behavior. Preserve the intent of both changes — judge the PR side against `<pr-intent>`; do not blindly select one side. Resolve and stage each affected path, including deletions and renames. The base removing or replacing behavior `<pr-intent>` assumes is premise drift → a product decision per below, never a silent resolution.
+Investigate each conflict using the merge base, both sides, and the surrounding behavior. Preserve the intent of both changes and judge the PR side against `<pr-intent>`; do not blindly select one side. Resolve and stage each affected path, including deletions and renames. The base removing or replacing behavior `<pr-intent>` assumes is premise drift → a product decision per below, never a silent resolution.
 
 If a conflict requires a product decision or cannot be resolved safely, leave the merge pending and ask the user. Only with explicit approval to abort, abort the pending merge and stop without pushing.
 
