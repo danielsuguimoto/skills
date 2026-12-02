@@ -26,9 +26,13 @@ Explicit ticket reference/URL → `<ticket-url>`. Otherwise, if the request expl
 When `<ticket-url>` exists:
 
 1. Reuse current in-session evidence when it covers requirements, decisions, patch status, linked implementation evidence, and notes posted this session. Otherwise load the primary ticket body, checklists, and needed comments via `issue-trackers.md`. Inspect older comments only when no current authoritative spec or reviewed decision summary covers prior requirements/decisions. A missing ticket-load tool → `BLOCKED` with `NO_MCP_ACCESS` only while material gaps remain.
-2. Apply the same scoped loading to a source ticket (`refUrl`, links, or body) or another linked ticket only when its decisions inform implementation. Read attachments or nested links only when needed for the original problem, requirements, decisions, or supersession → `<attachment-insights>`. Record material gaps.
+2. Load the linked original request when the primary ticket is a derived spec or triage summary and the source is needed to establish its boundary; otherwise load linked tickets only when their decisions inform implementation. Read attachments or nested links only when needed for the original problem, requirements, decisions, or supersession → `<attachment-insights>`. Record material gaps.
 3. Establish whether proposed patches were superseded by a later spec revision; supersession without replacement removes the patch. If current status is uncertain, record the gap and do not apply the patch.
-4. Anchor `<spec-intent>` in the original problem, requested behavior, acceptance criteria, and explicit user decisions. Derive `<request-shape>` from the original request or approved plan. Treat targets, patches, Solution mechanics, and checklist mechanics as proposals unless explicitly required.
+4. Anchor `<spec-intent>` in the original problem, requested behavior, acceptance criteria, and explicit user decisions. Derive `<request-shape>` from the original request or explicitly selected plan. Separate requester asks and user decisions from agent-generated diagnoses and proposals. Treat targets, patches, Solution mechanics, and checklist mechanics as proposals unless explicitly required.
+
+For each required outcome, identify the source ask or user decision it serves, or the concrete dependency on one. Partition product outcomes shown to exceed the source in a derived spec and outcomes dependent on them into `<deferred-outcomes>`; the remaining requirements are `<active-outcomes>`. Exclude deferred outcomes from Steps 4–7, implement and verify independent active work, then surface the mismatch and ask for a decision in Step 8. No independent active work → ask before proceeding. An explicit instruction to implement the supplied spec or a broader plan is authoritative for its stated scope; report the mismatch without asking for duplicate approval. If the source is unavailable, report the gap without inventing intent or treating absence as a proven mismatch.
+
+When the user approves deferred work, record the decision in `<spec-intent>`, update `<request-shape>`, and recompute the partition and dependencies: promote approved outcomes and newly unblocked dependents to `<active-outcomes>`, retaining other deferred work. No active outcomes → stop. Approval before branch setup → finish Step 2, then continue at Step 3; approval after Step 8 → return to Step 4, preserving verified independent work unaffected by the decision.
 
 Returns (distilled): `<ticket-name>`, `<ticket-url>`, `<ticket-id>`, `<ticket-title>`, `<ticket-summary>`, `<ticket-board>`/`<ticket-websiteId>`, `<ticket-list>`/`<ticket-state>`, `<feature-area>`, `<spec-intent>`, `<request-shape>`, `<acceptance-criteria>`, `<related-entities>`, `<blockers>`, `<gaps>`, `<requirement-items>` (parsed, not yet a todo list).
 
@@ -58,23 +62,25 @@ Load branch + status → `<current-branch>`; relevance uses the work title/summa
 
 ## 4. Gather Codebase Context
 
-Inspect only what is needed to map verified requirements to current code: affected paths, relevant callers, conventions, governing patterns, proposed targets, and the premise (bug path, invariant, or behavior `<spec-intent>` assumes). Resolve targets against current code and report material premise drift → `<context-files>`.
+Inspect only what is needed to map `<active-outcomes>` to current code: affected paths, relevant callers, conventions, governing patterns, proposed targets, and the premise (bug path, invariant, or behavior `<spec-intent>` assumes). Resolve targets against current code and report material premise drift → `<context-files>`.
 
 If tool access is `BLOCKED`, use scoped fallback discovery: grep model/route/feature-flag names, `find_file_by_name` for controllers/repositories/resources, code navigation (`code-navigation.md`), and 1-2 key files to resolve ambiguous targets. Stop when the target mapping is concrete.
 
 **Surface gate:** verify the spec's reuse targets in current code. If reuse is unresolved, check the nearest analogous flow and relevant shared code; confirm contract and side effects fit before wiring. Complete `<reuse-proof>` before any behavior-carrying structure or copied behavior. Without proof, choose the outcome-serving existing-surface change. `<implementation-shape>` follows the owning module's governing pattern and `<request-shape>` type. If a material user decision prevents verified mapping, jump to Step 6 before building the final todo list; after the decision, return here and revalidate the affected shape.
 
-**Stop when** every required outcome maps to an existing owning surface or a structural addition backed by `<reuse-proof>` → `<implementation-shape>`.
+**Stop when** every active outcome maps to an existing owning surface or a structural addition backed by `<reuse-proof>` → `<implementation-shape>`.
 
-**Evaluate the solution:** compare proposed mechanics with current code and the simplest viable pattern-conforming alternative. If a simpler approach satisfies every required outcome and explicit constraint, use it without further approval, even when it changes targets, patches, or removes unnecessary planned steps. Update `<implementation-shape>` and retain a mapping from each required outcome to implementation or validation. Report substantive deviations and why they preserve intent; do not silently discard requirements or sync the ticket unless asked.
+**Evaluate the solution:** compare proposed mechanics with current code and the simplest viable pattern-conforming alternative. If a simpler approach satisfies every active outcome and explicit constraint, use it without further approval, even when it changes targets, patches, or removes unnecessary planned steps. Update `<implementation-shape>` and retain a mapping from each active outcome to implementation or validation. Report substantive deviations and why they preserve intent; do not silently discard requirements or sync the ticket unless asked.
+
+For each additional surface or behavior, record the concrete dependency on a required outcome; shared domain, reuse, parity, or a pre-existing defect alone is not sufficient. Preserve existing workflows for fixes unless replacement is required. Keep safeguards needed to make the selected change safe; report unrelated findings separately.
 
 ## 5. Build Todo List
 
-After the surface gate, derive deliverables from `<implementation-shape>`, `<request-shape>`, `<spec-intent>`, `<requirement-items>`, `<acceptance-criteria>`, and checklists. Retain source item IDs; group related edits serving one outcome. Treat proposed targets and patches as starting points, not binding instructions.
+After the surface gate, derive deliverables from `<active-outcomes>`, `<implementation-shape>`, `<request-shape>`, `<spec-intent>`, `<requirement-items>`, `<acceptance-criteria>`, and checklists. Retain source item IDs; group related edits serving one outcome. Treat proposed targets and patches as starting points, not binding instructions.
 
 **Todo format** — `id` (inherited or `T1`, `T2`, …), `content` (short imperative naming the deliverable), `file` (proposed or `TBD`), `symbol`, `location`, `patch` (if useful), `status` (`pending`).
 
-Rules: every required outcome maps to a deliverable; order by dependency; no workflow items (context, validation, presentation, commit); mark `in_progress` on start and `completed` once verified — never `in_progress` across context boundaries. Write outcomes as behavior on owning surfaces; structural names remain suggested unless explicit or proven. Missing requirement → add `pending` with justification; revise when the approach changes.
+Rules: every active outcome maps to a deliverable; order by dependency; no workflow items (context, validation, presentation, commit); mark `in_progress` on start and `completed` once verified — never `in_progress` across context boundaries. Write outcomes as behavior on owning surfaces; structural names remain suggested unless explicit or proven. Missing active requirement → add `pending` with justification; revise when the approach changes.
 
 ## 6. Resolve Open Questions (optional)
 
@@ -88,7 +94,7 @@ Grill the user only when at least one holds, pre-implementation or on Step-7 loo
 - The chosen change conflicts with an invariant, lifecycle hook, or convention and resolution is unclear.
 - Premise validation shows the assumed bug path, invariant, or expected behavior no longer holds and the right outcome or resolution is unclear.
 
-None hold → skip to Step 7. Grilling per `grill-with-codebase`. Record each decision into `<implementation-shape>` or the affected todo item; re-sync the todo list when it exists, not the ticket card. Stop when every question resolves; don't reopen settled decisions.
+None hold for active outcomes → skip to Step 7. Deferred scope decisions wait for Step 8 when independent work exists. Grilling per `grill-with-codebase`. Record each decision into `<implementation-shape>` or the affected todo item; re-sync the todo list when it exists, not the ticket card. Stop when every active question resolves; don't reopen settled decisions.
 
 ## 7. Implement on Working Branch
 
@@ -100,10 +106,12 @@ Drive off `<todo-list>`: next unimplemented `pending` → `in_progress` → impl
 
 ## 8. Audit & Present Implementation
 
-Reconcile the full diff against `<spec-intent>` and `<request-shape>` both ways: every required outcome demonstrated or flagged, and every diff hunk inside the request boundary and tracing to a deliverable (untraced → revert or flag). Check each new behavior-carrying service, class, layer, module, file, or copied behavior against Step 4 `<reuse-proof>`; check conformance to the owning module's governing pattern.
+Reconcile the full diff against `<spec-intent>` and `<request-shape>` both ways: every active outcome demonstrated or flagged, and every diff hunk inside the request boundary and tracing to a deliverable (untraced → revert or flag). Check each new behavior-carrying service, class, layer, module, file, or copied behavior against Step 4 `<reuse-proof>`; check conformance to the owning module's governing pattern.
 
 A structural addition missing required proof, unapproved pattern departure, avoidable addition or duplication, or implementation miss → return affected todos to `pending`, invalidate prior checks, correct and verify in Step 7 before presenting. Validation corrects concrete defects and missed requirements, not subjective refinements. If premise or surface evidence changed, return to Step 4 first. Failed or unavailable checks leave affected items pending; report the gap rather than repeating unchanged checks. Report substantive departures from proposed mechanics and why they still satisfy intent.
 
 Final report per `code-work` → *Output Discipline*: changed files (`path:line`), validation result, unfinished items, status + diff stat (`git-hosts.md` change scan).
 
-CRITICAL: STOP here. Never commit, push, or request approval — the user ships via commit-and-push / ship-changes.
+Report `<deferred-outcomes>` and their dependencies as unfinished; ask for the scope decision after independent work is verified. Apply the Step 2 approval transition; declined or unanswered outcomes remain out of the diff.
+
+CRITICAL: STOP here. Never commit, push, or request publication approval — the user ships via commit-and-push / ship-changes.

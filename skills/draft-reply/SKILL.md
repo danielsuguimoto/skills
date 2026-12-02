@@ -25,7 +25,7 @@ Explicit ticket reference/URL → `<ticket-url>`; otherwise use the unambiguous 
 
 ### Load Ticket Context
 
-- `<ticket-url>` → reuse a complete, current in-session copy — body and every comment including notes this session posted (the reply target is the newest unanswered item); otherwise issue tracker tool (`issue-trackers.md`) with `source: <ticket-url>`, `comments: true` → `<ticket-context>`; attachments per spec → `<attachment-insights>`.
+- `<ticket-url>` → reuse a complete, current in-session copy — body and every comment including notes this session posted; otherwise issue tracker tool (`issue-trackers.md`) with `source: <ticket-url>`, `comments: true` → `<ticket-context>`; attachments per spec → `<attachment-insights>`.
 - Otherwise → the request/conversation is `<ticket-context>`.
 - Missing or unloadable → STOP.
 
@@ -33,7 +33,7 @@ Explicit ticket reference/URL → `<ticket-url>`; otherwise use the unambiguous 
 
 Read body + every comment in order. Derive:
 
-- `<reply-target>` — most recent unanswered question or open request the reply must address; multiple open threads → pick most recent, note others.
+- `<reply-target>` — on a triage handoff, the asks selected for `draft-reply` by ask ID and identifying text in the in-session handoff or latest applicable synced triage findings; use source-message references as context, not as the sole selector for multiple asks in one message. For older handoffs without IDs, use unambiguous identifying text. Address all selected asks in one draft. An explicit user selection supersedes the handoff. Without a handoff or selection, use the most recent unanswered question or open request; multiple open threads → pick most recent, note others.
 - `<requester-profile>` — author, role, technical level (infer from tone/content; don't assume).
 - `<ticket-facts>` — stated facts, constraints, prior answers, what's resolved.
 - `<open-gaps>` — still unclear/unaddressed items the reply must cover.
