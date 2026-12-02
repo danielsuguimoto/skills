@@ -74,13 +74,15 @@ For each deliverable, record its source ask or explicit user decision, or the co
 
 ## 8. Shape the Spec
 
+Resolve the destination per Step 10 and load its current state before assigning item IDs; defer ticket creation until sync. Compare its description, requirements, completion states, and patches with the selected asks. For a partial update, set `<spec-title>` to its existing title, merge the selected revision into `<spec-description>`, and build the checklist payload from existing state plus the revision. Preserve all out-of-slice text, items, IDs, completion states, and patches, including legacy checklists; allocate unique IDs to new items against the full destination. If existing content cannot be partitioned or round-tripped safely, leave the destination unchanged and report the sync blocker. Use the finalized IDs in the presented spec, checklist payload, and patch references.
+
 Turn `<planning-objective>`, `<operative-constraints>`, `<proposed-technical-direction>`, `<clarified-requirements>`, `<technical-approach-decision>`, repo findings, `<project-standards>`, `<doc-context>`, and `<skill-context>` into the spec. Write per `writing-for-agents`: bullets over paragraphs, one fact or decision per line, `file:line` citations where useful, no motivational prose.
 
 - `<spec-title>`: short, useful title.
 - `<spec-description>`: concise template; restate `<source-request>` in the requester's terms with its source reference and name request type, intended outcome, approach, material constraints, and smallest implied boundary. Cite any user decision that changes the source scope; label triage proposals as such. In Solution, cite the existing implementation and wiring point (`file:line`) when proposing reuse through new wiring. For an in-place edit, cite affected code when useful. For new structure or copied behavior, include `<reuse-proof>`; for explicitly required structure, cite that requirement and integration point as the structural rationale. Omit empty Notes. Suggested mechanics guide implementation; explicit requirements and user decisions bind it.
 - `<requirement-items>`: short, outcome-oriented items for the smallest set of deliverables. Use stable IDs (`S1`, `S2`, ...); group related edits serving one outcome instead of one item per patch or surface. Write outcomes as behavior on owning surfaces; structural names appear only for explicit user requirements or proven necessary structure. Name verified files/symbols when useful, not guessed locations. Include a minimal patch only when it clarifies a non-obvious decision.
 
-Trace each item to its source ask, explicit decision, or concrete dependency from Step 7; cut unneeded items. Flag an unconfirmed target or material uncertainty for review. Code changes only — runtime operations belong to deploy. The spec lists only what is included.
+Trace each new or revised item to its source ask, explicit decision, or concrete dependency from Step 7; cut unneeded items. Flag an unconfirmed target or material uncertainty for review. Code changes only — runtime operations belong to deploy. New and revised items cover only the selected scope; preserve out-of-slice items on partial updates.
 
 ## 9. Present Spec
 
@@ -92,9 +94,9 @@ Continue directly to Step 10. Explicit invocation authorizes this spec's Step 10
 
 Sync via the issue tracker sync tool (`issue-trackers.md`); the synced spec joins in-session ticket context for downstream reuse. After the sync response or reload confirms the destination, record its URL as `<spec-ticket-url>` for subsequent revisions and keep `<ticket-url>` reserved for the source ticket. Final output: the ticket URL.
 
-Before updating an existing destination, compare its current description, requirements, completion states, and patches with the selected asks. For a partial update, set `<spec-title>` to the existing title, merge the selected revision into `<spec-description>`, and build the checklist payload from existing state plus the revision. Preserve all out-of-slice text, items, IDs, completion states, and patches, including legacy checklists; assign unique IDs to new items. If the existing content cannot be partitioned or round-tripped safely, leave the destination unchanged and report the sync blocker.
+Before updating an existing destination, verify its loaded state is current. If it changed, rebuild the merge and IDs in Step 8 and present the revised spec in Step 9 before syncing.
 
-- `title`: `<spec-title>`; `description`: `<spec-description>` (Destination/Problem/Solution and optional Notes — no items, no patch code).
+- `title`: `<spec-title>`; `description`: `<spec-description>` (for full specs, Destination/Problem/Solution and optional Notes — no items, no patch code).
 - `checklists`: JSON array matching `{name, items: [{name, completed}]}`; reconcile only workflow-owned checklists — for full-scope updates, the desired owned state is one Implementation checklist superseding any legacy Validation checklist:
   - `{"name": "Implementation", "items": [{"name": "<requirement-item-encoded>", "completed": <completion>}, ...]}`
   - `<requirement-item-encoded>`: `S1: <outcome> - <verified targets when useful>` (no patch code — checklists are short tracking items).
@@ -107,7 +109,7 @@ Before updating an existing destination, compare its current description, requir
   - Verify the `checklists` schema against the sync tool's source before calling.
 - `patches comment`: only when a patch clarifies a non-obvious decision, post it with its item ID as a ticket comment; if comments are unavailable, attach it as a file. When updating a ticket with older patches in the selected scope, identify them as superseded in the new comment or attachment, including when the revision has no patches.
 
-**`refUrl` resolution** — deterministic, never by asking; load the resolved ticket's state first; replace/delete an existing ticket only when the user asks:
+**`refUrl` resolution** — perform in Step 8; deterministic, never by asking. Load the resolved ticket's state first; replace/delete an existing ticket only when the user asks:
 
 - `<spec-ticket-url>` set and open → update it.
 - `<ticket-url>` points at an open ticket on the spec tracker itself → update it.
