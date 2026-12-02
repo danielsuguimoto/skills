@@ -69,9 +69,9 @@ Completion: `debug` finishes when the requested outcome is grounded and, for a m
 
 ## 6. Route
 
-Name a follow-up per ask; group asks with the same follow-up:
+Name a follow-up per ask; group asks with the same follow-up. Each `Next:` line identifies its selected asks by source-message references (or concise identifying text when references are unavailable). Include the same route-to-ask mapping in the synced findings so a ticket-only follow-up can recover it.
 
-- `Next: to-specs` — a fix/change/feature was requested, including a reported malfunction implying repair, AND is spec-ready: root cause proven (or request unambiguous), `<request-shape>` resolved, no material unverified assumption remains, and nothing remains that only the client can answer.
+- `Next: to-specs` — a fix/change/feature was requested, including a reported malfunction implying repair, AND a code change is needed AND is spec-ready: root cause proven (or request unambiguous), `<request-shape>` resolved, no material unverified assumption remains, and nothing remains that only the client can answer.
 - `Next: draft-reply` — an answered question, no code change needed (not-a-bug, environment/config resolution), OR client input still missing; the drafted reply delivers the answer or asks the questions.
 - `Next: blocked` — code change needed but a material internal evidence gap prevents spec readiness after user escalation; findings name the missing evidence and resolver.
 
