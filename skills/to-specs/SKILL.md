@@ -38,7 +38,7 @@ Explicit ticket reference/URL → `<ticket-url>`; any other input → `<request>
 
 Derive from the full ticket (raw text + comments): `<planning-objective>`, `<request-shape>`, `<operative-constraints>`, `<proposed-technical-direction>`, unresolved `<open-questions>`, and `<spec-ticket-url>` (linked spec-destination ticket URL, or the verified destination already synced this session for the same request; empty when none). Keep earlier comments defining constraints, business rules, implementation decisions, migration rules, naming, sequencing, and scope.
 
-Anchor `<source-request>` — the requester's own statement (ticket body + requester comments), distinct from internal discussion and triage findings: those inform the spec as evidence but never replace what the requester asked. Multiple independent subsystems → flag immediately; help the user identify pieces, relationships, and build order; plan the first subsystem through the normal flow. Big problems: name the destination first, keep output on one ticket; split only when the user asks.
+Anchor `<source-request>` per distinct ask in the requester's own statement, following linked source conversations when the ticket is a derived spec or triage summary. Record source and any explicit user direction or decision. Separate questions from requested fixes/changes/features; internal findings and proposed solutions are evidence, not authorization to change the outcome. An explicitly selected plan or user direction can set a broader outcome. If a needed source is unavailable, report the gap rather than presenting inferred intent as fact. Multiple independent subsystems → flag immediately; help the user identify pieces, relationships, and build order; plan the first subsystem through the normal flow. Big problems: name the destination first, keep output on one ticket; split only when the user asks.
 
 ## 4. Gather Context
 
@@ -68,15 +68,17 @@ Choose the nearest existing behavior owner when its contract and side effects fi
 
 Identify the fewest changes inside `<request-shape>` needed to deliver the destination, using affected targets from `<repo-context>`. Group closely related edits by deliverable; omit unchanged surfaces and speculative hardening.
 
+For each deliverable, record its source ask or explicit user decision, or the concrete dependency that makes it necessary for a sourced deliverable. Prefer preserving the existing behavior and surface for a fix; a replacement workflow, additional audience, platform, or product capability needs its own source, decision, or demonstrated dependency. Shared domain, parity, reuse potential, and a discovered defect alone do not establish that dependency. Keep necessary security and regression safeguards for the chosen change. An unanswered question is not a change requirement; route it for an answer unless the user also directs a change.
+
 ## 8. Shape the Spec
 
 Turn `<planning-objective>`, `<operative-constraints>`, `<proposed-technical-direction>`, `<clarified-requirements>`, `<technical-approach-decision>`, repo findings, `<project-standards>`, `<doc-context>`, and `<skill-context>` into the spec. Write per `writing-for-agents`: bullets over paragraphs, one fact or decision per line, `file:line` citations where useful, no motivational prose.
 
 - `<spec-title>`: short, useful title.
-- `<spec-description>`: concise template; restate `<source-request>` in the requester's terms and name request type, intended outcome, approach, material constraints, and smallest implied boundary. In Solution, cite the existing implementation and wiring point (`file:line`) when proposing reuse through new wiring. For an in-place edit, cite affected code when useful. For new structure or copied behavior, include `<reuse-proof>`; for explicitly required structure, cite that requirement and integration point as the structural rationale. Omit empty Notes. Suggested mechanics guide implementation; explicit requirements and user decisions bind it.
+- `<spec-description>`: concise template; restate `<source-request>` in the requester's terms with its source reference and name request type, intended outcome, approach, material constraints, and smallest implied boundary. Cite any user decision that changes the source scope; label triage proposals as such. In Solution, cite the existing implementation and wiring point (`file:line`) when proposing reuse through new wiring. For an in-place edit, cite affected code when useful. For new structure or copied behavior, include `<reuse-proof>`; for explicitly required structure, cite that requirement and integration point as the structural rationale. Omit empty Notes. Suggested mechanics guide implementation; explicit requirements and user decisions bind it.
 - `<requirement-items>`: short, outcome-oriented items for the smallest set of deliverables. Use stable IDs (`S1`, `S2`, ...); group related edits serving one outcome instead of one item per patch or surface. Write outcomes as behavior on owning surfaces; structural names appear only for explicit user requirements or proven necessary structure. Name verified files/symbols when useful, not guessed locations. Include a minimal patch only when it clarifies a non-obvious decision.
 
-Trace each item to `<request-shape>` or an explicit decision; cut unneeded items. Flag an unconfirmed target or material uncertainty for review. Code changes only — runtime operations belong to deploy. The spec lists only what is included.
+Trace each item to its source ask, explicit decision, or concrete dependency from Step 7; cut unneeded items. Flag an unconfirmed target or material uncertainty for review. Code changes only — runtime operations belong to deploy. The spec lists only what is included.
 
 ## 9. Present Spec
 

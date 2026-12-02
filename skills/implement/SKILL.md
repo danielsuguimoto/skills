@@ -26,9 +26,11 @@ Explicit ticket reference/URL → `<ticket-url>`. Otherwise, if the request expl
 When `<ticket-url>` exists:
 
 1. Reuse current in-session evidence when it covers requirements, decisions, patch status, linked implementation evidence, and notes posted this session. Otherwise load the primary ticket body, checklists, and needed comments via `issue-trackers.md`. Inspect older comments only when no current authoritative spec or reviewed decision summary covers prior requirements/decisions. A missing ticket-load tool → `BLOCKED` with `NO_MCP_ACCESS` only while material gaps remain.
-2. Apply the same scoped loading to a source ticket (`refUrl`, links, or body) or another linked ticket only when its decisions inform implementation. Read attachments or nested links only when needed for the original problem, requirements, decisions, or supersession → `<attachment-insights>`. Record material gaps.
+2. Load the linked original request when the primary ticket is a derived spec or triage summary and the source is needed to establish its boundary; otherwise load linked tickets only when their decisions inform implementation. Read attachments or nested links only when needed for the original problem, requirements, decisions, or supersession → `<attachment-insights>`. Record material gaps.
 3. Establish whether proposed patches were superseded by a later spec revision; supersession without replacement removes the patch. If current status is uncertain, record the gap and do not apply the patch.
-4. Anchor `<spec-intent>` in the original problem, requested behavior, acceptance criteria, and explicit user decisions. Derive `<request-shape>` from the original request or approved plan. Treat targets, patches, Solution mechanics, and checklist mechanics as proposals unless explicitly required.
+4. Anchor `<spec-intent>` in the original problem, requested behavior, acceptance criteria, and explicit user decisions. Derive `<request-shape>` from the original request or explicitly selected plan. Separate requester asks and user decisions from agent-generated diagnoses and proposals. Treat targets, patches, Solution mechanics, and checklist mechanics as proposals unless explicitly required.
+
+For each required outcome, identify the source ask or user decision it serves, or the concrete dependency on one. If a derived spec adds a product outcome not supported by either, surface the mismatch before implementing that outcome; continue independent in-scope work and ask for a decision. An explicit instruction to implement the supplied spec or a broader plan is authoritative for its stated scope; report the mismatch without asking for duplicate approval. If the source is unavailable, report the gap without inventing intent.
 
 Returns (distilled): `<ticket-name>`, `<ticket-url>`, `<ticket-id>`, `<ticket-title>`, `<ticket-summary>`, `<ticket-board>`/`<ticket-websiteId>`, `<ticket-list>`/`<ticket-state>`, `<feature-area>`, `<spec-intent>`, `<request-shape>`, `<acceptance-criteria>`, `<related-entities>`, `<blockers>`, `<gaps>`, `<requirement-items>` (parsed, not yet a todo list).
 
@@ -67,6 +69,8 @@ If tool access is `BLOCKED`, use scoped fallback discovery: grep model/route/fea
 **Stop when** every required outcome maps to an existing owning surface or a structural addition backed by `<reuse-proof>` → `<implementation-shape>`.
 
 **Evaluate the solution:** compare proposed mechanics with current code and the simplest viable pattern-conforming alternative. If a simpler approach satisfies every required outcome and explicit constraint, use it without further approval, even when it changes targets, patches, or removes unnecessary planned steps. Update `<implementation-shape>` and retain a mapping from each required outcome to implementation or validation. Report substantive deviations and why they preserve intent; do not silently discard requirements or sync the ticket unless asked.
+
+For each additional surface or behavior, record the concrete dependency on a required outcome; shared domain, reuse, parity, or a pre-existing defect alone is not sufficient. Preserve existing workflows for fixes unless replacement is required. Keep safeguards needed to make the selected change safe; report unrelated findings separately.
 
 ## 5. Build Todo List
 
