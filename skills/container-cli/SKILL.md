@@ -7,7 +7,7 @@ description: "Use a configured container CLI for lifecycle, exec, logs, scripts,
 
 Shell-read before running any container CLI command (reuse session reads): `<project-root>/docs/container-clis.md`. If a spec is missing, report the gap and use a documented fallback.
 
-Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+Use the interactive question tool for user-facing questions when available.
 
 ## Before Running a Container CLI Command
 
@@ -19,5 +19,5 @@ Ask every user-facing question via the interactive question tool when one exists
 ## Important Rules
 
 - Run project-scoped commands from the project root (the directory holding the config file) or use the tool's working-directory flag.
-- Purge/`-v`/destroy flags are destructive — they delete persistent volume data.
+- Purge/`-v`/destroy flags delete persistent volume data.
 - Prefer JSON/machine-readable output when parsing; report only the error or signal from logs (`| tail -N`, `| grep`).

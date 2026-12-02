@@ -7,7 +7,7 @@ description: "Follow code conventions when reading, writing, or editing code; pa
 
 Shell-read before reading, writing, or editing code (reuse session reads): `<project-root>/docs/code-navigation.md`. If a spec is missing, report the gap and use a documented fallback.
 
-Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+Use the interactive question tool for user-facing questions when available.
 
 ## 1. Think Before Coding
 
@@ -17,7 +17,7 @@ Ask every user-facing question via the interactive question tool when one exists
 
 ## 2. Simplicity First
 
-Minimum code that solves the problem — nothing speculative: no unasked features, no abstractions for single-use code, no unrequested "flexibility", no error handling for impossible scenarios. If 200 lines could be 50, rewrite.
+Write the minimum code that solves the problem. Avoid unasked features, single-use abstractions, unrequested flexibility, and error handling for impossible scenarios. If 200 lines could be 50, rewrite.
 
 ## 3. Surgical Changes
 
@@ -31,10 +31,10 @@ Multi-step work → plan the outcomes and their verification checks before start
 
 ## Code Reading
 
-- Code navigation tools are MANDATORY for symbol-level work (`code-navigation.md`) — symbol lookup and reference tracing first, not `grep`/`read`.
+- For symbol-level work, use code navigation tools (`code-navigation.md`) for symbol lookup and reference tracing, not `grep`/`read`.
 - `grep`/`read`/`find_file_by_name` only for non-symbol lookups: plain text, known paths, glob patterns. `read` fallback only when the LSP lacks the language or the symbol is dynamic/eval'd.
-- Read the area's tests first — they encode expected behavior and edge cases. Trace side effects via references, never guessing.
-- `read` with `offset`/`limit` for needed lines — full-file reads only under ~150 lines or when the task requires the whole file.
+- Read the area's tests first; they encode expected behavior and edge cases. Trace side effects via references, never guessing.
+- Use `read` with `offset`/`limit` for needed lines. Read the full file only under ~150 lines or when the task requires it.
 
 ## Code Editing
 
@@ -46,12 +46,11 @@ Multi-step work → plan the outcomes and their verification checks before start
 ## Citation Over Paste
 
 - Reference code by `path:lineRange`; quote only when proposing changes to those lines or the user cannot see the file.
-- Batch related edits to a file in one pass — not one edit per line.
-- Prefer `edit` over `write` — `edit` emits only the delta; `write` only for new files or files under ~50 lines.
+- Prefer `edit` over `write`; `edit` emits only the delta. Use `write` only for new files or files under ~50 lines.
 
 ## Output Discipline
 
-- No step narration — never announce what you're doing, restate rules, or echo tool output; calls and diffs show the work.
+- Do not narrate steps, restate rules, or echo tool output; calls and diffs show the work.
 - Speak mid-task only for: blockers, questions, decisions the user must make, >60s operations (status every ~60s).
-- Final report: what changed (cite `path:line`), verification result, open items — a few lines; the user asks when they want detail.
+- Final report: what changed (cite `path:line`), verification result, and open items in a few lines.
 - Deliverables: code per this file · agent-facing docs/specs/ticket notes per `writing-for-agents` · human prose per `writing-for-humans`.

@@ -4,6 +4,14 @@ Bash/Python code blocks extracted from `build.md` and `queries.md`. The prose de
 
 ---
 
+## Save a query result
+
+When the user requests saving, substitute the question, answer, and nodes. Use `query`, `path_query`, or `explain` for `TYPE`:
+
+```bash
+$(cat graphify-out/.graphify_python) -m graphify save-result --question "QUESTION" --answer "ANSWER" --type TYPE --nodes NODE1 NODE2
+```
+
 ## Step 1 - Ensure graphify is installed
 
 # Detects Python interpreter and installs graphify if missing; persists interpreter to graphify-out/.graphify_python
@@ -12,7 +20,7 @@ Bash/Python code blocks extracted from `build.md` and `queries.md`. The prose de
 # Detect the correct Python interpreter (uv tool, pipx, venv, system installs)
 # Do not use `which`, `command -v`, or similar command existence checks.
 PYTHON=$(python3 -c "import graphify; import sys; print(sys.executable)" 2>/dev/null)
-# 1. uv tool installs — most reliable on modern Mac/Linux
+# 1. uv tool installs (most reliable on modern Mac/Linux)
 if [ -z "$PYTHON" ]; then
     PYTHON=$(uv tool run graphifyy python -c "import sys; print(sys.executable)" 2>/dev/null)
 fi
@@ -687,7 +695,7 @@ if diff['new_edges']:
 
 ## --cluster-only
 
-`--no-label` keeps `Community N` placeholders — Step 5 labels them (no API key). `--no-viz` skips HTML; Step 6 handles visualization:
+`--no-label` keeps `Community N` placeholders; Step 5 labels them (no API key). `--no-viz` skips HTML; Step 6 handles visualization:
 
 ```bash
 $(cat graphify-out/.graphify_python) -m graphify cluster-only . --no-label --no-viz

@@ -1,6 +1,6 @@
 ---
 name: ship-changes
-description: "Ship current work end-to-end — branch, commit, push, open a PR — for explicit shipping requests, not a PR-only request."
+description: "Ship current work end-to-end: branch, commit, push, and open a PR. Use for shipping requests, not PR-only requests."
 ---
 
 Run the change scan, branch, commit, push, PR creation, and ticket linking in the current session, in order. Invoke installed subskills inline; use the standalone steps below when a companion is missing. A Ticket Brief may run inline or be delegated when the delegation gates permit; delegate another step only on explicit request.
@@ -11,7 +11,7 @@ An explicit shipping request authorizes branch creation, commit, push, PR creati
 
 Shell-read before shipping end-to-end (reuse session reads): `<project-root>/docs/git-hosts.md`. Missing spec or operation → report the gap; use available standard Git and host interfaces, or stop if unavailable.
 
-Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+Use the interactive question tool for user-facing questions when available.
 
 ## Operations
 
@@ -27,11 +27,11 @@ Explicit ticket URL/reference → `<ticket-url>` · explicit skip → `<ticket-m
 
 ### 2. Pre-Scan Changes (Shared Context)
 
-Run the change scan once per the table → `<current-branch>`, `<uncommitted>` (status + file list + diff stat), `<ahead-commits>` (`@{u}..HEAD` log — no upstream, e.g. detached `HEAD` → `origin/<default>..HEAD`; empty if none). Collect individual changed file paths, including untracked files, when the scan omits paths or collapses directories.
+Run the change scan once per the table → `<current-branch>`, `<uncommitted>` (status + file list + diff stat), `<ahead-commits>` (`@{u}..HEAD` log; no upstream, e.g. detached `HEAD` → `origin/<default>..HEAD`; empty if none). Collect individual changed file paths, including untracked files, when the scan omits paths or collapses directories.
 
 When `<ticket-url>` is defined, get a ticket brief (see Ticket Brief) for the ticket title and the problem the changes address. Store the ticket reference and brief or blocker as `<ticket-brief-result>`, even if no usable brief returns. Anchor `<ship-intent>` in the session's work and the brief; no usable brief → fall back to session work and diff, and note the gap. Diff stats and commit messages carry the what; intent supplies the why.
 
-Reconcile `<uncommitted>` against `<ship-intent>`: each changed file maps to a theme or is flagged. Inspect the file's diff (per `git-hosts.md`) when its role is unclear. Flagged files (unrelated work, debug artifacts, secrets/dotenv) — ask the user; never sweep them in. Store as `<excluded>` (empty when none).
+Reconcile `<uncommitted>` against `<ship-intent>`: each changed file maps to a theme or is flagged. Inspect the file's diff (per `git-hosts.md`) when its role is unclear. Ask the user about flagged files (unrelated work, debug artifacts, secrets/dotenv); never sweep them in. Store as `<excluded>` (empty when none).
 
 Derive `<included>` = changed files in `<uncommitted>` that are not in `<excluded>`.
 
@@ -72,7 +72,7 @@ Both companions installed → invoke `pr-create` with the inputs above plus `<pu
 
 Standalone → select the requested or default base, fetch it from the verified repository, and compare its three-dot diff with HEAD. Rescan individual untracked files; stop for changes outside `<excluded>`, staged exclusions, a base-branch checkout, or an empty diff. Probe all repo PR-template locations; fill the selected template without changing its structure, or use Ticket, Issue, Description, Checklist. Include the problem, changes, and ticket or `SKIPPED`; title follows the commit convention. Verify `<push-target>` matches the preflight target and its remote ref matches HEAD. Create or find the PR against the verified base and head, pinning the host/repository for lookup; update a stale body without discarding unrelated content, then verify it. Edit fails → report and continue. Link the PR in each verified, in-scope ticket; ask on ambiguous targets and report failed links.
 
-Rescan post-commit git state but keep the semantic `<change-summary>`. Output the PR URL. Verify the PR link was posted to every verified, in-scope ticket; if the link step was skipped, run it once now — no duplicate retries.
+Rescan post-commit git state but keep the semantic `<change-summary>`. Output the PR URL. Verify the PR link was posted to every verified, in-scope ticket; if the link step was skipped, run it once now without duplicate retries.
 
 **Mandatory:** probe the PR template before composing the body. Accept `<pr-template>` = `none` only after the probe completes.
 

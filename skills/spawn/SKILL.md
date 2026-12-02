@@ -3,15 +3,15 @@ name: spawn
 description: "Spawn a subagent for a prompt or skill when delegation gates allow it."
 ---
 
-Spawn a subagent to run work off-thread — raw prompt or target-skill invocation; the harness infers which from the input.
+Spawn a subagent to run work off-thread. The harness infers a raw prompt or target-skill invocation from the input.
 
 ## Inputs
 
-- `<input>` — a target skill identifier (as the harness addresses skills) optionally followed by arguments, OR a raw prompt for the subagent to execute directly.
+- `<input>`: a target skill identifier (as the harness addresses skills), optionally followed by arguments, or a raw prompt for the subagent.
 
 ## Procedure
 
 1. Inspect `<input>`. If its leading token matches a registered skill name (via the harness's skill-listing mechanism), treat it as a skill invocation: `<skill-name>` = that token, `<arguments>` = the remainder. Otherwise treat the entire `<input>` as a raw prompt. Do NOT read the target skill's manifest from the parent.
 2. Discover subagent profiles via the harness's native mechanism; default: general-purpose, full tool access, foreground.
-3. Spawn via the same mechanism — skill invocation: prompt it to invoke `<skill-name>` + `<arguments>` via the harness's skill-invocation mechanism and execute under that skill's directives, front-loading any needed context; raw prompt: execute `<input>` directly — front-load all context; subagents are stateless.
+3. Spawn via the same mechanism. For a skill invocation, prompt it to invoke `<skill-name>` + `<arguments>` and execute the skill's directives. For a raw prompt, execute `<input>` directly. Front-load all needed context; subagents are stateless.
 4. Return its raw output.

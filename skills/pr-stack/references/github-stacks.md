@@ -25,8 +25,8 @@ Changing an existing PR's base can remove commits from its timeline and make rev
 
 ## Sources
 
-- [About stacked pull requests](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs) — model, review benefits, surfaces, and limitations.
-- [Stacked pull requests reference](https://docs.github.com/en/pull-requests/reference/stacked-pull-requests) — protections, Actions, linear history, merge methods, and merge queues.
-- [Creating stacked pull requests](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-stacked-pull-requests) — branch relationships, native registration, and linking existing PRs.
-- [Stack code changes in pull requests](https://docs.github.com/en/pull-requests/tutorials/stack-code-changes-in-pull-requests) — coherent layers, dependency order, per-layer review and validation.
-- [Changing the base branch of a pull request](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/changing-the-base-branch-of-a-pull-request) — timeline and review-comment effects.
+- [About stacked pull requests](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs): model, review benefits, surfaces, and limitations.
+- [Stacked pull requests reference](https://docs.github.com/en/pull-requests/reference/stacked-pull-requests): protections, Actions, linear history, merge methods, and merge queues.
+- [Creating stacked pull requests](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-stacked-pull-requests): branch relationships, native registration, and linking existing PRs.
+- [Stack code changes in pull requests](https://docs.github.com/en/pull-requests/tutorials/stack-code-changes-in-pull-requests): coherent layers, dependency order, per-layer review and validation.
+- [Changing the base branch of a pull request](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/changing-the-base-branch-of-a-pull-request): timeline and review-comment effects.

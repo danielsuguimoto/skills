@@ -4,10 +4,9 @@ Read before materializing the Step 5 plan. Use [report-template.html](report-tem
 
 ## 1. Initialize the report
 
-Run one test session per PR at a time; concurrent sessions for the same PR are out of scope. After branch alignment and scenario selection, resolve `<report-dir>` to `<project-root>/.devin/pr-test/pr-<pr-number>/` in the tested project, not the skill installation. Use the project's `git-hosts.md` and terminal specifications for repository operations.
+Run one test session per PR at a time; concurrent sessions for the same PR are out of scope. After branch alignment and scenario selection, resolve `<report-dir>` to a new, empty `<project-root>/.devin/pr-test/pr-<pr-number>/runs/<run-id>/` in the tested project, not the skill installation. Use the same directory for this run's evidence and report. Use the project's `git-hosts.md` and terminal specifications for repository operations.
 
-- Verify the resolved destination is ignored and contains no tracked files. If not ignored, add one narrow repository-local exclusion under the skill's local test authorization without asking. Resolve the actual local exclusion file through repository tooling, preserve existing entries, and leave tracked `.gitignore` untouched. If repository ignore rules override the exclusion, choose another safe project-local PR-specific destination and add its narrow local exclusion if needed. Verify the effective ignore result and record the actual `<report-dir>`. Resolve tracked content or path conflicts before writing and preserve unknown files under the replacement rule below.
-- A nonempty destination holding only this PR's finished report and evidence files is replaced without asking or archiving. For any other nonempty destination, including one with a missing or unfinished report, a staged report, or other files such as legacy `notes.md`, obtain explicit approval naming their absolute paths before replacement. Resolve tracked content, symlink escapes, and unknown files first. Clear neither parent directories nor another PR's artifacts.
+- Verify the resolved destination is ignored and contains no tracked files. If not ignored, add one narrow repository-local exclusion under the skill's local test authorization without asking. Resolve the actual local exclusion file through repository tooling, preserve existing entries, and leave tracked `.gitignore` untouched. If repository ignore rules override the exclusion, choose another safe project-local PR-specific destination and add its narrow local exclusion if needed. Verify the effective ignore result and record the actual `<report-dir>`. Resolve tracked content, symlink escapes, and path conflicts before writing; leave parent directories and other runs untouched.
 - Keep one report writer; parallel test actions return observations to it. Once the destination is safe and authorized, use it for evidence. Declined permission or unresolved safety pauses testing.
 
 **Done when:** an authorized, ignored destination is ready to receive evidence.
@@ -39,7 +38,7 @@ Capture to the final path when supported. Without further user approval, move or
 
 ## 3. Write the report
 
-Read [report-template.html](report-template.html) once before writing `index.html`. Reproduce its structure — header metadata, scenario index, per-scenario sections with assertions and evidence, boundaries — repeating its marked repeatable blocks as needed and omitting inapplicable optional blocks. Keep displayed status text and its lowercase, hyphenated `data-status` value in sync, and embed each screenshot once. Marker attributes (`data-template`, `data-optional`) and `<template>` elements are guides only — do not emit them in `index.html`. Use the same scenario structure for selected and deferred entries; a deferred entry needs only its ID, source, deferral reason, and user approval. Include each required path and why it was unexercised. Retain already recorded observations if a selected scenario later becomes deferred.
+Read [report-template.html](report-template.html) once before writing `index.html`. Reproduce its header metadata, scenario index, per-scenario sections with assertions and evidence, and boundaries. Repeat marked blocks as needed and omit inapplicable optional blocks. Keep displayed status text and its lowercase, hyphenated `data-status` value in sync, and embed each screenshot once. Marker attributes (`data-template`, `data-optional`) and `<template>` elements are guides only; do not emit them in `index.html`. Use the same scenario structure for selected and deferred entries; a deferred entry needs only its ID, source, deferral reason, and user approval. Include each required path and why it was unexercised. Retain already recorded observations if a selected scenario later becomes deferred.
 
 Record facts from already loaded context:
 
@@ -81,15 +80,15 @@ Render the results reconciled in Step 7:
 - Deferred IDs retain their reasons; planned count = `PASSED` + `FAILED` + `BLOCKED` + `DEFERRED`.
 - Each planned supporting check shows its status and evidence or why it was unrun, separately from scenario totals.
 
-Record the finish time, then write the report from the reconciled results to a staged `index.staged.html` in the report directory — the same directory, so relative links validate against the final base. Each delivery uses a fresh staged file. A Step 9 continuation repeats this cycle after new evidence and replaces the prior report only through validation and rename. Validate the staged artifact without reopening test scope:
+Record the finish time, then write the report from the reconciled results to a staged `index.staged.html` in the report directory so relative links validate against the final base. Each delivery uses a fresh staged file. A Step 9 continuation repeats this cycle after new evidence and replaces the prior report only through validation and rename. Validate the staged artifact without reopening test scope:
 
 - Index rows, sections, assertions, supporting-check entries, evidence captions, tested-state references, and counts agree with the plan and results.
 - Each saved artifact has a report reference. Relative file links resolve to nonempty intended files inside the package; anchor references resolve to unique IDs. Missing required captures are explicit `<proof-gap>` entries with collection attempts, never broken links.
 - The report has no leftover slots, example QA claims, duplicated captures, raw untrusted markup, scripts, or remote dependencies. Moving the package preserves its artifact links.
 - Findings and boundaries match what the evidence proves, including provenance, missing captures, and unresolved scope.
 
-Fix validation findings in the staged report or rewrite it from the reconciled results — never edit it into claims the evidence does not support. An unfixable validation failure is a delivery blocker: preserve the captures and staged report, and disclose the blocker. Publish by renaming the validated file to `index.html`; the rename is the single publishing step for that delivery.
+Fix validation findings in the staged report or rewrite it from the reconciled results; never edit it into claims the evidence does not support. An unfixable validation failure is a delivery blocker: preserve the captures and staged report, and disclose the blocker. Publish by renaming the validated file to `index.html`; the rename is the single publishing step for that delivery.
 
-A finished run can still have an incomplete or failed verdict. Return the Step 8 chat handoff; keep details in this report, never in a PR comment.
+A finished run can still have an incomplete or failed verdict. Return the Step 8 chat handoff; keep details in the report, never in a PR comment.
 
 **Done when:** the report is written and reconciled or its delivery blocker is disclosed, and the user has the verdict, counts, and absolute report location without a duplicate chat report.

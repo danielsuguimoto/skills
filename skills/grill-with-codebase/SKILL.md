@@ -3,13 +3,13 @@ name: grill-with-codebase
 description: "Grill an unresolved code task, ticket, or idea into a buildable plan; also use on explicit grill requests."
 ---
 
-I have a task or intent, not a finished plan. Interview me until the answers form a concrete plan. Resolve dependencies between decisions one-by-one — order the chain as sequential thinking; each settled answer revises what stays open.
+I have a task or intent, not a finished plan. Interview me until the answers form a concrete plan. Resolve decisions in dependency order using sequential thinking; each answer revises what stays open.
 
 Rules:
 
-- One question at a time — wait for the answer, via the interactive question tool when one exists.
+- Ask one question at a time through the interactive question tool when available; wait for the answer.
 - Recommended answer per question: one line, no justification.
-- Read-only — the output is a plan, enacted only after I confirm it.
+- Read-only: produce a plan and enact it only after I confirm it.
 
 ## Codebase is the ground truth
 

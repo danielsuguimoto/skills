@@ -9,7 +9,7 @@ Resolve `<project-root>` to the PR's project. Shell-read before assessment (reus
 
 Assessment is read-only. Until Step 4 agreement, do not edit files, create or switch branches, rewrite commits, push, change PR metadata, or register a stack. Report in chat; do not post the assessment to PRs or tickets without permission.
 
-Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+Use the interactive question tool for user-facing questions when available.
 
 ### 1. Identify the PR and Load Project Memory
 

@@ -1,6 +1,6 @@
 # Chunk extraction prompt
 
-Referenced by `build.md` Step B2 — substitute `FILE_LIST` with the chunk's file list, then use the block verbatim as the prompt.
+Referenced by `build.md` Step B2: substitute `FILE_LIST` with the chunk's file list, then use the block verbatim as the prompt.
 
 ```
 Read the files listed and extract a knowledge graph fragment.
@@ -9,7 +9,7 @@ Output ONLY valid JSON with no commentary: {"nodes": [...], "edges": [...], "hyp
 Extraction rules:
 - EXTRACTED: explicit in source (import, call, citation)
 - INFERRED: reasonable inference (shared structure, implied dependency)
-- AMBIGUOUS: uncertain — flag it, do not omit
+- AMBIGUOUS: uncertain; flag it, do not omit
 - Code files: extract semantic edges AST cannot find (design patterns, protocol conformance). Do not re-extract imports.
 - Doc/paper files: named concepts, entities, citations. Store rationale (WHY decisions) as `rationale` attribute on relevant node. Use `file_type:"rationale"` for concept-like nodes (ideas, principles, mechanisms) and `file_type:"concept"` for named concepts. `file_type` MUST be one of: `code`, `document`, `paper`, `image`, `rationale`, `concept`. When adding `calls` edges: source is caller, target is callee.
 - Image files: use vision to understand what the image IS (not just OCR). UI screenshot: layout patterns, design decisions, key elements, purpose. Chart: metric, trend/insight, data source. Tweet/post: claim as node, author, concepts mentioned. Diagram: components and connections. Research figure: what it demonstrates, method, result. Handwritten/whiteboard: ideas and arrows, mark uncertain readings AMBIGUOUS.
@@ -17,9 +17,9 @@ Extraction rules:
 - Semantic similarity: if two concepts solve same problem without structural link, add `semantically_similar_to` INFERRED edge (confidence 0.6-0.95). Non-obvious cross-file links only.
 - Hyperedges: if 3+ nodes share concept/flow not captured by pairwise edges, add hyperedge. Max 3 per file.
 - If file has YAML frontmatter (--- ... ---), copy source_url, captured_at, author, contributor onto every node from that file.
-- confidence_score REQUIRED on every edge — never omit, never use 0.5 default:
+- confidence_score REQUIRED on every edge; never omit or use 0.5 as default:
   - EXTRACTED edges: confidence_score = 1.0 always
-  - INFERRED edges: pick exactly ONE value — never 0.5:
+  - INFERRED edges: pick exactly ONE value, never 0.5:
     0.95 direct structural evidence (shared data structure, named cross-file reference)
     0.85 strong inference (clear functional alignment, no direct symbol link)
     0.75 reasonable inference (shared problem domain + similar shape, requires interpretation)

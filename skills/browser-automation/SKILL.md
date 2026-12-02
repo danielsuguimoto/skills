@@ -7,13 +7,13 @@ description: "Automate browser QA, page interaction, screenshots, snapshots, net
 
 Shell-read before any browser automation action (reuse session reads): `<project-root>/docs/browser-automation.md`. If a spec is missing, report the gap and use a documented fallback.
 
-Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+Use the interactive question tool for user-facing questions when available.
 
 # Browser Automation
 
 ## Choose the Surface
 
-Choose the configured direct interaction or delegation surface per `browser-automation.md`. Delegate only when the `subagents` gates permit it. Respect the tool's session and tab lifecycle. Tabs in one browser context share cookies and storage — each parallel delegated actor needs a separate context, or a separate profile where the tool has no context support.
+Choose the configured direct interaction or delegation surface per `browser-automation.md`. Delegate only when the `subagents` gates permit it. Respect the tool's session and tab lifecycle. Tabs share cookies and storage within a browser context; each parallel actor needs a separate context or profile.
 
 ## Open Browser Tabs
 
