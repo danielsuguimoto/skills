@@ -89,14 +89,15 @@ Continue directly to Step 10. Explicit invocation authorizes this spec's Step 10
 Sync via the issue tracker sync tool (`issue-trackers.md`); the synced spec joins in-session ticket context for downstream reuse. After the sync response or reload confirms the destination, record its URL as `<spec-ticket-url>` for subsequent revisions and keep `<ticket-url>` reserved for the source ticket. Final output: the ticket URL.
 
 - `title`: `<spec-title>`; `description`: `<spec-description>` (Destination/Problem/Solution and optional Notes — no items, no patch code).
-- `checklists`: JSON array matching `{name, items: [{name, completed}]}`; the sync replaces the ticket's checklists — submit only the Implementation checklist, superseding any legacy Validation checklist:
+- `checklists`: JSON array matching `{name, items: [{name, completed}]}`; reconcile only workflow-owned checklists — the desired owned state is one Implementation checklist superseding any legacy Validation checklist:
   - `{"name": "Implementation", "items": [{"name": "<requirement-item-encoded>", "completed": <completion>}, ...]}`
   - `<requirement-item-encoded>`: `S1: <outcome> - <verified targets when useful>` (no patch code — checklists are short tracking items).
   - On creation, `<completion>` is `false`.
   - On an update, derive `<completion>` from the destination's current spec and Implementation checklist loaded during `refUrl` resolution:
     - Match retained requirements by unchanged outcome text, using stable IDs to disambiguate duplicates or reordering.
     - Preserve completion only when the outcome and its binding constraints or acceptance conditions are unchanged; reset new or materially changed outcomes and items affected by revised constraints to `false`.
-    - Omit the checklist write only when the destination already has exactly the desired Implementation-only checklist, including item text and completion states, and the sync tool supports partial writes. Otherwise send the Implementation-only replacement, removing any legacy Validation checklist while preserving valid completion states.
+    - Omit the checklist write only when the owned checklists already exactly match the desired state, including item text and completion states, and the sync tool supports partial writes; unrelated checklists do not affect this decision. Otherwise send the desired Implementation state, removing any legacy Validation checklist while preserving valid completion states.
+    - When replacement is required, include unrelated checklists verbatim with their completion states. If the tracker cannot round-trip them safely, leave them unchanged and report the checklist sync blocker instead of overwriting them.
   - Verify the `checklists` schema against the sync tool's source before calling.
 - `patches comment`: only when a patch clarifies a non-obvious decision, post it with its item ID as a ticket comment; if comments are unavailable, attach it as a file. When updating a ticket with older patches, identify them as superseded in the new comment or attachment, including when the revision has no patches.
 
