@@ -15,7 +15,7 @@ Shell-read before turning the request into a spec (reuse session reads): `<proje
 - **Proof before structure.** The nearest existing behavior owner is the default surface. Behavior fitting an existing class/module lands there. A new service, class, layer, module, file, or copied behavior requires `<reuse-proof>`: nearest owner/analog checked (`file:line`, or searched scope with `none found`), governing-pattern fit/gap, contract/side-effect fit/gap, exact wiring or smallest compatible entry point, and either the uncovered behavior plus why that extension cannot safely cover it or the explicit user requirement mandating the structure. Features also use existing owners/patterns until proof supports new structure.
 - **Verified or asked.** Ground material behavior, scope, target, and pattern claims in the authoritative request, current code, or explicit user decision. Resolve code-answerable unknowns in Step 4; unresolved material unknowns go to Step 5. Never use plausible defaults.
 - **Spec boundary: implementation.** Include code needed to deliver the behavior, including shipped scripts and queries; include unit tests when they cover meaningful regression risk or the request calls for them. Manual/visual checks, operational checks, and post-deploy verification, including queries or scripts used only for verification, belong to separate workflows.
-- **Loop with the user, never with yourself.** Iteration lives in Step 5 and the Step 9 review gate: no internal review/refactor/self-critique cycles, drafts, or partial specs. Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+- **Loop with the user, never with yourself.** Iteration lives in Step 5 and user-requested revision loops: no internal review/refactor/self-critique cycles, drafts, or partial specs. Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
 
 <spec-template>
 
@@ -36,7 +36,7 @@ Explicit ticket reference/URL → `<ticket-url>`; any other input → `<request>
 
 ## 3. Interpret Planning Context
 
-Derive from the full ticket (raw text + comments): `<planning-objective>`, `<request-shape>`, `<operative-constraints>`, `<proposed-technical-direction>`, unresolved `<open-questions>`, and `<spec-ticket-url>` (linked spec-destination ticket URL; empty when none). Keep earlier comments defining constraints, business rules, implementation decisions, migration rules, naming, sequencing, and scope.
+Derive from the full ticket (raw text + comments): `<planning-objective>`, `<request-shape>`, `<operative-constraints>`, `<proposed-technical-direction>`, unresolved `<open-questions>`, and `<spec-ticket-url>` (linked spec-destination ticket URL, or the verified destination already synced this session for the same request; empty when none). Keep earlier comments defining constraints, business rules, implementation decisions, migration rules, naming, sequencing, and scope.
 
 Anchor `<source-request>` — the requester's own statement (ticket body + requester comments), distinct from internal discussion and triage findings: those inform the spec as evidence but never replace what the requester asked. Multiple independent subsystems → flag immediately; help the user identify pieces, relationships, and build order; plan the first subsystem through the normal flow. Big problems: name the destination first, keep output on one ticket; split only when the user asks.
 
@@ -78,24 +78,26 @@ Turn `<planning-objective>`, `<operative-constraints>`, `<proposed-technical-dir
 
 Trace each item to `<request-shape>` or an explicit decision; cut unneeded items. Flag an unconfirmed target or material uncertainty for review. Code changes only — runtime operations belong to deploy. The spec lists only what is included.
 
-## 9. User Review
+## 9. Present Spec
 
-Present the full, concise spec exactly once — `<spec-title>`, `<spec-description>`, `<requirement-items>` — and flag any material uncertainty. Before presenting, check coverage, traceability, and evidence internally; remove unneeded items and resolve unverified material claims through Steps 4-5.
+Present the full, concise spec exactly once in the chat window — `<spec-title>`, `<spec-description>`, `<requirement-items>` — and flag any material uncertainty. The chat message carries the spec; the question tool carries only clarification prompts. Before presenting, check coverage, traceability, and evidence internally; remove unneeded items and resolve unverified material claims through Steps 4-5.
 
-Ask via the interactive question tool — header `Spec Ready`, options `Sync to Ticket` / `Revise Spec`:
-
-> Spec ready: `<spec-title>`. Sync the spec, any patches, and any required source-ticket link, or revise the spec?
-
-Only two outcomes: sync or revise — never offer to apply/implement/execute; user asks to implement → decline, point to the implementation workflow. `Revise Spec` → resolve revision points in Step 5, reshape, and re-enter this gate. `Sync to Ticket` → Step 10. Sync only on that answer. That answer authorizes this spec's Step 10 batch: create or update the resolved spec ticket, add or supersede any patches comment or attachment, and link it from the source ticket when applicable. Do not ask again for those writes. A material change to the spec or destination beyond the disclosed sync scope requires renewed approval. Honor tool-enforced permissions.
+Continue directly to Step 10. Explicit invocation authorizes this spec's Step 10 batch: create or update the resolved spec ticket, add or supersede any patches comment or attachment, and link it from the source ticket when applicable. Execute those writes without a posting prompt; honor tool-enforced permissions. A revision request returns to Step 5, reshapes the spec, presents the revision once, and syncs it as a superseding update through the same workflow authorization. Never offer to apply/implement/execute; user asks to implement → decline, point to the implementation workflow.
 
 ## 10. Sync Ticket
 
-Sync via the issue tracker sync tool (`issue-trackers.md`); the synced spec joins in-session ticket context for downstream reuse. Final output: the ticket URL.
+Sync via the issue tracker sync tool (`issue-trackers.md`); the synced spec joins in-session ticket context for downstream reuse. After the sync response or reload confirms the destination, record its URL as `<spec-ticket-url>` for subsequent revisions and keep `<ticket-url>` reserved for the source ticket. Final output: the ticket URL.
 
 - `title`: `<spec-title>`; `description`: `<spec-description>` (Destination/Problem/Solution and optional Notes — no items, no patch code).
-- `checklists`: JSON array matching `{name, items: [{name, completed}]}`; the sync replaces the ticket's checklists — submit only the Implementation checklist, superseding any legacy Validation checklist:
-  - `{"name": "Implementation", "items": [{"name": "<requirement-item-encoded>", "completed": false}, ...]}`
+- `checklists`: JSON array matching `{name, items: [{name, completed}]}`; reconcile only workflow-owned checklists — the desired owned state is one Implementation checklist superseding any legacy Validation checklist:
+  - `{"name": "Implementation", "items": [{"name": "<requirement-item-encoded>", "completed": <completion>}, ...]}`
   - `<requirement-item-encoded>`: `S1: <outcome> - <verified targets when useful>` (no patch code — checklists are short tracking items).
+  - On creation, `<completion>` is `false`.
+  - On an update, derive `<completion>` from the destination's current spec and Implementation checklist loaded during `refUrl` resolution:
+    - Match retained requirements by unchanged outcome text, using stable IDs to disambiguate duplicates or reordering.
+    - Preserve completion only when the outcome and its binding constraints or acceptance conditions are unchanged; reset new or materially changed outcomes and items affected by revised constraints to `false`.
+    - Omit the checklist write only when the owned checklists already exactly match the desired state, including item text and completion states, and the sync tool supports partial writes; unrelated checklists do not affect this decision. Otherwise send the desired Implementation state, removing any legacy Validation checklist while preserving valid completion states.
+    - When replacement is required, include unrelated checklists verbatim with their completion states. If the tracker cannot round-trip them safely, leave them unchanged and report the checklist sync blocker instead of overwriting them.
   - Verify the `checklists` schema against the sync tool's source before calling.
 - `patches comment`: only when a patch clarifies a non-obvious decision, post it with its item ID as a ticket comment; if comments are unavailable, attach it as a file. When updating a ticket with older patches, identify them as superseded in the new comment or attachment, including when the revision has no patches.
 

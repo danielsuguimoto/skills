@@ -23,7 +23,7 @@ Collect feedback from threads, nonempty review bodies, and distinct flat comment
 
 Before dispatch, a closed or merged PR → stop; report a clean verdict only if the clean conditions were already verified before closure.
 
-- New or updated feedback, or an unresolved thread needing attention → invoke `pr-fix` for `<pr-ref>`. Preserve its scope, validation, publication, reply, and resolution gates.
+- New or updated feedback, or an unresolved thread needing attention → invoke `pr-fix` for `<pr-ref>`. Preserve its scope, validation, and publication gates.
 - Failing checks → invoke `pr-fix-ci` for `<pr-ref>`. Preserve its triage, validation, and publication gates.
 - When both exist, handle feedback first, then reload before routing checks. After either skill returns, reload the PR before deciding what remains; a push starts a new head's review and check cycle.
 

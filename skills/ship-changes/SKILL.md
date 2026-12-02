@@ -5,7 +5,7 @@ description: "Ship current work end-to-end â€” branch, commit, push, open a PR â
 
 Run the change scan, branch, commit, push, PR creation, and ticket linking in the current session, in order. Invoke installed subskills inline; use the standalone steps below when a companion is missing. A Ticket Brief may run inline or be delegated when the delegation gates permit; delegate another step only on explicit request.
 
-An explicit shipping request authorizes branch creation, commit, push, and PR creation. Execute them without asking for separate confirmation; honor mandatory safety gates.
+An explicit shipping request authorizes branch creation, commit, push, PR creation, and verified in-scope ticket linking. Execute them without asking for separate confirmation; honor mandatory safety gates.
 
 ## Required `<project-root>/docs` reads
 
