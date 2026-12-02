@@ -32,6 +32,8 @@ When `<ticket-url>` exists:
 
 For each required outcome, identify the source ask or user decision it serves, or the concrete dependency on one. Partition product outcomes shown to exceed the source in a derived spec and outcomes dependent on them into `<deferred-outcomes>`; the remaining requirements are `<active-outcomes>`. Exclude deferred outcomes from Steps 4–7, implement and verify independent active work, then surface the mismatch and ask for a decision in Step 8. No independent active work → ask before proceeding. An explicit instruction to implement the supplied spec or a broader plan is authoritative for its stated scope; report the mismatch without asking for duplicate approval. If the source is unavailable, report the gap without inventing intent or treating absence as a proven mismatch.
 
+When the user approves deferred work, record the decision in `<spec-intent>`, update `<request-shape>`, and recompute the partition and dependencies: promote approved outcomes and newly unblocked dependents to `<active-outcomes>`, retaining other deferred work. Return to Step 4; preserve verified independent work unaffected by the decision.
+
 Returns (distilled): `<ticket-name>`, `<ticket-url>`, `<ticket-id>`, `<ticket-title>`, `<ticket-summary>`, `<ticket-board>`/`<ticket-websiteId>`, `<ticket-list>`/`<ticket-state>`, `<feature-area>`, `<spec-intent>`, `<request-shape>`, `<acceptance-criteria>`, `<related-entities>`, `<blockers>`, `<gaps>`, `<requirement-items>` (parsed, not yet a todo list).
 
 Primary ticket load fails or `BLOCKED` → report and stop. Without a ticket, derive applicable fields from the approved plan and leave ticket-only fields empty. Set `<work-title>`/`<work-summary>` from the ticket or approved plan. An approved plan or planning-phase ticket needs no further plan approval.
@@ -110,6 +112,6 @@ A structural addition missing required proof, unapproved pattern departure, avoi
 
 Final report per `code-work` → *Output Discipline*: changed files (`path:line`), validation result, unfinished items, status + diff stat (`git-hosts.md` change scan).
 
-Report `<deferred-outcomes>` and their dependencies as unfinished; ask for the scope decision after independent work is verified. Approved outcomes return to Step 4; declined or unanswered outcomes remain out of the diff.
+Report `<deferred-outcomes>` and their dependencies as unfinished; ask for the scope decision after independent work is verified. Apply the Step 2 approval transition; declined or unanswered outcomes remain out of the diff.
 
 CRITICAL: STOP here. Never commit, push, or request publication approval — the user ships via commit-and-push / ship-changes.

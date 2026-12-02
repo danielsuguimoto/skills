@@ -34,7 +34,7 @@ Explicit ticket reference/URL → `<ticket-url>`; any other input → `<request>
 
 `<ticket-url>` exists → reuse a complete, current in-session copy (full comment thread plus this session's synced notes) or load it via `issue-trackers.md` → `<planning-context>`; attachments per spec → `<attachment-insights>`. No `<ticket-url>` → the request/conversation is `<planning-context>`. Empty or missing → stop.
 
-On a triage handoff, select the asks routed to `to-specs` by source-message reference or identifying text from the in-session handoff or latest applicable synced triage findings; use other ticket material only as evidence or constraints for those asks. An explicit user selection supersedes the handoff. Without a handoff or selection, retain the standalone ticket scope.
+On a triage handoff, select the asks routed to `to-specs` by ask ID and identifying text from the in-session handoff or latest applicable synced triage findings; use source-message references as context, not as the sole selector for multiple asks in one message. For older handoffs without IDs, use unambiguous identifying text; if the selection remains ambiguous, ask rather than widen it. Use other ticket material only as evidence or constraints for those asks. An explicit user selection supersedes the handoff. Without a handoff or selection, retain the standalone ticket scope.
 
 ## 3. Interpret Planning Context
 
@@ -92,18 +92,20 @@ Continue directly to Step 10. Explicit invocation authorizes this spec's Step 10
 
 Sync via the issue tracker sync tool (`issue-trackers.md`); the synced spec joins in-session ticket context for downstream reuse. After the sync response or reload confirms the destination, record its URL as `<spec-ticket-url>` for subsequent revisions and keep `<ticket-url>` reserved for the source ticket. Final output: the ticket URL.
 
+Before updating an existing destination, compare its current description, requirements, completion states, and patches with the selected asks. For a partial update, set `<spec-title>` to the existing title, merge the selected revision into `<spec-description>`, and build the checklist payload from existing state plus the revision. Preserve all out-of-slice text, items, IDs, completion states, and patches, including legacy checklists; assign unique IDs to new items. If the existing content cannot be partitioned or round-tripped safely, leave the destination unchanged and report the sync blocker.
+
 - `title`: `<spec-title>`; `description`: `<spec-description>` (Destination/Problem/Solution and optional Notes — no items, no patch code).
-- `checklists`: JSON array matching `{name, items: [{name, completed}]}`; reconcile only workflow-owned checklists — the desired owned state is one Implementation checklist superseding any legacy Validation checklist:
+- `checklists`: JSON array matching `{name, items: [{name, completed}]}`; reconcile only workflow-owned checklists — for full-scope updates, the desired owned state is one Implementation checklist superseding any legacy Validation checklist:
   - `{"name": "Implementation", "items": [{"name": "<requirement-item-encoded>", "completed": <completion>}, ...]}`
   - `<requirement-item-encoded>`: `S1: <outcome> - <verified targets when useful>` (no patch code — checklists are short tracking items).
   - On creation, `<completion>` is `false`.
   - On an update, derive `<completion>` from the destination's current spec and Implementation checklist loaded during `refUrl` resolution:
     - Match retained requirements by unchanged outcome text, using stable IDs to disambiguate duplicates or reordering.
     - Preserve completion only when the outcome and its binding constraints or acceptance conditions are unchanged; reset new or materially changed outcomes and items affected by revised constraints to `false`.
-    - Omit the checklist write only when the owned checklists already exactly match the desired state, including item text and completion states, and the sync tool supports partial writes; unrelated checklists do not affect this decision. Otherwise send the desired Implementation state, removing any legacy Validation checklist while preserving valid completion states.
+    - Omit the checklist write only when the owned checklists already exactly match the desired state, including item text and completion states, and the sync tool supports partial writes; unrelated checklists do not affect this decision. Otherwise send the desired Implementation state, removing any legacy Validation checklist on full-scope updates while preserving valid completion states.
     - When replacement is required, include unrelated checklists verbatim with their completion states. If the tracker cannot round-trip them safely, leave them unchanged and report the checklist sync blocker instead of overwriting them.
   - Verify the `checklists` schema against the sync tool's source before calling.
-- `patches comment`: only when a patch clarifies a non-obvious decision, post it with its item ID as a ticket comment; if comments are unavailable, attach it as a file. When updating a ticket with older patches, identify them as superseded in the new comment or attachment, including when the revision has no patches.
+- `patches comment`: only when a patch clarifies a non-obvious decision, post it with its item ID as a ticket comment; if comments are unavailable, attach it as a file. When updating a ticket with older patches in the selected scope, identify them as superseded in the new comment or attachment, including when the revision has no patches.
 
 **`refUrl` resolution** — deterministic, never by asking; load the resolved ticket's state first; replace/delete an existing ticket only when the user asks:
 
