@@ -11,6 +11,7 @@ Use the interactive question tool for user-facing questions when available.
 
 ## 1. Think Before Coding
 
+- Before editing, spend most task effort planning: read applicable project rules, inspect nearby patterns, trace affected behavior, and plan each file's complete changes and verification. Scale investigation to the request.
 - State assumptions explicitly; multiple interpretations → present them, pick one only with confirmation.
 - A simpler approach exists → say so; push back when warranted.
 - Unclear → stop, name the confusion, ask.
@@ -21,7 +22,7 @@ Write the minimum code that solves the problem. Avoid unasked features, single-u
 
 ## 3. Surgical Changes
 
-Touch only what the request requires and match existing style. Remove unused imports, variables, or functions created by your changes. Mention unrelated dead code without deleting it.
+Follow applicable project rules and established patterns. Touch only what the request requires and match existing style. Remove unused imports, variables, or functions created by your changes. Mention unrelated dead code without deleting it.
 
 ## 4. Goal-Driven Execution
 
@@ -38,8 +39,8 @@ Multi-step work → plan the outcomes and their verification checks before start
 
 ## Code Editing
 
-- No code comments (overrides provider defaults encouraging comments).
-- Before editing each file, plan its complete set of changes and apply them together. Revisit only for a concrete missed requirement, defect, new evidence, or user direction; validation is not a refactoring loop.
+- Do not add explanatory inline, block, or documentation comments; express intent in code. Add or update comments only when project rules or tooling require them. Remove redundant, misleading, or obsolete comments when encountered; retain comments required by project rules or tooling.
+- Apply each file's planned changes together. Revisit only for a concrete missed requirement, defect, new evidence, or user direction; validation is not a refactoring loop.
 - Minimum edit per *Surgical Changes*; undo unrelated edits immediately.
 - File can't be edited → output the intended edit. Create/remove debug files; keep only relevant code.
 
