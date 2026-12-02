@@ -11,15 +11,17 @@ Assessment is read-only. Until Step 4 agreement, do not edit files, create or sw
 
 Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
 
-### 1. Identify and Snapshot the PR
+### 1. Identify the PR and Load Project Memory
 
 Explicit PR URL/number → `<pr-ref>`; extra constraints → `<additional-context>`. Without an explicit reference, use the unambiguous PR targeted by the session's current work; ambiguous → ask. No session target → use the current branch's PR only when it identifies one open PR unambiguously; otherwise ask.
 
-Load the PR's state, title, body, base/head repositories, branches and SHAs, default branch, commits, complete changed-file list and diff, comments, reviews, checks, and existing stack membership through `git-hosts.md`; reuse an in-session copy of the same PR's state loaded earlier this session when it still covers every listed field, refreshing only what is missing or changed. Page through truncated results. Record `<original-head>`, `<original-base>`, merge base, and `<pr-url>` as `<snapshot>`. Closed/merged PR, unavailable diff, or ambiguous target → report and stop. Already stacked → assess the existing boundaries; do not create a duplicate stack.
+Resolve only the identity fields needed to establish the target and project through `git-hosts.md`: PR URL/number/repository, state, base/head repositories, and branches. Do not load the changed-file list or diff yet. Closed/merged PR or ambiguous target → report and stop.
 
-### 2. Establish Purpose and Project Constraints
+Invoke `memory-usage` for the **PR's project**, not the skill repository. Build its memory catalog and load relevant architecture, review, release, deployment, and past-incident entries before reading the diff; verify consequential claims against current repository evidence.
 
-Invoke `memory-usage` for the **PR's project**, not the skill repository. Read its memory index and relevant architecture, review, release, deployment, and past-incident entries; verify consequential claims against current repository evidence. Invoke `context-gathering` for the changed slice and its dependencies.
+### 2. Snapshot the PR and Establish Constraints
+
+Load the PR's state, title, body, base/head repositories, branches and SHAs, default branch, commits, complete changed-file list and diff, comments, reviews, checks, and existing stack membership through `git-hosts.md`; reuse an in-session copy of the same PR's state loaded earlier this session when it still covers every listed field, refreshing only what is missing or changed. Page through truncated results. Record `<original-head>`, `<original-base>`, merge base, and `<pr-url>` as `<snapshot>`. Unavailable diff → report and stop. Already stacked → assess the existing boundaries; do not create a duplicate stack. Invoke `context-gathering` for the changed slice and its dependencies.
 
 Read the body, acceptance criteria, and latest comment page of each directly linked item that can establish purpose, dependency, or release constraints; reuse current in-session evidence covering these fields. Read older comments or attachments when needed to resolve gaps or conflicting decisions. Include references from the PR body, branch name, commits, and review discussions; follow further links when they clarify requirements or dependencies. Search project docs/trackers for missing context when identifiers or the stated purpose suggest related work. Use the matching tracker spec. Reconcile conflicting requirements and separate intended behavior from incidental refactors. Store `<purpose>`, acceptance criteria, dependencies, and source links. Unavailable sources → name the gaps; continue the assessment where evidence suffices, but do not invent requirements.
 

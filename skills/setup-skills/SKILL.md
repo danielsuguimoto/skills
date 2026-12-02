@@ -99,12 +99,14 @@ Spec files:
 | `<project-root>/docs/knowledge-graphs.md` | Build, query, path, explain |
 | `<project-root>/docs/container-clis.md` | Lifecycle, exec, logs, scripts |
 | `<project-root>/docs/workspace-isolation.md` | Detect, create, list, remove isolated workspaces |
-| `<project-root>/docs/memory-providers.md` | List, read, write, edit, delete memories |
+| `<project-root>/docs/memory-providers.md` | Index, list, search, read, write, edit, delete memories |
 | `<project-root>/docs/terminal-wrappers.md` | Command prefixing, output filtering |
 | `<project-root>/docs/terminal-tools.md` | Non-standard terminal tools replacing usual defaults |
 | `<project-root>/docs/doc-lookup.md` | Framework/library/SDK docs, search fallbacks |
 | `<project-root>/docs/external-agents.md` | Other agent harness CLIs — headless invocation, output capture, auth |
 | `<project-root>/docs/models.md` | LLM models — inventory, tier/cost, selection mechanism (picker, config, profile pins) |
+
+`memory-providers.md`: document every catalog capability the provider exposes — native index operation and freshness signal, list filters and pagination, search semantics — plus activation requirements.
 
 `mcp-servers.md`: populate a server inventory section from `<mcp-inventory>` if the user chose to document detected servers.
 
