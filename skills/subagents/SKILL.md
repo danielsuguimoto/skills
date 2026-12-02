@@ -35,7 +35,7 @@ Delegate a bounded task when its raw execution is likely to add distracting inte
 - The objective, relevant scope, and expected evidence fit a self-contained prompt.
 - The parent can use a concise result with supporting citations or checks, relevant counterevidence, and unresolved gaps instead of the raw output.
 
-Constrain any writes to the user's authorized scope; preserve required approvals for destructive or external effects. The parent owns the decision, reviews changes, and verifies decisive evidence with focused reads or checks when needed. If the result is insufficient or delegation is unavailable, finish the missing work inline. Do not expand the task to justify offloading.
+Constrain any writes to the user's authorized scope; preserve required approvals for destructive effects and for external effects outside that authorization. The parent owns the decision, reviews changes, and verifies decisive evidence with focused reads or checks when needed. If the result is insufficient or delegation is unavailable, finish the missing work inline. Do not expand the task to justify offloading.
 
 ### Model-Tier Gate
 

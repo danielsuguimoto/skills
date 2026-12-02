@@ -15,7 +15,7 @@ Shell-read before turning the request into a spec (reuse session reads): `<proje
 - **Proof before structure.** The nearest existing behavior owner is the default surface. Behavior fitting an existing class/module lands there. A new service, class, layer, module, file, or copied behavior requires `<reuse-proof>`: nearest owner/analog checked (`file:line`, or searched scope with `none found`), governing-pattern fit/gap, contract/side-effect fit/gap, exact wiring or smallest compatible entry point, and either the uncovered behavior plus why that extension cannot safely cover it or the explicit user requirement mandating the structure. Features also use existing owners/patterns until proof supports new structure.
 - **Verified or asked.** Ground material behavior, scope, target, and pattern claims in the authoritative request, current code, or explicit user decision. Resolve code-answerable unknowns in Step 4; unresolved material unknowns go to Step 5. Never use plausible defaults.
 - **Spec boundary: implementation.** Include code needed to deliver the behavior, including shipped scripts and queries; include unit tests when they cover meaningful regression risk or the request calls for them. Manual/visual checks, operational checks, and post-deploy verification, including queries or scripts used only for verification, belong to separate workflows.
-- **Loop with the user, never with yourself.** Iteration lives in Step 5 and the Step 9 review gate: no internal review/refactor/self-critique cycles, drafts, or partial specs. Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
+- **Loop with the user, never with yourself.** Iteration lives in Step 5 and user-requested revision loops: no internal review/refactor/self-critique cycles, drafts, or partial specs. Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
 
 <spec-template>
 
@@ -78,15 +78,11 @@ Turn `<planning-objective>`, `<operative-constraints>`, `<proposed-technical-dir
 
 Trace each item to `<request-shape>` or an explicit decision; cut unneeded items. Flag an unconfirmed target or material uncertainty for review. Code changes only — runtime operations belong to deploy. The spec lists only what is included.
 
-## 9. User Review
+## 9. Present Spec
 
-Present the full, concise spec exactly once — `<spec-title>`, `<spec-description>`, `<requirement-items>` — and flag any material uncertainty. Before presenting, check coverage, traceability, and evidence internally; remove unneeded items and resolve unverified material claims through Steps 4-5.
+Present the full, concise spec exactly once in the chat window — `<spec-title>`, `<spec-description>`, `<requirement-items>` — and flag any material uncertainty. The chat message carries the spec; the question tool carries only clarification prompts. Before presenting, check coverage, traceability, and evidence internally; remove unneeded items and resolve unverified material claims through Steps 4-5.
 
-Ask via the interactive question tool — header `Spec Ready`, options `Sync to Ticket` / `Revise Spec`:
-
-> Spec ready: `<spec-title>`. Sync the spec, any patches, and any required source-ticket link, or revise the spec?
-
-Only two outcomes: sync or revise — never offer to apply/implement/execute; user asks to implement → decline, point to the implementation workflow. `Revise Spec` → resolve revision points in Step 5, reshape, and re-enter this gate. `Sync to Ticket` → Step 10. Sync only on that answer. That answer authorizes this spec's Step 10 batch: create or update the resolved spec ticket, add or supersede any patches comment or attachment, and link it from the source ticket when applicable. Do not ask again for those writes. A material change to the spec or destination beyond the disclosed sync scope requires renewed approval. Honor tool-enforced permissions.
+Continue directly to Step 10. Explicit invocation authorizes this spec's Step 10 batch: create or update the resolved spec ticket, add or supersede any patches comment or attachment, and link it from the source ticket when applicable. Execute those writes without a posting prompt; honor tool-enforced permissions. A revision request returns to Step 5, reshapes the spec, presents the revision once, and syncs it as a superseding update through the same workflow authorization. Never offer to apply/implement/execute; user asks to implement → decline, point to the implementation workflow.
 
 ## 10. Sync Ticket
 

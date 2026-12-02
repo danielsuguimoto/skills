@@ -9,7 +9,7 @@ Shell-read before investigating the ticket (reuse session reads): `<project-root
 
 ## Canon
 
-- READ-ONLY: no code changes or commits. Treat ticket systems generically; update existing tickets and create replacements only when asked.
+- READ-ONLY: no code changes or commits. Treat ticket systems generically; the Step 7 findings note is part of the workflow. Restrict other ticket updates and replacement creation to explicit requests.
 - Ask every user-facing question via the interactive question tool when one exists — a bare text question ends the turn looking finished instead of awaiting input.
 - Gather only evidence needed to answer the question or establish cause, impact, and reproduction conditions. Stop as soon as concrete code, ticket, or tool evidence resolves the material uncertainty; never perform open-ended exploratory reads.
 - Escalate blockers in order: exhaust ticket/code/tools yourself → ask the user → post to the ticket only when the user cannot resolve it (another team, customer input, or outside authority).
@@ -32,7 +32,7 @@ Read the body and every comment in order; do not discard earlier comments. Class
 - **ask** — a question needing an answer (most recent unanswered; explicit `<question>` takes precedence).
 - **debug** — a bug/error/unexpected behavior needing root cause. Derive `<issue-description>`, `<expected-behavior>`, `<actual-behavior>`, `<reproduction-steps>`, `<error-messages>`, `<environment-context>`.
 
-Ambiguous → ask the user before posting. Both apply → debug. For `debug`, derive `<request-shape>`: type (`fix` restores expected behavior, `change` modifies existing code or behavior without adding a capability, `feature` adds a capability or workflow), requested outcome, explicit constraints, and smallest implied boundary. Keep investigation and fix proposal inside that boundary; mention adjacent issues only when they change the next action.
+Ambiguous → ask the user to choose the mode. Both apply → debug. For `debug`, derive `<request-shape>`: type (`fix` restores expected behavior, `change` modifies existing code or behavior without adding a capability, `feature` adds a capability or workflow), requested outcome, explicit constraints, and smallest implied boundary. Keep investigation and fix proposal inside that boundary; mention adjacent issues only when they change the next action.
 
 ## 4. Gather Evidence
 
