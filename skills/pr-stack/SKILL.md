@@ -15,7 +15,7 @@ Ask every user-facing question via the interactive question tool when one exists
 
 Explicit PR URL/number → `<pr-ref>`; extra constraints → `<additional-context>`. Without an explicit reference, use the unambiguous PR targeted by the session's current work; ambiguous → ask. No session target → use the current branch's PR only when it identifies one open PR unambiguously; otherwise ask.
 
-Load the PR's state, title, body, base/head repositories, branches and SHAs, default branch, commits, complete changed-file list and diff, comments, reviews, checks, and existing stack membership through `git-hosts.md`. Page through truncated results. Record `<original-head>`, `<original-base>`, merge base, and `<pr-url>` as `<snapshot>`. Closed/merged PR, unavailable diff, or ambiguous target → report and stop. Already stacked → assess the existing boundaries; do not create a duplicate stack.
+Load the PR's state, title, body, base/head repositories, branches and SHAs, default branch, commits, complete changed-file list and diff, comments, reviews, checks, and existing stack membership through `git-hosts.md`; reuse an in-session copy of the same PR's state loaded earlier this session when it still covers every listed field, refreshing only what is missing or changed. Page through truncated results. Record `<original-head>`, `<original-base>`, merge base, and `<pr-url>` as `<snapshot>`. Closed/merged PR, unavailable diff, or ambiguous target → report and stop. Already stacked → assess the existing boundaries; do not create a duplicate stack.
 
 ### 2. Establish Purpose and Project Constraints
 
