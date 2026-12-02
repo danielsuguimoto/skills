@@ -19,7 +19,7 @@ Load the PR's state, title, body, base/head repositories, branches and SHAs, def
 
 ### 2. Establish Purpose and Project Constraints
 
-Invoke `memory-usage` for the **PR's project**, not the skill repository. Read its memory index and relevant architecture, review, release, deployment, and past-incident entries; verify consequential claims against current repository evidence. Invoke `context-gathering` for the changed slice and its dependencies.
+Invoke `memory-usage` for the **PR's project**, not the skill repository. Build its memory catalog and load relevant architecture, review, release, deployment, and past-incident entries; verify consequential claims against current repository evidence. Invoke `context-gathering` for the changed slice and its dependencies.
 
 Read the body, acceptance criteria, and latest comment page of each directly linked item that can establish purpose, dependency, or release constraints; reuse current in-session evidence covering these fields. Read older comments or attachments when needed to resolve gaps or conflicting decisions. Include references from the PR body, branch name, commits, and review discussions; follow further links when they clarify requirements or dependencies. Search project docs/trackers for missing context when identifiers or the stated purpose suggest related work. Use the matching tracker spec. Reconcile conflicting requirements and separate intended behavior from incidental refactors. Store `<purpose>`, acceptance criteria, dependencies, and source links. Unavailable sources → name the gaps; continue the assessment where evidence suffices, but do not invent requirements.
 

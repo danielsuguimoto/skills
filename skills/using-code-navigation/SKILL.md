@@ -1,11 +1,11 @@
 ---
 name: using-code-navigation
-description: "Navigate symbols, references, and implementations; use for refactors, onboarding, or project memory capture."
+description: "Navigate symbols, references, and implementations; use for refactors or onboarding."
 ---
 
 ## Required `<project-root>/docs` reads
 
-Shell-read before any code navigation lookup (reuse session reads): `<project-root>/docs/code-navigation.md`, `<project-root>/docs/memory-providers.md` (memory operations only). If a spec is missing, report the gap and use a documented fallback.
+Shell-read before any code navigation lookup (reuse session reads): `<project-root>/docs/code-navigation.md`. If a spec is missing, report the gap and use a documented fallback.
 
 LSP-backed semantic ops (`code-navigation.md`) — prefer over `grep`/`read` for symbol-level work.
 
@@ -14,7 +14,7 @@ LSP-backed semantic ops (`code-navigation.md`) — prefer over `grep`/`read` for
 Every code navigation tool requires an active project — no exceptions.
 
 1. List tools on the server once per session (`code-navigation.md`).
-2. Activate project by name (folder name; full path accepted) — the response lists existing memories.
+2. Activate project by name (folder name; full path accepted).
 
 Re-activate: every new session, after `cwd` changes repos, or on any `No active project` error (pick the matching name from the error) — it's a missing-activation error, not an outage; activate and retry.
 
@@ -32,7 +32,6 @@ Re-activate: every new session, after `cwd` changes repos, or on any `No active 
 | Rename across codebase | Rename symbol | LSP-aware, updates references |
 | Delete a symbol safely | Safe delete symbol | Returns refs if unsafe |
 | Lint/type errors for a file | Get diagnostics | Before/after edits |
-| Persist project knowledge | Write memory | Recall via read/list memories |
 
 Exact tool names and arguments: `code-navigation.md`.
 
@@ -49,12 +48,6 @@ Exact tool names and arguments: `code-navigation.md`.
 - **Trace call chain:** find symbol for entry → find referencing symbols for callers → repeat until boundary (controller, route, queue).
 - **Verify refactor:** find referencing symbols (empty → safe delete) → get diagnostics on touched files after edit → use rename symbol over manual edits.
 - **Cross-module wiring (e.g. Laravel bindings):** find symbol on contract → find implementations → search for pattern in `ServiceProvider.php` for binding calls.
-
-## Memories
-
-The navigation tool may provide memory (`memory-providers.md`): per-project markdown notes, same activate-project requirement. Write/edit/delete/rename need `editing` mode — `Tool ... is not active` → add `editing` to `base_modes`/`default_modes` (`code-navigation.md`).
-
-Operations: list memories (topic filter) · read / write / edit / delete / rename memory.
 
 ## Project Setup
 

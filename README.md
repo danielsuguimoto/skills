@@ -21,7 +21,7 @@ Each directory under `skills/` ships a `SKILL.md` and its references. Some workf
 | implement | Develop from a ticket — load details, gather context, implement on master. |
 | container-cli | Container CLI usage reference — start/stop/restart, exec, logs, run scripts, share tunnels. |
 | draft-reply | Draft a reply to a ticket and post it as a private note for review. Read-only. |
-| memory-usage | Read or write persistent project memory before, during, or after non-trivial work. |
+| memory-usage | Discover the memory catalog at task start; read or write persistent project memory. |
 | new-branch | Create and switch to a categorized branch summarizing current uncommitted or ahead-of-base work. |
 | new-workspace | Companion skill — set up an isolated workspace first, then run the requested skill or task inside it (e.g. `/new-workspace /implement card`). |
 | pr-create | Create a pull request for the current branch. |
@@ -78,7 +78,7 @@ Install specific skills:
 npx skills add danielsuguimoto/skills --skill caveman --skill code-work
 ```
 
-Install workflow companions together: pr-watch with pr-fix and pr-fix-ci; new-workspace with using-workspaces; post-merge with draft-reply. Install any named downstream skill separately.
+Install workflow companions together: pr-watch with pr-fix and pr-fix-ci; new-workspace with using-workspaces; post-merge with draft-reply; session-to-memory with memory-usage. Install any named downstream skill separately.
 
 Install globally to a specific agent:
 
