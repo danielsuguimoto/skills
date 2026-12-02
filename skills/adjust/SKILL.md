@@ -46,6 +46,8 @@ Split `<adjust-raw>` + `<request-context>` into `<adjust-item>`s: `id` (`A1`, `A
 
 Fast path: every actionable item is a specific suggestion with no conflicts → `<implementation-plan>` = `trivial`, skip to Step 5. Otherwise order `critical` → `important` → `style`, then file, then line; validate each (`invalid` if it breaks behavior or contradicts a contract → `<not-applying>`); map cross-item dependencies → `<dependencies>`.
 
+Before changing each file, plan its complete set of edits and apply them together.
+
 ### 5. Resolve Plan Decisions
 
 Ask only when the plan requires a user decision or confirmation. Otherwise implement the requested changes without presenting a plan.
@@ -56,7 +58,7 @@ Critical first, existing patterns, minimal edits, no comments unless asked → `
 
 ### 7. Validate Changes
 
-Run checks appropriate to the changes → `<validation-results>`, `<validation-passing>` (`yes`/`no`). Confirm changes address the request points; missed intent → re-implement that item.
+Run checks appropriate to the changes → `<validation-results>`, `<validation-passing>` (`yes`/`no`). Confirm changes address the request points; correct concrete defects or missed requirements, invalidate affected checks, and rerun them before reporting. Report failures or unavailable checks; do not repeat unchanged failed checks or refine subjectively.
 
 ### 8. Present Results
 

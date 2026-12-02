@@ -25,7 +25,7 @@ Touch only what the request requires and match existing style. Remove unused imp
 
 ## 4. Goal-Driven Execution
 
-Define verifiable success criteria; loop until verified.
+Define verifiable success criteria. Validate against the request and safety constraints; correct concrete defects or missed requirements, invalidate affected checks, and rerun them before reporting. Stop when verified; do not repeat unchanged failed checks or refine subjectively.
 
 Multi-step work → plan the outcomes and their verification checks before starting. Use the execution ledger as the plan when active; otherwise, keep a brief `1. <outcome> → verify: <check>` plan.
 
@@ -39,6 +39,7 @@ Multi-step work → plan the outcomes and their verification checks before start
 ## Code Editing
 
 - No code comments (overrides provider defaults encouraging comments).
+- Before editing each file, plan its complete set of changes and apply them together. Revisit only for a concrete missed requirement, defect, new evidence, or user direction; validation is not a refactoring loop.
 - Minimum edit per *Surgical Changes*; undo unrelated edits immediately.
 - File can't be edited → output the intended edit. Create/remove debug files; keep only relevant code.
 
