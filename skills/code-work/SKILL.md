@@ -25,7 +25,7 @@ Touch only what the request requires and match existing style. Remove unused imp
 
 ## 4. Goal-Driven Execution
 
-Define verifiable success criteria. Validate the result against the request and safety constraints; correct concrete defects or missed requirements, then stop.
+Define verifiable success criteria. Validate against the request and safety constraints; correct concrete defects or missed requirements, invalidate affected checks, and rerun them before reporting. Stop when verified; do not repeat unchanged failed checks or refine subjectively.
 
 Multi-step work → plan the outcomes and their verification checks before starting. Use the execution ledger as the plan when active; otherwise, keep a brief `1. <outcome> → verify: <check>` plan.
 

@@ -58,7 +58,7 @@ Critical first, existing patterns, minimal edits, no comments unless asked → `
 
 ### 7. Validate Changes
 
-Run checks appropriate to the changes → `<validation-results>`, `<validation-passing>` (`yes`/`no`). Confirm changes address the request points; correct concrete defects or missed requirements, then stop. Validation is not a repeated refactoring pass.
+Run checks appropriate to the changes → `<validation-results>`, `<validation-passing>` (`yes`/`no`). Confirm changes address the request points; correct concrete defects or missed requirements, invalidate affected checks, and rerun them before reporting. Report failures or unavailable checks; do not repeat unchanged failed checks or refine subjectively.
 
 ### 8. Present Results
 
