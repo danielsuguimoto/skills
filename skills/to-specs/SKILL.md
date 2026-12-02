@@ -92,7 +92,11 @@ Sync via the issue tracker sync tool (`issue-trackers.md`); the synced spec join
 - `checklists`: JSON array matching `{name, items: [{name, completed}]}`; the sync replaces the ticket's checklists — submit only the Implementation checklist, superseding any legacy Validation checklist:
   - `{"name": "Implementation", "items": [{"name": "<requirement-item-encoded>", "completed": <completion>}, ...]}`
   - `<requirement-item-encoded>`: `S1: <outcome> - <verified targets when useful>` (no patch code — checklists are short tracking items).
-  - On creation, `<completion>` is `false`. On an update, derive `<completion>` from the destination's current Implementation checklist loaded during `refUrl` resolution: match retained requirements by unchanged outcome text, using stable IDs to disambiguate duplicates or reordering; preserve completion only when the outcome is unchanged, and initialize new or materially changed outcomes as `false`. When no requirement item changed and the sync tool supports partial writes, omit the checklist write; otherwise preserve current completion exactly on unchanged items.
+  - On creation, `<completion>` is `false`.
+  - On an update, derive `<completion>` from the destination's current spec and Implementation checklist loaded during `refUrl` resolution:
+    - Match retained requirements by unchanged outcome text, using stable IDs to disambiguate duplicates or reordering.
+    - Preserve completion only when the outcome and its binding constraints or acceptance conditions are unchanged; reset new or materially changed outcomes and items affected by revised constraints to `false`.
+    - Omit the checklist write only when the destination already has exactly the desired Implementation-only checklist, including item text and completion states, and the sync tool supports partial writes. Otherwise send the Implementation-only replacement, removing any legacy Validation checklist while preserving valid completion states.
   - Verify the `checklists` schema against the sync tool's source before calling.
 - `patches comment`: only when a patch clarifies a non-obvious decision, post it with its item ID as a ticket comment; if comments are unavailable, attach it as a file. When updating a ticket with older patches, identify them as superseded in the new comment or attachment, including when the revision has no patches.
 
