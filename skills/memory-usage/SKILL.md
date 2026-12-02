@@ -1,6 +1,6 @@
 ---
 name: memory-usage
-description: "Use at task start for memory catalog discovery and persistent project memory reads/writes."
+description: "Discover the project memory catalog at task start; read, write, or maintain persistent project memory when needed."
 ---
 
 ## Required `<project-root>/docs` reads
