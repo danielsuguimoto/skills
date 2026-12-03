@@ -58,7 +58,7 @@ Write `<draft-reply>` as a message the human can send with minimal edits:
 - **Audience match.** Tone/depth per `<requester-profile>` + `<additional-context>`. Customer-facing default: greet, plain language, no jargon, no `file:line` in the body. Internal reviewer: technical, cite `file:line`, no client tone.
 - **Answer first.** Lead with the answer to `<reply-target>`; background/caveats after. Match length and structure to the question; no padding.
 - **Writing for humans.** Write `<draft-reply>` without staging, stock vocabulary, formatting tics, or chat residue. Keep the requester's vocabulary where the draft mirrors their words.
-- **Ground every claim.** Technical assertions trace to `<ticket-facts>`, `<evidence>`, or `<doc-context>`; ungrounded → `[NEEDS-REVIEW: <what's uncertain>]`, not stated as fact.
+- **Ground every claim.** Technical assertions trace to `<ticket-facts>`, `<evidence>`, or `<doc-context>`; ungrounded → `[NEEDS-REVIEW: <what's uncertain>]`, not stated as fact. Compare the original request and defining spec with evidence of delivered behavior; do not call an ask resolved when its requested outcome is missing or unverified.
 - **No invented details.** Do not fabricate dates, IDs, statuses, or quotes; say what's missing and flag it for the human.
 
 ### Shape the Note
