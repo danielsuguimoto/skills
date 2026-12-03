@@ -7,6 +7,8 @@ description: "Commit and push current changes."
 
 Shell-read before committing or pushing (reuse session reads): `<project-root>/docs/git-hosts.md`. If a spec is missing, report the gap and use a documented fallback.
 
+An explicit commit-and-push request authorizes staging, committing, and pushing the in-scope changes it selects, whether invoked directly or forwarded by an orchestrating workflow. Execute them without a separate confirmation; honor tool-enforced permissions and the push-safety rules below.
+
 ## Operations
 
 | Operation | Tool (`git-hosts.md`) | CLI fallback |
