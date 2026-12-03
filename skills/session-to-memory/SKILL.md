@@ -9,6 +9,8 @@ Shell-read before extracting or persisting session knowledge (reuse session read
 
 This skill owns bulk extraction at session end. `memory-usage` owns catalog discovery, write triggers, naming, entry format, and in-session maintenance. The memory-provider spec supplies driver mechanics (tool names, args).
 
+Explicit invocation authorizes the memory writes this skill produces; execute them without a separate confirmation per entry. Honor tool-enforced permissions.
+
 ## When to Run
 
 - End of a non-trivial session that produced reusable knowledge.

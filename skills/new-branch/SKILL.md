@@ -9,6 +9,8 @@ Shell-read before creating or switching to the branch (reuse session reads): `<p
 
 Use the interactive question tool for user-facing questions when available.
 
+An explicit branch request authorizes creating and switching to the resolved work branch, whether invoked directly or forwarded by an orchestrating workflow. Execute without a separate confirmation; honor tool-enforced permissions.
+
 # Branch From Argument or Work
 
 Create and switch to a categorized branch. All git/gh operations follow `git-hosts.md`.
