@@ -40,7 +40,7 @@ Status each pair as `verified` only when database evidence establishes execution
 - **Customer-success ticket** → `<customer-tickets>`: filed in the customer-facing tracker where customers report issues (per the spec), or carries a customer requester/thread. Resolution replies belong here.
 - **Internal ticket** → `<internal-tickets>`: planning cards, spec tickets, dev tasks. No customer reply.
 - **Spec ticket** → `<spec-tickets>`: an internal ticket that is the implementation spec for the shipped work: linked as the spec destination from another `<ticket-refs>` entry, or carrying the spec body sections (Destination/Problem Statement/Solution/Notes) or Implementation/Validation tracking for the same change. Spec tickets also belong to `<internal-tickets>`.
-- **Premise drift:** compare each customer request and defining spec with the merged revision and available delivery evidence, not just `<pr-summary>`. A missing requested outcome, an unresolved evidence gap, or a superseded issue → `<drifted-tickets>` with the specific mismatch or gap. Do not draft a resolution claiming the full request was fulfilled; report per ticket in Step 9.
+- **Premise drift:** compare each customer request and defining spec with the merged revision and available delivery evidence, not just `<pr-summary>`. A superseded issue or one whose problem the shipped work does not address → `<drifted-tickets>` with the specific mismatch; do not draft a resolution; report per ticket in Step 9. A ticket whose requested outcomes are only partially verified, with the rest missing or unverified → `<partial-tickets>` with each verified outcome and each gap.
 
 Ambiguous → ask the user rather than drafting to the wrong audience or closing the wrong ticket.
 
@@ -56,7 +56,7 @@ Per `<customer-tickets>` entry not in `<drifted-tickets>`, invoke `draft-reply` 
 
 - The evidenced fix shipped: merged in `<pr-url>`, now deployed; describe the requested outcomes the evidence supports without overstating resolution.
 - What the issue was: plain-language explanation from `<pr-summary>` + the thread. Include **only when nobody explained it to the customer before** (check comments first); describe symptom → cause → fix at their level, no root-cause jargon.
-- Caveats: each `unverifiable` or `not scheduled` entry in `<artifact-results>` → `[NEEDS-REVIEW: <what couldn't be confirmed or isn't scheduled>]`, a reviewer flag in the draft, never customer-facing copy.
+- Caveats: each `unverifiable` or `not scheduled` entry in `<artifact-results>` → `[NEEDS-REVIEW: <what couldn't be confirmed or isn't scheduled>]`, a reviewer flag in the draft, never customer-facing copy. For `<partial-tickets>` entries, each missing or unverified outcome → `[NEEDS-REVIEW: <outcome and what remains unconfirmed>]`; the draft presents only verified outcomes as resolved, never the full request.
 
 One draft per ticket: `draft-reply` posts a private note or returns the unposted draft and reason; nothing reaches the customer. Relay each unposted draft and reason to the user. Three or more independent invocations, or fewer on the user's explicit request, may run in parallel when a suitable subagent profile exists; each subagent runs in the foreground (a background worker can silently lose the note when a tool-enforced posting approval is needed), is delegated `draft-reply` for exactly one ticket, is front-loaded with the parent's fresh snapshot for that ticket so it does not reload, and posts only there.
 
@@ -66,7 +66,7 @@ Identify the isolated workspace created for this PR via `workspace-isolation.md`
 
 ### 9. Report
 
-Chat only: `<pr-url>` merge state · `<artifact-results>` per artifact and target (status + evidence, plus any inventory-wide discovery gap, or `none shipped`) · classification counts · per customer ticket, the draft note permalink (ticket URL if unavailable), unposted draft and reason, or `not run` · `<spec-ticket-results>` per entry: ticket URL + status + error, gap, or blocking artifact and target, or `none linked` · `<drifted-tickets>` per entry: ticket URL, reported problem, why `<pr-summary>` doesn't cover it · workspace removed, `none found`, `blocked` with reason, or `not run`.
+Chat only: `<pr-url>` merge state · `<artifact-results>` per artifact and target (status + evidence, plus any inventory-wide discovery gap, or `none shipped`) · classification counts · per customer ticket, the draft note permalink (ticket URL if unavailable), unposted draft and reason, or `not run` · `<spec-ticket-results>` per entry: ticket URL + status + error, gap, or blocking artifact and target, or `none linked` · `<drifted-tickets>` per entry: ticket URL, reported problem, why `<pr-summary>` doesn't cover it · `<partial-tickets>` per entry: ticket URL, verified outcomes, and each unverified outcome · workspace removed, `none found`, `blocked` with reason, or `not run`.
 
 ## Notes
 
