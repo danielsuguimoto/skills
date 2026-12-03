@@ -1,6 +1,6 @@
 # Report renderer
 
-Use `render-report.py` from this skill directory with Python 3.9 or later. Pass the resolved report directory as its sole argument, JSON on standard input, and redirect standard output to `index.html` in that directory. Keep the input in working context or temporary scratch storage, not the report package. On an error, write or fix the report directly using the reporting fallback.
+Use `render-report.py` from this skill directory with Python 3.9 or later. Pass the resolved report directory as its sole argument and JSON on standard input. The renderer prepares the HTML in memory before updating `index.html` directly. Keep the input in working context or temporary scratch storage, not the report package. On an error, write or fix the report directly using the reporting fallback.
 
 The input is one JSON object:
 

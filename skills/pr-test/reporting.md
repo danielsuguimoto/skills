@@ -81,7 +81,7 @@ Render the results reconciled in Step 7:
 - Deferred IDs retain their reasons; planned count = `PASSED` + `FAILED` + `BLOCKED` + `DEFERRED`.
 - Each planned supporting check shows its status and evidence or why it was unrun, separately from scenario totals.
 
-Record the finish time, then write or update `index.html` directly from the reconciled results. Use [render-report.py](render-report.py) and its [input format](renderer.md) to assemble the report and check IDs, statuses, and artifact references; if the renderer cannot represent the results or fails, write the report directly instead. The renderer does not verify the truth or completeness of observations. A Step 9 continuation updates the same report with new evidence. Check the report without reopening test scope:
+Record the finish time, then write or update `index.html` directly from the reconciled results. Use [render-report.py](render-report.py) and its [input format](renderer.md) to assemble the report and check IDs, statuses, and artifact references; if the renderer cannot represent the results or fails, prepare the replacement in memory before writing the report directly instead. The renderer does not verify the truth or completeness of observations. A Step 9 continuation updates the same report with new evidence. Check the report without reopening test scope:
 
 - Index rows, sections, assertions, supporting-check entries, evidence captions, tested-state references, and counts agree with the plan and results.
 - Each requirement failure records its source, tested state, and evidence; the verdict reflects it even when no scenario ran.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render a PR test report from JSON on stdin; write HTML to stdout."""
+"""Render a PR test report from JSON on stdin."""
 
 import html
 import json
@@ -200,12 +200,15 @@ def render(data, root):
 
 def main():
     if len(sys.argv) != 2:
-        raise ValueError("usage: render-report.py <report-directory> < input.json > index.html")
+        raise ValueError("usage: render-report.py <report-directory> < input.json")
     root = Path(sys.argv[1]).resolve(strict=True)
     if not root.is_dir():
         raise ValueError("report directory must exist")
     result = render(json.load(sys.stdin), root)
-    sys.stdout.write(result)
+    report = root / "index.html"
+    if report.is_symlink():
+        raise ValueError("report must not be a symlink")
+    report.write_text(result, encoding="utf-8")
 
 
 if __name__ == "__main__":
