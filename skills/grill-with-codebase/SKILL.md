@@ -11,11 +11,11 @@ Rules:
 - Recommended answer per question: one line, no justification.
 - Read-only: produce a plan and enact it only after I confirm it.
 
-## Codebase is the ground truth
+## Ground questions in sources
 
-The task touches an existing codebase. When the target is identifiable, read the relevant code before asking questions. If the symptom or target is too unclear to locate it, ask the minimum needed first. Ground later questions and recommendations in current code, not generic best practice.
+The request and applicable tickets or specs establish desired outcomes; the codebase establishes current behavior. When they differ, preserve the request and surface the discrepancy. When the target is identifiable, read the relevant code before asking questions. If the symptom or target is too unclear to locate it, ask the minimum needed first. Ground later questions and recommendations in the relevant sources, not generic best practice.
 
-- A question answerable by exploring the codebase → explore instead of asking. Grill me only on decisions the code can't settle.
+- A question about current behavior answerable by exploring the codebase → explore instead of asking. Resolve requested behavior from the request and decisions; grill me only on material questions the sources cannot settle.
 - A question or answer referencing existing code → cite `path:lineRange` so we both look at the same thing.
 - I propose a shape contradicting an existing pattern, invariant, scope rule, or lifecycle → surface the conflict with the decisive snippet before moving on.
 - Verify every claim about current behavior against code read this session; can't verify → say so and go read it.

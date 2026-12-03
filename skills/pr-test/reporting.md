@@ -43,6 +43,7 @@ Read [report-template.html](report-template.html) once before writing `index.htm
 Record facts from already loaded context:
 
 - **Run:** PR identity/link, branch and tested-state ledger, driver, sanitized environment/entry point, finish time with timezone, verdict, and scenario counts. Record each state entry (`T01`, `T02`, …) with its tested commit SHA (the local fix commit when one exists), any uncommitted changes, and a modified-file summary. Mixed or local tested states are proof boundaries, not verdict blockers.
+- **Requirement failure:** source request or spec, tested-state ID, expected and actual behavior, and decisive evidence for each failure established without a scenario. Report it separately from scenario counts; zero executed scenarios does not invalidate an evidenced failure.
 - **Index:** each planned scenario ID/title, purpose/regression/artifact/edge/reviewer-finding labels, result, and proof summary; link scenario IDs to scenario sections. One journey may have several labels.
 - **Selected scenario:** tested-state ID, source outcome/link, entry point, prerequisites, concrete edge, regression, or reviewer-finding risk when applicable, and ordered actions or command with meaningful input conditions. Include each mapped required path's outcome and evidence or reason it was unexercised, and shipped-artifact pre-state, execution, post-state, and claimed idempotency proof where applicable.
 - **Supporting check:** ID, tested-state ID, mapped assertion or risk, command or entry point, prerequisites, result/status, and evidence references or blocker/proof gap.
@@ -83,6 +84,7 @@ Render the results reconciled in Step 7:
 Record the finish time, then write the report from the reconciled results to a staged `index.staged.html` in the report directory so relative links validate against the final base. Each delivery uses a fresh staged file. A Step 9 continuation repeats this cycle after new evidence and replaces the prior report only through validation and rename. Validate the staged artifact without reopening test scope:
 
 - Index rows, sections, assertions, supporting-check entries, evidence captions, tested-state references, and counts agree with the plan and results.
+- Each requirement failure records its source, tested state, and evidence; the verdict reflects it even when no scenario ran.
 - Each saved artifact has a report reference. Relative file links resolve to nonempty intended files inside the package; anchor references resolve to unique IDs. Missing required captures are explicit `<proof-gap>` entries with collection attempts, never broken links.
 - The report has no leftover slots, example QA claims, duplicated captures, raw untrusted markup, scripts, or remote dependencies. Moving the package preserves its artifact links.
 - Findings and boundaries match what the evidence proves, including provenance, missing captures, and unresolved scope.

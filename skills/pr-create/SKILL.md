@@ -5,7 +5,7 @@ description: "Open a pull request for the current branch, standalone or during s
 
 ## Required `<project-root>/docs` reads
 
-Shell-read before creating the PR (reuse session reads): `<project-root>/docs/git-hosts.md`, `<project-root>/docs/issue-trackers.md` (Step 9 only when linking a ticket). If a spec is missing, report the gap and use a documented fallback.
+Shell-read before creating the PR (reuse session reads): `<project-root>/docs/git-hosts.md`, `<project-root>/docs/issue-trackers.md` when loading or linking a ticket. If a spec is missing, report the gap and use a documented fallback.
 
 Use the interactive question tool for user-facing questions when available.
 
@@ -46,7 +46,7 @@ Generate `<pr-title>`, `<issue-summary>`, `<pr-body>`, and (when `auto`) `<ticke
 
 `<pr-title>`: `<prefix>: <message>`, lowercase, under 50 chars. Prefixes: feat, fix, chore, docs, refactor, test, style; prefix = the dominant change type.
 
-`<issue-summary>`: 1-2 sentences explaining the problem the PR solves. For `provided`, use the forwarded `<ticket-brief-result>` if it matches `<ticket-url>`, including a blocker as the final lookup result. Only without a matching result, get a ticket brief (see Ticket Brief) for that reference, scoped to the problem the PR addresses. No usable brief → note the gap outside the PR and infer from `<changes>`. For `auto` or `skip`, infer from `<changes>` directly. Include only details appropriate for the PR audience. Restate the problem even when linking `<ticket-url>`.
+`<issue-summary>`: 1-2 sentences explaining the problem the PR addresses. For `provided`, use a forwarded `<ticket-brief-result>` only if it matches `<ticket-url>` and covers the original request and relevant requirements, or is a blocker for that lookup. Otherwise get a ticket brief (see Ticket Brief) for the missing scope. Compare those requirements with `<changes>`; disclose known undelivered outcomes and avoid claiming the whole request is resolved. No usable brief → note the gap and describe the changes without presenting an inferred customer request as fact. For `auto` or `skip`, infer from `<changes>` directly. Include only details appropriate for the PR audience. Restate the problem even when linking `<ticket-url>`.
 
 `<ticket-mode>` = `auto`: reuse `<change-summary>` themes from actual commits/diff. Title ≤70 chars reflecting the delivered outcome; description = what and why; checklists = 2-4 functional sections + final `Validation` section (reviewer-facing: "Verify that...", "Confirm that..."). Create via git host create issue (title, body, assignee `@me`); CLI fallback: pass `<ticket-body>` inline with shell quoting that preserves its contents. No attribution lines. Issue URL → `<ticket-url>`.
 

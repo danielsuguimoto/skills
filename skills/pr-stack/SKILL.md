@@ -40,7 +40,7 @@ Missing deployment or protection evidence stays unknown, not safe by default. **
 
 Read [GitHub stack mechanics](references/github-stacks.md). Verify current host capabilities through `git-hosts.md` or documentation lookup when uncertain; distinguish a registered native stack from ordinary chained PRs.
 
-Map **every changed file and hunk**, including tests, migrations, generated files, configuration, docs, binary assets, renames, and deletions, to coherent concerns. Trace dependencies between concerns and map every acceptance criterion to the concerns that satisfy it. File boundaries and existing commits are evidence, not mandatory split points.
+Map **every changed file and hunk**, including tests, migrations, generated files, configuration, docs, binary assets, renames, and deletions, to coherent concerns. Trace dependencies between concerns and map every acceptance criterion to the concerns or verified existing behavior that satisfy it. Record missing or unverified requested outcomes as gaps rather than assuming the diff defines the request. File boundaries and existing commits are evidence, not mandatory split points.
 
 Weigh review focus and ownership, dependency order, per-layer correctness, deployment safety, and delivery cost against this PR's evidence. Consider whether each layer can build and pass its checks with lower layers, and each merge boundary preserves contracts and rollout order. Account for urgency, existing approvals, shared branches, churn, and CI/restacking costs.
 

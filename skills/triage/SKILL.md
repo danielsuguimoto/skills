@@ -44,7 +44,7 @@ Delegation follows the same boundary and stop condition: name the unresolved que
 
 **ask:** answer from existing evidence when sufficient; otherwise inspect only the entry point and any caller needed to answer (`code-navigation.md`). A defect discovered while answering is evidence, not a mandate to investigate or redesign adjacent behavior.
 
-**debug:** trace the reported action → failure and locate the divergence from expected → `<investigation-findings>`. Inspect live data, logs, or docs only when a specific unanswered question about the reported behavior requires them. Reproduce or assess impact only as far as needed to distinguish the cause and fix. Investigate necessary security and side effects of the proposed change, not pre-existing adjacent issues. Use sequential thinking when competing causes remain.
+**debug:** trace the reported action → failure and locate the divergence from the request's expected behavior → `<investigation-findings>`. Current code establishes actual behavior, not the requested outcome; retain each in-scope customer symptom even when the code behaves differently. Inspect live data, logs, or docs only when a specific unanswered question about the reported behavior requires them. Reproduce or assess impact only as far as needed to distinguish the cause and fix. Investigate necessary security and side effects of the proposed change, not pre-existing adjacent issues. Use sequential thinking when competing causes remain.
 
 ## Conditional: Production Data for Local Reproduction
 
