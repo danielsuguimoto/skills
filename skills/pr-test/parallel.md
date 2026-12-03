@@ -2,7 +2,7 @@
 
 Read before parallelizing Step 7. Serial execution is the default.
 
-Parallel execution is agent-driven only and requires a suitable subagent profile. Decide before running any scenario. Use it only when three or more selected scenarios are independent or the user requests delegation.
+Parallel execution is agent-driven only and requires a suitable subagent profile. Decide before running any scenario. Use it when at least two selected scenarios are independent and their expected time savings exceed delegation and setup overhead, or when the user requests delegation.
 
 Independent means:
 

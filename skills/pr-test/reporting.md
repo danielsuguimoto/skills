@@ -81,7 +81,7 @@ Render the results reconciled in Step 7:
 - Deferred IDs retain their reasons; planned count = `PASSED` + `FAILED` + `BLOCKED` + `DEFERRED`.
 - Each planned supporting check shows its status and evidence or why it was unrun, separately from scenario totals.
 
-Record the finish time, then write the report from the reconciled results to a staged `index.staged.html` in the report directory so relative links validate against the final base. Each delivery uses a fresh staged file. A Step 9 continuation repeats this cycle after new evidence and replaces the prior report only through validation and rename. Validate the staged artifact without reopening test scope:
+Record the finish time, then write or update `index.html` directly from the reconciled results. Use [render-report.py](render-report.py) and its [input format](renderer.md) to assemble the report and check IDs, statuses, and artifact references; if the renderer cannot represent the results or fails, prepare the replacement in memory before writing the report directly instead. The renderer does not verify the truth or completeness of observations. A Step 9 continuation updates the same report with new evidence. Check the report without reopening test scope:
 
 - Index rows, sections, assertions, supporting-check entries, evidence captions, tested-state references, and counts agree with the plan and results.
 - Each requirement failure records its source, tested state, and evidence; the verdict reflects it even when no scenario ran.
@@ -89,7 +89,7 @@ Record the finish time, then write the report from the reconciled results to a s
 - The report has no leftover slots, example QA claims, duplicated captures, raw untrusted markup, scripts, or remote dependencies. Moving the package preserves its artifact links.
 - Findings and boundaries match what the evidence proves, including provenance, missing captures, and unresolved scope.
 
-Fix validation findings in the staged report or rewrite it from the reconciled results; never edit it into claims the evidence does not support. An unfixable validation failure is a delivery blocker: preserve the captures and staged report, and disclose the blocker. Publish by renaming the validated file to `index.html`; the rename is the single publishing step for that delivery.
+Fix report errors directly using the reconciled results; never make claims the evidence does not support. If a report error cannot be fixed, preserve the captures and disclose the delivery blocker.
 
 A finished run can still have an incomplete or failed verdict. Return the Step 8 chat handoff; keep details in the report, never in a PR comment.
 
