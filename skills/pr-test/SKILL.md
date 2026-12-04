@@ -116,9 +116,9 @@ For external dependencies, use the workspace's configured sandbox or existing su
 
 ### 7. Exercise or Guide the Change
 
-Run coherent journeys serially by default. With `<test-driver>` = `agent`, perform selected actions and collect results. With `<test-driver>` = `user`, follow `user-driven.md`.
+With `<test-driver>` = `agent`, run independent coherent journeys in parallel by default and keep dependent or doubtful journeys serial; perform selected actions and collect results. With `<test-driver>` = `user`, run coherent journeys serially and follow `user-driven.md`.
 
-**Conditional parallel execution:** serial is the default. Before parallelizing, read [parallel.md](parallel.md) and apply its agent-only, independence, fixture, browser-context, and failure-handling gates; doubtful independence stays serial.
+**Parallel execution:** before parallelizing, read [parallel.md](parallel.md) and apply its agent-only, independence, fixture, browser-context, and failure-handling gates; doubtful independence stays serial.
 
 The selected driver exercises UI journeys as a regular user through real navigation, forms, and clicks; agent-driven UI uses `browser-automation.md`. Run each selected browser journey end to end in a browser against `<tested-state>`. Non-browser automated tests only supplement it; overlapping names or coverage do not replace it. Count an automated browser E2E test only when the selected driver launches it and it runs the same journey, inputs, and assertions against `<tested-state>` with inspectable evidence; otherwise the selected driver performs the journey. Exercise API contracts, workers/jobs, CLI commands, and artifacts through real entry points. Console shortcuts, API calls, and DB writes do not replace the main user-facing journey.
 
