@@ -7,7 +7,7 @@ description: "Commit and push current changes."
 
 Shell-read before committing or pushing (reuse session reads): `<project-root>/docs/git-hosts.md`. If a spec is missing, report the gap and use a documented fallback.
 
-An explicit commit-and-push request authorizes staging, committing, and pushing the in-scope changes it selects, whether invoked directly or forwarded by an orchestrating workflow. Execute them without a separate confirmation; honor tool-enforced permissions and the push-safety rules below.
+An explicit commit-and-push request authorizes staging, committing, pushing, and the conditional PR-description update in Step 6 for the in-scope changes it selects, whether invoked directly or forwarded by an orchestrating workflow. Execute them without a separate confirmation; honor tool-enforced permissions and the rules below.
 
 ## Operations
 
@@ -16,6 +16,8 @@ An explicit commit-and-push request authorizes staging, committing, and pushing 
 | Load change state | git host change scan | change-scan fallback per spec |
 | Stage and commit | git host commit (with `message` and file list) | `git add -- <included>` + `git commit -m "<message>" -- <included>` |
 | Push to remote | git host push | `git push` (retry `git push -u origin <branch>` if no upstream) |
+| Find branch PR | git host view PR | view-PR fallback per spec |
+| Update PR body | git host edit PR | edit-PR fallback per spec |
 
 ### 1. Interpret Arguments
 
@@ -57,3 +59,9 @@ Commit:
 ### 5. Push to Remote
 
 Record the push destination's remote tip before pushing → `<remote-tip>` (`@{u}`, else `origin/<branch>`). Push via git host push or `git push`; no upstream → `git push -u origin <branch>`. Rejected non-fast-forward → fetch the pushed-to remote ref, not `@{u}` when it names a different ref. For a rejected first `push -u`, fetch `origin <branch>`. Then `git rebase --onto <new-tip> <remote-tip>` to replay only local commits; a plain rebase could republish replaced upstream commits. Allow only a linear range without merge commits. Clean → retry once; conflict → `git rebase --abort`, stop and report. Never force-push. Any other failure → stop and report. Success → output HEAD's `<hash>` and actual `<push-target>` (remote and full branch ref); if the destination cannot be established, mark it unknown.
+
+### 6. Update Existing PR Description
+
+Look up an open PR for the current branch in the pushed-to repository via the operations table, loading `url`, `number`, and `body`. No matching PR → skip.
+
+Compare the PR body with `<change-summary>`. Update only when the pushed changes make it materially stale or incomplete, such as unrepresented behavior or scope, contradicted behavior, or changed validation. Preserve the template structure, reviewer checkboxes, still-accurate content, and unrelated sections; revise the minimum sections needed. Edit via the operations table, then verify the rendered body. Edit failure → report and continue. No material mismatch → report the body as current.
