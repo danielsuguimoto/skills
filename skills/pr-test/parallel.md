@@ -2,7 +2,7 @@
 
 Read before parallelizing Step 7. Parallel execution is the default for agent-driven independent scenarios; serial execution remains the default for user-driven runs and doubtful independence.
 
-Parallel execution is agent-driven only and requires a suitable subagent profile. Decide before running any scenario. Use it whenever at least two selected scenarios are independent; keep serial for dependencies, shared mutable writes, or doubtful independence.
+Parallel execution is agent-driven only and requires a suitable subagent profile. Decide before running any scenario. Use it whenever at least two selected scenarios are independent and the harness's delegation gates permit dispatch; keep serial for dependencies, shared mutable writes, doubtful independence, or when those gates do not permit fan-out.
 
 Independent means:
 
