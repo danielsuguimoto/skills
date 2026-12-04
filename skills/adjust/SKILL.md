@@ -52,7 +52,9 @@ Using `<adjust-item>`s, inventory artifacts named, visible, or already loaded in
 
 For each artifact and adjustment, test material impact: a changed outcome, requirement, constraint, owner, target, root cause, fix boundary, scenario expectation, validation verdict, or completion state. Record each impact as `<propagation-target>` (`artifact`, `kind`, `adjustment-ids`, `affected-items`, `update-mode` (`revise`|`supersede`|`flag-stale`), `reason`). Record each artifact with no material impact as `<propagation-unaffected>`.
 
-Done when every `<artifact-context>` artifact is classified as a `<propagation-target>` or `<propagation-unaffected>`.
+An artifact that cannot be loaded or refreshed → `<propagation-blocked>` with target, reason, and intended update when known. Pause implementation only when the missing artifact is needed to resolve the code change itself; otherwise continue and carry the blocked status into Step 9.
+
+Done when every `<artifact-context>` artifact is classified as a `<propagation-target>`, `<propagation-unaffected>`, or `<propagation-blocked>`.
 
 ### 5. Plan Implementation
 
@@ -79,7 +81,7 @@ Propagate only applied adjustments, after validation so artifact status reflects
 Explicit invocation authorizes the propagation writes defined here; do not ask again solely to post or edit. Honor tool-enforced permissions, privacy boundaries, and destructive-action gates.
 
 - **Specs, implementation plans, triage findings, and internal issues:** revise workflow-owned body sections, checklist items, patches, root-cause or fix lines, `Solution`/`Notes`, and scenario references so they match the applied behavior. Edit in place when supported; otherwise post one superseding correction note.
-- **Customer/source tickets and customer-visible issues:** update workflow-owned sections or checklists when present; otherwise post one concise internal note per ticket with applied adjustment IDs, validation status, and affected requirements. If internal visibility is unsupported, record the target blocked instead of publishing internal analysis.
+- **Customer-visible tickets and issues:** propagate only through writes verified to stay internal. Update workflow-owned sections or checklists only after verifying their internal visibility; otherwise use a verified internal note with applied adjustment IDs, validation status, and affected requirements. No verified internal write path → record the target blocked instead of writing.
 - **Test plans and scenarios:** revise affected unrun scenarios, expected results, and supporting checks. Flag affected executed scenarios as stale or needing rerun; never edit their recorded actions, observations, evidence, or original outcomes.
 - **Testing or validation reports:** update living summary, coverage, or status fields only when the format separates them from evidence. Otherwise append an addendum or post a correction note marking affected conclusions superseded or needing rerun. Never rewrite evidence, observations, or verdict history.
 
