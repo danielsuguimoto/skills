@@ -64,4 +64,10 @@ After creation, verify the workspace `HEAD` points at the resolved base commit v
 
 Run only setup needed for the requested work. Copy/snapshot mechanisms may omit dependencies; install them only when the work needs them and they are missing.
 
+The checked-out tip may carry dependency changes git cannot install. Before work that needs dependencies, refresh them:
+
+- `<project-root>/docs/dependencies.md` exists → run its documented refresh commands.
+- Absent → infer from lockfiles and manifests (`package-lock.json` → `npm ci`, `composer.lock` → `composer install`, `Gemfile.lock` → `bundle install`, `requirements.txt`/`uv.lock`/`poetry.lock` → the matching install command) or the project's own setup docs.
+- Spec missing is normal, not an error; note the gap only when the project clearly needs one.
+
 Report `Workspace ready at <full-path>`.

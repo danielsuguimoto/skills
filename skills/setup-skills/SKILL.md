@@ -105,6 +105,7 @@ Spec files:
 | `<project-root>/docs/doc-lookup.md` | Framework/library/SDK docs, search fallbacks |
 | `<project-root>/docs/external-agents.md` | Other agent harness CLIs: headless invocation, output capture, auth |
 | `<project-root>/docs/models.md` | LLM models: inventory, tier/cost, selection mechanism (picker, config, profile pins) |
+| `<project-root>/docs/dependencies.md` | Dependency refresh commands after checkout or pull |
 
 `memory-providers.md`: document the provider's catalog capabilities (native index operation and freshness signal, list filters and pagination, search semantics) and activation requirements.
 
@@ -117,6 +118,8 @@ Spec files:
 `observability-tools.md`: when the deploy/job-log source differs from the monitoring tool, document that source's lookup operations and details alongside the monitoring tool's.
 
 `testing.md`: use sections `Startup`, `Test data and actors`, `Browser and environment`, `External services`, and `Supporting checks`. Populate them from `<testing-requirements>` and existing project testing docs. Record access requirements without secrets or credentials.
+
+`dependencies.md`: list the commands that bring dependencies up to date after a fresh checkout or pull (install, update, asset builds, codegen). Generate as a stub for manual completion.
 
 `issue-trackers.md` and `git-hosts.md`: document available primitive operations, inputs, outputs, and fallbacks. Workflow skills own traversal, branch safety, validation, and approval decisions.
 
