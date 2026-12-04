@@ -62,12 +62,10 @@ After creation, verify the workspace `HEAD` points at the resolved base commit v
 
 ## Step 2: Project Setup
 
-Run only setup needed for the requested work. Copy/snapshot mechanisms may omit dependencies; install them only when the work needs them and they are missing.
+Run only setup needed for the requested work. Copy/snapshot mechanisms may omit dependencies, and the final checkout may differ from the revision they were installed for. When the requested work needs dependencies, refresh them against the final checkout:
 
-The checked-out tip may carry dependency changes git cannot install. Before work that needs dependencies, refresh them:
-
-- `<project-root>/docs/dependencies.md` exists → run its documented refresh commands.
-- Absent → infer from lockfiles and manifests (`package-lock.json` → `npm ci`, `composer.lock` → `composer install`, `Gemfile.lock` → `bundle install`, `requirements.txt`/`uv.lock`/`poetry.lock` → the matching install command) or the project's own setup docs.
+- `<project-root>/docs/dependencies.md` contains runnable refresh commands → run them in the workspace; when the workspace lacks the file but the source checkout's copy is in context, use it.
+- Missing or still an unfilled stub → infer from lockfiles and manifests (`package-lock.json` → `npm ci`, `composer.lock` → `composer install`, `Gemfile.lock` → `bundle install`, `requirements.txt`/`uv.lock`/`poetry.lock` → the matching install command) or the project's own setup docs.
 - Spec missing is normal, not an error; note the gap only when the project clearly needs one.
 
 Report `Workspace ready at <full-path>`.

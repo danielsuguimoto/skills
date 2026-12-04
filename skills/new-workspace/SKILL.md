@@ -5,7 +5,7 @@ description: "Run a task or skill in an isolated workspace, including work on an
 
 ## Required `<project-root>/docs` reads
 
-Shell-read before creating the workspace: `<project-root>/docs/workspace-isolation.md`, `<project-root>/docs/git-hosts.md`, and `<project-root>/docs/issue-trackers.md` when the resolved target is a ticket/card. Specs may be gitignored and absent from the new workspace; retain the in-context copy after the move. Missing → fall back per `using-workspaces`, note the gap, never invent.
+Shell-read before creating the workspace: `<project-root>/docs/workspace-isolation.md`, `<project-root>/docs/git-hosts.md`, `<project-root>/docs/dependencies.md`, and `<project-root>/docs/issue-trackers.md` when the resolved target is a ticket/card. Specs may be gitignored and absent from the new workspace; retain the in-context copy after the move. Missing → fall back per `using-workspaces`, note the gap, never invent.
 
 Companion skill: isolate first, then run whatever came next.
 
