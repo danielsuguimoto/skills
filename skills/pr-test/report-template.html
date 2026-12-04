@@ -66,14 +66,11 @@ h3 { font-size: 1rem; margin: 1.25rem 0 0.25rem; }
 .status[data-status="unresolved"] { color: var(--muted); }
 #index { overflow-x: auto; }
 #index:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-#index table { min-width: 42rem; }
+#index table { min-width: 24rem; }
 table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 th, td { text-align: left; vertical-align: top; padding: 0.3rem 0.6rem 0.3rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
-#index td:first-child, #index td:nth-child(4) { white-space: nowrap; }
+#index td:first-child, #index td:nth-child(3) { white-space: nowrap; }
 th { color: var(--muted); font-weight: 600; }
-.labels { list-style: none; display: inline; margin: 0; padding: 0; }
-.labels li { display: inline; }
-.labels li + li::before { content: ", "; color: var(--muted); }
 .scenario { margin-bottom: 2rem; }
 .scenario-head p { margin: 0.25rem 0; }
 .field-list { margin: 0.5rem 0; }
@@ -110,8 +107,7 @@ pre {
 <dl class="meta">
 <dt>Branch / tested states</dt><dd>&lt;pr-branch&gt; @ &lt;tested-state-ledger&gt;</dd>
 <dt>Driver</dt><dd>&lt;test-driver&gt;</dd>
-<dt>Environment</dt><dd>&lt;sanitized-environment-or-entry-point&gt;</dd>
-<dt>Finished</dt><dd>&lt;finished-at-with-tz&gt;</dd>
+<dt>Environment</dt><dd>&lt;environment-or-entry-point&gt;</dd>
 <dt>Verdict</dt><dd><span class="status" data-status="unresolved">&lt;verdict-or-unresolved&gt;</span></dd>
 <dt>Scenario counts</dt><dd>&lt;total-planned&gt; planned: passed &lt;passed-count&gt;, failed &lt;failed-count&gt;, blocked &lt;blocked-count&gt;, deferred &lt;deferred-count&gt;</dd>
 </dl>
@@ -125,7 +121,7 @@ pre {
 <dt>Tested state</dt><dd>&lt;tested-state-id&gt;</dd>
 <dt>Expected</dt><dd>&lt;required-behavior&gt;</dd>
 <dt>Actual</dt><dd>&lt;actual-behavior&gt;</dd>
-<dt>Evidence</dt><dd>&lt;decisive-evidence-reference&gt;</dd>
+<dt>Evidence</dt><dd>&lt;evidence-reference&gt;</dd>
 </dl>
 </div>
 </section>
@@ -133,14 +129,12 @@ pre {
 <section id="index" aria-label="Scenario index" tabindex="0">
 <h2>Scenario index</h2>
 <table>
-<thead><tr><th>ID</th><th>Title</th><th>Labels</th><th>Result</th><th>Proof</th></tr></thead>
+<thead><tr><th>ID</th><th>Title</th><th>Result</th></tr></thead>
 <tbody>
 <tr data-template="index-row">
 <td><a href="#scenario-&lt;scenario-id-lower&gt;">&lt;Snn&gt;</a></td>
 <td>&lt;scenario-title&gt;</td>
-<td><ul class="labels"><li>&lt;purpose|regression|data-artifact|edge|reviewer-finding&gt;</li></ul></td>
 <td><span class="status" data-status="&lt;status-key&gt;">&lt;STATUS&gt;</span></td>
-<td>&lt;proof-summary&gt;</td>
 </tr>
 </tbody>
 </table>
@@ -150,9 +144,9 @@ pre {
 <h2>&lt;Snn&gt;: &lt;scenario-title&gt; <span class="status" data-status="&lt;status-key&gt;">&lt;STATUS&gt;</span></h2>
 <div class="scenario-head">
 <dl class="field-list">
-<dt>Source</dt><dd>&lt;source-outcome-or-link&gt;</dd>
-<dt>Entry point</dt><dd>&lt;entry-point&gt;</dd>
-<dt>Prerequisites</dt><dd>&lt;prerequisites&gt;</dd>
+<dt data-optional="source">Source</dt><dd data-optional="source">&lt;source-outcome-or-link&gt;</dd>
+<dt data-optional="entry-point">Entry point</dt><dd data-optional="entry-point">&lt;entry-point&gt;</dd>
+<dt data-optional="prerequisites">Prerequisites</dt><dd data-optional="prerequisites">&lt;prerequisites&gt;</dd>
 </dl>
 <dl class="field-list" data-optional="tested-state">
 <dt>Tested state</dt><dd>&lt;tested-state-id&gt;</dd>
@@ -188,9 +182,9 @@ pre {
 <div class="assertion" data-template="assertion">
 <h3>&lt;assertion-description&gt; <span class="status" data-status="&lt;status-key&gt;">&lt;finding&gt;</span></h3>
 <dl class="field-list">
-<dt>Expected</dt><dd>&lt;expected-behavior&gt;</dd>
+<dt data-optional="expected">Expected</dt><dd data-optional="expected">&lt;expected-behavior&gt;</dd>
 <dt>Observed</dt><dd>&lt;observed-behavior-or-unverified&gt;</dd>
-<dt>Finding</dt><dd>&lt;behavioral-finding-and-attribution&gt;</dd>
+<dt data-optional="finding">Finding</dt><dd data-optional="finding">&lt;behavioral-finding&gt;</dd>
 </dl>
 <div class="evidence-refs">
 <strong>Evidence:</strong>
@@ -206,8 +200,7 @@ pre {
 <img src="&lt;relative-artifact-path&gt;" alt="&lt;useful-alt-text&gt;">
 <figcaption>
 &lt;type&gt;: &lt;observed-fact-and-proof-limit&gt;.
-Action by &lt;driver&gt;; observation supplied/verified by &lt;supplier-verifier&gt;.
-Tested state &lt;tested-state-id&gt;. Supports &lt;assertion-or-check-description&gt;.
+<span data-optional="evidence-context">&lt;context-needed-to-interpret-the-evidence&gt;.</span>
 <a href="&lt;relative-artifact-path&gt;" data-optional="artifact-link">Open image</a>
 </figcaption>
 </figure>
@@ -215,7 +208,8 @@ Tested state &lt;tested-state-id&gt;. Supports &lt;assertion-or-check-descriptio
 <p>&lt;type&gt;: &lt;observed-fact-and-proof-limit&gt;.</p>
 <p data-optional="inline-observation">&lt;inline-observation-or-excerpt&gt;</p>
 <details data-optional="output-excerpt"><summary>Captured output</summary><pre>&lt;output-excerpt&gt;</pre></details>
-<p>Action by &lt;driver&gt;; observation supplied/verified by &lt;supplier-verifier&gt;. Tested state &lt;tested-state-id&gt;. Supports &lt;assertion-or-check-description&gt;. <a href="&lt;relative-artifact-path&gt;" data-optional="artifact-link">Open artifact</a></p>
+<p data-optional="evidence-context">&lt;context-needed-to-interpret-the-evidence&gt;.</p>
+<p data-optional="artifact-link"><a href="&lt;relative-artifact-path&gt;">Open artifact</a></p>
 </div>
 </div>
 </div>
@@ -227,9 +221,9 @@ Tested state &lt;tested-state-id&gt;. Supports &lt;assertion-or-check-descriptio
 <h3>&lt;Cnn&gt; <span class="status" data-status="&lt;status-key&gt;">&lt;STATUS&gt;</span></h3>
 <dl class="field-list">
 <dt>Supports</dt><dd>&lt;assertion-or-risk&gt;</dd>
-<dt>Entry point</dt><dd>&lt;command-or-entry-point&gt;</dd>
-<dt>Prerequisites</dt><dd>&lt;prerequisites&gt;</dd>
-<dt>Tested state</dt><dd>&lt;tested-state-id&gt;</dd>
+<dt data-optional="entry-point">Entry point</dt><dd data-optional="entry-point">&lt;command-or-entry-point&gt;</dd>
+<dt data-optional="prerequisites">Prerequisites</dt><dd data-optional="prerequisites">&lt;prerequisites&gt;</dd>
+<dt data-optional="tested-state">Tested state</dt><dd data-optional="tested-state">&lt;tested-state-id&gt;</dd>
 <dt>Expected / observed</dt><dd>&lt;expected-versus-observed-result&gt;</dd>
 </dl>
 <div class="evidence-refs" data-optional="evidence">

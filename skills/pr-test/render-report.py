@@ -151,17 +151,12 @@ def render(data, root):
         out.append("</section>")
 
     out.append('<section id="index" aria-label="Scenario index" tabindex="0"><h2>Scenario index</h2>'
-               "<table><thead><tr><th>ID</th><th>Title</th><th>Labels</th><th>Result</th>"
-               "<th>Proof</th></tr></thead><tbody>")
+               "<table><thead><tr><th>ID</th><th>Title</th><th>Result</th></tr></thead><tbody>")
     for item in scenarios:
         sid = item["id"]
-        if not isinstance(item["labels"], list):
-            raise ValueError("scenario labels must be an array")
-        labels = ", ".join(item["labels"])
         out.append(
             f'<tr><td><a href="#scenario-{sid.lower()}">{sid}</a></td><td>{text(item["title"])}</td>'
-            f'<td>{text(labels)}</td><td>{status(item["status"], SCENARIO_STATUSES)}</td>'
-            f'<td>{text(item["proof"])}</td></tr>'
+            f'<td>{status(item["status"], SCENARIO_STATUSES)}</td></tr>'
         )
     out.append("</tbody></table></section>")
 
