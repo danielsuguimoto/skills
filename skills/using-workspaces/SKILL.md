@@ -11,6 +11,8 @@ Ensure work happens in an isolated workspace: configured mechanism → harness c
 
 When the caller passes `<setup-mode>` = `create-only`, detect or create and verify isolation, then return the absolute path and branch state before Step 2. If isolation fails, stop; do not fall back to in-place setup. The caller resumes at Step 2 inside the verified workspace after its checkout and approval gates pass.
 
+A caller may forward `<workspace-name>` and `<consent>` = `implied` with the resolved base.
+
 Use the interactive question tool for user-facing questions when available.
 
 ## Step 0: Detect Existing Isolation
@@ -33,11 +35,11 @@ VCS checks don't rule out tool-managed isolation: snapshot/copy mechanisms produ
 
 Already isolated → report path and branch state; `<setup-mode>` = `create-only` → return now, otherwise Step 2. A detached HEAD is a valid externally-managed workspace; a branch is needed only at ship time (`new-branch`/`ship-changes`).
 
-An explicit workspace request or applicable preference for isolation supplies consent. Follow the explicit request over a standing preference. If the user chose to work in place, skip to Step 2; under `create-only`, stop instead. Otherwise ask for consent only if it is missing; declined means work in place and skip to Step 2, or stop under `create-only`.
+A caller-forwarded `<consent>` = `implied`, an explicit workspace request, or an applicable preference for isolation supplies consent. Follow the explicit request over a standing preference. If the user chose to work in place, skip to Step 2; under `create-only`, stop instead. Otherwise ask for consent only if it is missing; declined means work in place and skip to Step 2, or stop under `create-only`.
 
 ## Step 1: Create Isolated Workspace
 
-Resolve the base first: a base forwarded by the caller (e.g. `new-workspace` synced already) → use it; otherwise fetch per `git-hosts.md` and use `origin/<default>`. Pass the base to the mechanism wherever it accepts one. A mechanism fixed to the current checkout may snapshot a stale or feature branch; align it after creation.
+Resolve the base first: a base forwarded by the caller (e.g. `new-workspace` synced already) → use it; otherwise fetch per `git-hosts.md` and use `origin/<default>`. Pass the base to the mechanism wherever it accepts one. Pass a forwarded `<workspace-name>` to mechanisms that accept a name and use it for fallback directory naming; when the mechanism cannot honor it, report the actual name. A mechanism fixed to the current checkout may snapshot a stale or feature branch; align it after creation.
 
 Under `create-only`, a mechanism whose create operation requires running project setup → stop and report; creation alone must produce a verifiable isolated workspace. This applies to every variant below.
 

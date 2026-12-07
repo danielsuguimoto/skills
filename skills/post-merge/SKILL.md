@@ -52,7 +52,7 @@ Skip an already closed/completed/done `<spec-tickets>` entry as `already done`. 
 
 ### 7. Draft Resolution Replies
 
-Per `<customer-tickets>` entry in neither `<drifted-tickets>` nor `<unverified-tickets>`, invoke `draft-reply` with the ticket URL and `<additional-context>` carrying:
+Per `<customer-tickets>` entry in neither `<drifted-tickets>` nor `<unverified-tickets>`, invoke `draft-reply` with the ticket URL, `<reply-mode>` = `resolution`, `<reply-target>` = the customer request the PR resolves, and `<additional-context>` carrying:
 
 - The evidenced fix shipped: merged in `<pr-url>`, now deployed; describe the requested outcomes the evidence supports without overstating resolution.
 - What the issue was: plain-language explanation from `<pr-summary>` + the thread. Include **only when nobody explained it to the customer before** (check comments first); describe symptom → cause → fix at their level, no root-cause jargon.

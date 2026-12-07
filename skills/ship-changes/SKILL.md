@@ -41,18 +41,18 @@ Build `<change-summary>` from `<included>` (primary) or `<ahead-commits>` (fallb
 
 Derive `<branch-category>` from `<change-summary>`: `feature`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `build`, or `ci`.
 
-If either `pr-create` or `commit-and-push` is unavailable, use the standalone publisher and PR path together. Before branching, resolve the base host/repository and push remote/repository; ambiguous → ask. Verify authenticated PR creation and lookup access and host support for the head, including cross-fork ownership; unsupported or unavailable → stop. Resolve the full destination ref before publishing.
+Use an installed companion for its stage; use a standalone path only for a missing companion. Before publishing, resolve the base host/repository and push remote/repository; ambiguous → ask. Verify authenticated PR creation and lookup access and host support for the head, including cross-fork ownership; unsupported or unavailable → stop. Resolve the full destination ref before publishing.
 
 Forward to subskills:
-- `new-branch`: `<additional-context>`, `<current-branch>`, `<uncommitted>`, `<ahead-commits>`, `<change-summary>`, `<branch-category>`, `<ticket-url>`, `<ticket-mode>`, `<ticket-brief-result>`.
-- `commit-and-push`: `<additional-context>`, `<uncommitted>`, `<ahead-commits>`, `<change-summary>`, `<excluded>`.
-- `pr-create`: `<change-summary>`, `<excluded>`, `<ticket-url>`, `<ticket-mode>`, `<ticket-brief-result>`, and `<base>` when defined.
+- `new-branch`: `<additional-context>`, `<current-branch>`, `<uncommitted>`, `<ahead-commits>`, `<change-summary>`, `<branch-category>`, `<ticket-url>`, `<ticket-mode>`, `<ticket-brief-result>`, `<orchestrated-branch-mode>` = `create-or-stop`.
+- `commit-and-push`: `<additional-context>`, `<uncommitted>`, `<ahead-commits>`, `<change-summary>`, `<excluded>`, `<pr-update-mode>` = `defer`.
+- `pr-create`: `<additional-context>`, `<change-summary>`, `<excluded>`, `<ticket-url>`, `<ticket-mode>`, `<ticket-brief-result>`, and `<base>` when defined.
 
 ### 3. Create Work Branch
 
-Skip when `<current-branch>` is NOT the detected default (per `git-hosts.md` fallback) AND is already ticket-related → `<new-branch>` = `<current-branch>`.
+Skip when `<current-branch>` is NOT the detected default (per `git-hosts.md` fallback) AND is already ticket-related → `<new-branch>` = `<current-branch>`. Ticket-related means the branch slug or embedded reference unambiguously matches the selected ticket or session work.
 
-Otherwise invoke `new-branch`, passing `<additional-context>`, `<current-branch>`, `<uncommitted>`, `<ahead-commits>`, `<change-summary>`, `<branch-category>`, `<ticket-url>`, `<ticket-mode>`, `<ticket-brief-result>` → `<new-branch>`. Missing companion → create `<branch-category>/<slug>` at the current checkout without tracking the base; slug is 2–4 kebab-case words from the ticket title or summary. Existing work branch → skip; name collision → try `-2` once. "Nothing to branch from" or "Branching skipped" → STOP and report.
+Otherwise invoke `new-branch`, passing `<additional-context>`, `<current-branch>`, `<uncommitted>`, `<ahead-commits>`, `<change-summary>`, `<branch-category>`, `<ticket-url>`, `<ticket-mode>`, `<ticket-brief-result>`, `<orchestrated-branch-mode>` = `create-or-stop` → `<new-branch>`. Missing companion → stop on a non-ticket non-default branch; otherwise create `<branch-category>/<slug>` at the current checkout without tracking the base; slug is 2–4 kebab-case words from the ticket title or summary. Name collision → try `-2` once. "Nothing to branch from" or "Branching skipped" → STOP and report.
 
 ### 4. Commit and Push
 
@@ -60,15 +60,15 @@ Otherwise invoke `new-branch`, passing `<additional-context>`, `<current-branch>
 
 Refresh the index. Any staged `<excluded>` path → stop before committing or pushing; ask the user to preserve or unstage it. Leave the index untouched.
 
-Both companions installed → invoke `commit-and-push`, passing `<additional-context>`, `<uncommitted>`, `<ahead-commits>`, `<change-summary>`, `<excluded>` → `<hash>`, `<push-target>`.
+`commit-and-push` installed → invoke it, passing `<additional-context>`, `<uncommitted>`, `<ahead-commits>`, `<change-summary>`, `<excluded>`, `<pr-update-mode>` = `defer` → `<hash>`, `<push-target>`, `<remote-tip-before-push>`.
 
-Standalone → stage and commit only `<included>` paths; message `<prefix>: <message>`, lowercase, under 50 characters. Skip the commit when `<included>` is empty. Record the verified remote ref's tip, then push to that exact remote and ref; set upstream only when absent, preserving existing tracking. Rejected non-fast-forward → fetch that ref, replay only commits above the recorded tip, and retry once; missing tip, merge commits, conflict, or other failure → stop; abort a conflicting rebase. Never force-push. Return HEAD as `<hash>` and the actual remote and full ref as `<push-target>`.
+Standalone → stage and commit only `<included>` paths; message `<prefix>: <message>`, lowercase, under 50 characters. Skip the commit when `<included>` is empty. Resolve `<push-remote>` and `<push-ref>` from the verified destination. Query its live tip → `<remote-tip-before-push>`; verified absence → empty, lookup failure → stop. When non-empty, require the cached destination tracking tip `<replay-base>` to exist and be an ancestor of HEAD; otherwise stop and report the missing replay boundary. Push HEAD to that exact remote and ref; set upstream only when absent, preserving existing tracking. Rejected non-fast-forward with no `<replay-base>` → stop and report the missing replay boundary. Otherwise fetch that ref → `<new-tip>`, then `git rebase --onto <new-tip> <replay-base>` over a linear range without merge commits. Clean → retry once; conflict → `git rebase --abort`, stop. Never force-push. Return HEAD as `<hash>` and the actual remote and full ref as `<push-target>`.
 
-Set `<published-head>` = `<hash>`. "Nothing to commit or push" → STOP and report.
+Set `<published-head>` = `<hash>`. Set `<first-publish>` = `yes` when `<remote-tip-before-push>` is empty, otherwise `no`. "Nothing to commit or push" → STOP and report.
 
 ### 5. Create Pull Request
 
-Both companions installed → invoke `pr-create` with the inputs above plus `<published-head>` and `<push-target>`.
+`pr-create` installed → invoke it with the inputs above plus `<published-head>`, `<push-target>`, and `<first-publish>`.
 
 Standalone → select the requested or default base, fetch it from the verified repository, and compare its three-dot diff with HEAD. Rescan individual untracked files; stop for changes outside `<excluded>`, staged exclusions, a base-branch checkout, or an empty diff. Probe all repo PR-template locations; fill the selected template without changing its structure, or use Ticket, Issue, Description, Checklist. Include the problem, changes, and ticket or `SKIPPED`; disclose known missing requested outcomes or an unverified request source. Title follows the commit convention. Verify `<push-target>` matches the preflight target and its remote ref matches HEAD. Create or find the PR against the verified base and head, pinning the host/repository for lookup; update a stale body without discarding unrelated content, then verify it. Edit fails → report and continue. Link the PR in each verified, in-scope ticket; ask on ambiguous targets and report failed links.
 
