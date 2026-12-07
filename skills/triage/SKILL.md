@@ -36,7 +36,7 @@ An explicit user direction can refine the source ask. Ambiguous → ask the user
 
 ## 4. Gather Evidence
 
-Use the ticket and existing session evidence first. If they answer the ask, skip code, database, logs, and external research. When code freshness matters, inspect the relevant revision per `git-hosts.md` and flag stale evidence. Leave the checkout unchanged unless the user requests an update.
+Use the ticket and existing session evidence first. If they answer the ask, skip code, database, logs, and external research. When code freshness matters, fetch the relevant revision per `git-hosts.md` and gather freshness-sensitive evidence from it. If the checkout is behind or diverged, inspect the fetched revision directly without changing the checkout; cite its commit and `file:line`. Report a freshness gap only if the relevant revision or evidence remains unavailable.
 
 Start at the reported entry point or the smallest known owner. Follow only the path needed to answer the ask or establish the reported failure and its fix boundary. Widen to a caller, dependency, tenant, platform, or data source only when a specific unresolved question requires it; stop that branch when answered. A shared module, possible edge case, adjacent defect, or chance to improve architecture is not a reason to widen. Do not survey the codebase, audit all callers, or investigate unrelated workflows.
 

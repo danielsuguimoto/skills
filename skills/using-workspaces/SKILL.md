@@ -37,7 +37,7 @@ An explicit workspace request or applicable preference for isolation supplies co
 
 ## Step 1: Create Isolated Workspace
 
-Resolve the base first: a base forwarded by the caller (e.g. `new-workspace` synced already) → use it; otherwise fetch per `git-hosts.md` and use `origin/<default>`. Pass the base to the mechanism wherever it accepts one. A mechanism fixed to the current checkout may snapshot a stale or feature branch; flag that to the user.
+Resolve the base first: a base forwarded by the caller (e.g. `new-workspace` synced already) → use it; otherwise fetch per `git-hosts.md` and use `origin/<default>`. Pass the base to the mechanism wherever it accepts one. A mechanism fixed to the current checkout may snapshot a stale or feature branch; align it after creation.
 
 Under `create-only`, a mechanism whose create operation requires running project setup → stop and report; creation alone must produce a verifiable isolated workspace. This applies to every variant below.
 
@@ -58,7 +58,7 @@ Only when neither applies, use the fallback in the spec's Tool Details. Around w
 
 Spec documents no fallback either → ask which mechanism to use; offer to write it into `workspace-isolation.md`.
 
-After creation, verify the workspace `HEAD` points at the resolved base commit via git host operations (`git-hosts.md`). A detached `HEAD` satisfies readiness; never switch to `master`/`main` or drop a mechanism-installed worktree link to get a checkout (a shared-git worktree may be unable to take one). Mismatch → flag it to the user; under `create-only`, stop. Never return an unverified workspace. Create a task branch only at ship time (`new-branch`/`ship-changes`).
+After creation, verify the workspace `HEAD` points at the resolved base commit via git host operations (`git-hosts.md`). On mismatch, if the worktree and index are clean and the old `HEAD` remains reachable from a ref or the resolved base, switch the new workspace to detached `HEAD` at the resolved base; verify again. Preserve existing refs and commits. A detached `HEAD` satisfies readiness; never switch to `master`/`main` or drop a mechanism-installed worktree link to get a checkout (a shared-git worktree may be unable to take one). If alignment fails or would lose local work, report the blocker and stop. Never return an unverified workspace. Create a task branch only at ship time (`new-branch`/`ship-changes`).
 
 ## Step 2: Project Setup
 

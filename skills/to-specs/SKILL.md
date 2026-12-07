@@ -46,7 +46,7 @@ Anchor `<source-request>` per distinct ask in the requester's own statement, fol
 
 Run before any user question so the interview never asks what the codebase answers:
 
-- **Revision:** when code freshness matters, inspect the relevant revision per `git-hosts.md` and flag stale targets. Leave the checkout unchanged unless the user requests an update.
+- **Revision:** when code freshness matters, fetch the relevant revision per `git-hosts.md` and use it for freshness-sensitive repo context and reuse proof. If the checkout is behind or diverged, inspect the fetched revision directly; cite its commit and `file:line` without changing the checkout. Report a freshness gap only if the relevant revision or targets remain unavailable.
 - **Project standards:** relevant `<project-root>/docs/` specs and active memory only when needed to decide the change → `<project-standards>`.
 - **Repo:** inspect the affected path and relevant callers; confirm current behavior and validate `<proposed-technical-direction>` → `<repo-context>`. Verify triage reuse leads against current code. If reuse is unresolved, check the nearest analogous flow and relevant shared code. Identify the owning module's governing pattern from the nearest analogous implementation. Produce `<reuse-proof>` for the chosen surface and any proposed structure. Use database tools when schema or live data matters.
 - **Docs:** resolve material library/API uncertainty per `doc-lookup.md` → `<doc-context>`.
