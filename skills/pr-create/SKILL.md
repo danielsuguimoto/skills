@@ -79,10 +79,10 @@ Use `<pr-title>` + `<pr-body>` (already reflects `<pr-template>`). Body when `<p
 <checklist-items>
 ```
 - `<pr-template>` ≠ `none` → the filled template from Step 6. No attribution lines. Preserve markdown newlines (single-line strings render `\n` literally).
-- `<first-publish>` ≠ `yes` → check for an existing open PR for `<pr-head>` before creating; use it when found. `<first-publish>` = `yes` → skip that lookup because the verified absent remote tip proves none existed before publication.
+- `<first-publish>` ≠ `yes` → check for an existing open PR before creating; use it only when its base and head repository/ref pairs exactly match the create inputs. `<first-publish>` = `yes` → skip that lookup because the verified absent remote tip proves none existed before publication.
 - No reusable PR → create via git host create PR (title, body, base, head, assignee `@me`). CLI fallback: pass `<pr-title>`, `<resolved-base>`, `<pr-head>`, assignee `@me`, and `<pr-body>` inline with shell quoting that preserves its contents.
-- An already-exists response means a race; look up the PR through git host view PR or the spec CLI fallback for `<pr-head>` (fields=`url,number`).
-- URL → `<pr-url>`. Verify the rendered body through the same PR lookup (fields=`body`); re-edit if needed.
+- An already-exists response means a race; look up the PR matching those same base/head pairs through git host view PR or the spec CLI fallback (fields=`url,number`).
+- URL → `<pr-url>`. Verify the rendered body through the selected PR's number or URL (fields=`body`); re-edit if needed.
 - Output the PR URL, created or existing.
 
 ### 9. Link PR in Ticket(s)
