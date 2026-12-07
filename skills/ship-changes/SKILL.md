@@ -27,7 +27,7 @@ Explicit ticket URL/reference → `<ticket-url>` · explicit skip → `<ticket-m
 
 ### 2. Pre-Scan Changes (Shared Context)
 
-Run the change scan once per the table → `<current-branch>`, `<uncommitted>` (status + file list + diff stat), `<ahead-commits>` (`@{u}..HEAD` log; no upstream, e.g. detached `HEAD` → `origin/<default>..HEAD`; empty if none). Collect individual changed file paths, including untracked files, when the scan omits paths or collapses directories.
+Run the change scan once per the table → `<current-branch>`, `<uncommitted>` (status + file list + diff stat), `<ahead-commits>` (`@{u}..HEAD` log; no upstream, e.g. detached `HEAD` → `origin/<default>..HEAD`; empty if none). Collect individual changed file paths, including untracked files, when the scan omits paths or collapses directories. The scan and the ticket brief below are independent; run them concurrently.
 
 When `<ticket-url>` is defined, get a ticket brief (see Ticket Brief) for the original request and relevant requirements. Store the ticket reference and brief or blocker as `<ticket-brief-result>`, even if no usable brief returns. Anchor `<ship-intent>` in the session's work and the brief; compare requested outcomes with the changes and disclose known missing outcomes. No usable brief → use session work and diff for the changes, note the gap, and do not infer the customer's request from the diff. Diff stats and commit messages carry the what; intent supplies the why.
 
@@ -72,7 +72,7 @@ Set `<published-head>` = `<hash>`. Set `<first-publish>` = `yes` when `<remote-t
 
 Standalone → select the requested or default base, fetch it from the verified repository, and compare its three-dot diff with HEAD. Rescan individual untracked files; stop for changes outside `<excluded>`, staged exclusions, a base-branch checkout, or an empty diff. Probe all repo PR-template locations; fill the selected template without changing its structure, or use Ticket, Issue, Description, Checklist. Include the problem, changes, and ticket or `SKIPPED`; disclose known missing requested outcomes or an unverified request source. Title follows the commit convention. Verify `<push-target>` matches the preflight target and its remote ref matches HEAD. Create or find the PR against the verified base and head, pinning the host/repository for lookup; update a stale body without discarding unrelated content, then verify it. Edit fails → report and continue. Link the PR in each verified, in-scope ticket; ask on ambiguous targets and report failed links.
 
-Rescan post-commit git state but keep the semantic `<change-summary>`. Output the PR URL. Verify the PR link was posted to every verified, in-scope ticket; if the link step was skipped, run it once now without duplicate retries.
+Output the PR URL. Verify the PR link was posted to every verified, in-scope ticket; if the link step was skipped, run it once now without duplicate retries.
 
 **Mandatory:** probe the PR template before composing the body. Accept `<pr-template>` = `none` only after the probe completes.
 
