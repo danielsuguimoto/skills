@@ -28,11 +28,12 @@ When the invocation or `<downstream>` targets a PR or ticket without an explicit
 
 Pass the resolved reference to `<downstream>` when present. Multiple possible targets → ask. No matching session target → follow `<downstream>`'s missing-input rules before setup, or ask for the reference when standalone; a required PR target must be resolved before creating the workspace. Do not attach a session reference to an unrelated or untargeted standalone workspace.
 
-Then derive `<workspace-name>`, a concise kebab-case slug naming the work:
+Then derive `<workspace-name>`, a concise kebab-case slug (2–4 words) naming the work, not the invocation or skill name. The slug comes only from what the workspace isolates: ticket title, PR title, task text, or context subject drawn from the invocation or current session. Never invent a name.
 
 - Resolved target is a ticket/card (URL or ID) → load it via `issue-trackers.md` and slug from `<ticket-title>` (an ID alone is not a friendly name); keep the reference and payload in context for `<downstream>` to reuse instead of loading it again. Without `<downstream>`, the payload, including specs, stays setup context, not work. Load fails → fall back to the ID, note the gap.
 - Resolved target is an existing PR (URL or number) → `<pr-ref>`; several PRs → `<pr-ref>` is the one `<downstream>` targets, the rest stay context. Load `<pr-ref>` via `git-hosts.md` (`View PR`), slug from `<pr-title>`, and keep the reference and payload in context for `<downstream>` to reuse instead of loading it again. Load fails → fall back to the PR number, note the gap.
 - Free-text task or description → slug from that text.
+- Otherwise (context-only input, bare skill invocation, empty) → slug from the context subject (file, topic, branch, or session work); nothing descriptive → ask the user for a name.
 
 ## 2. Set Up the Workspace
 
