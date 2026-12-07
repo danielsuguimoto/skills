@@ -44,7 +44,7 @@ Ambiguous about the reply target → ask the user before drafting. Never guess `
 
 Reuse ticket and current session evidence, including a calling workflow's verified findings. For version-sensitive code claims, reuse findings only when their source revision is verified as relevant to the version the reply describes. Otherwise check the source revision and freshness before drafting, fetching the relevant upstream per `git-hosts.md` when needed; stale or unverified evidence → gather current evidence or qualify the claim with `[NEEDS-REVIEW: <what's uncertain>]`. Skip further gathering when the evidence supports the reply's claims; otherwise gather only what is missing:
 
-- **Sync**: when code evidence is needed, fetch per `git-hosts.md`; if the checked-out branch is behind, flag stale `file:line` citations.
+- **Sync**: when code evidence is needed, fetch the relevant revision per `git-hosts.md`; if the checkout is behind or diverged, gather the code brief from the fetched revision and cite its commit and `file:line` without changing the checkout. Qualify claims only when current evidence remains unavailable.
 - **Code**: when needed, gather a distilled brief (relevant entry points, callers, conventions, `file:line` citations) via `code-navigation.md`; use `<reply-target>`, relevant entities, module path → `<repo-context>`.
 - **Data**: reply depends on persisted state (counts, status, samples) → live DB via database tools (`database-tools.md`), the ground truth.
 - **Docs**: framework/library/API/version questions → doc lookup (`doc-lookup.md`) → `<doc-context>`.
