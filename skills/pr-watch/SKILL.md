@@ -9,6 +9,8 @@ Shell-read before watching a PR (reuse session reads): `<project-root>/docs/git-
 
 Use the interactive question tool for user-facing questions when available.
 
+Explicitly invoking `pr-watch` authorizes evidence-backed replies and resolutions through `pr-fix` and CI fixes through `pr-fix-ci` within their own validation and publication gates. Commit and push approval still follows those gates unless the user explicitly supplied `auto`.
+
 ## 1. Select the PR
 
 Resolve `<pr-ref>` from the explicit PR number/URL, else the unambiguous PR targeted by the session's current work. Missing or ambiguous → ask; never select an unrelated PR. Record the repository, PR number, URL, and current head. Pass `auto` to fix skills only when the user explicitly supplied `auto`; otherwise use their default approval gates. Verify git host access and that `pr-fix` and `pr-fix-ci` are available; if either is missing, ask the user to install it and stop.
@@ -25,8 +27,8 @@ Collect feedback from threads, nonempty review bodies, and distinct flat comment
 
 Before dispatch, a closed or merged PR → stop; report a clean verdict only if the clean conditions were already verified before closure.
 
-- New or updated feedback, or an unresolved thread needing attention → invoke `pr-fix` for `<pr-ref>`. Preserve its scope, validation, and publication gates.
-- Failing checks → invoke `pr-fix-ci` for `<pr-ref>`. Preserve its triage, validation, and publication gates.
+- New or updated feedback, or an unresolved thread needing attention → invoke `pr-fix` for `<pr-ref>` with the Step-1 authorization and `<feedback-boundary>` naming the triggering items and prior fix outcomes as context. Preserve its validation and publication gates.
+- Failing checks → invoke `pr-fix-ci` for `<pr-ref>` with the Step-1 authorization. Preserve its triage, validation, and publication gates.
 - When both exist, handle feedback first. After either skill returns without a stop condition, return to Step 2 before deciding what remains; a push starts a new head's review and check cycle.
 
 Invoke each skill serially. If a required skill is unavailable, an approval is declined, a fix is blocked or deferred, or the same unchanged feedback or failure remains after a completed attempt, stop and report the item and reason rather than repeatedly invoking it. Never treat an unanswered reviewer decision, failed reply or resolution, or unverified fix as clean.

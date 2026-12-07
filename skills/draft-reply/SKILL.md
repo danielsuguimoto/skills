@@ -21,7 +21,7 @@ Treat ticket systems generically. `<additional-context>` shapes tone, audience, 
 
 ### Interpret Arguments
 
-Explicit ticket reference/URL → `<ticket-url>`; otherwise use the unambiguous ticket targeted by the session's current work. Ambiguous → ask; no ticket target → derive context from the conversation. Extra focus/constraints/audience hints → `<additional-context>`. The question normally lives on the ticket; an explicit one → store as `<question>` to scope the reply.
+Explicit ticket reference/URL → `<ticket-url>`; otherwise use the unambiguous ticket targeted by the session's current work. Ambiguous → ask; no ticket target → derive context from the conversation. Extra focus/constraints/audience hints → `<additional-context>`; caller-supplied reply mode and target → binding `<reply-mode>`/`<reply-target>`; only one → incomplete handoff. The question normally lives on the ticket; an explicit one → store as `<question>` to scope the reply.
 
 ### Load Ticket Context
 
@@ -33,7 +33,7 @@ Explicit ticket reference/URL → `<ticket-url>`; otherwise use the unambiguous 
 
 Read body + every comment in order. Derive:
 
-- `<reply-target>`: on a triage handoff, the asks selected for `draft-reply` by ask ID and identifying text in the in-session handoff or latest applicable synced triage findings; use source-message references as context, not as the sole selector for multiple asks in one message. For older handoffs without IDs, use unambiguous identifying text. Address all selected asks in one draft. An explicit user selection supersedes the handoff. Without a handoff or selection, use the most recent unanswered question or open request; multiple open threads → pick most recent, note others.
+- `<reply-target>`: a caller-supplied target is binding; an incomplete caller handoff → ask rather than derive a substitute. Otherwise, on a triage handoff, use the asks selected for `draft-reply` by ask ID and identifying text in the in-session handoff or latest applicable synced triage findings; use source-message references as context, not as the sole selector for multiple asks in one message. For older handoffs without IDs, use unambiguous identifying text. Address all selected asks in one draft. An explicit user selection supersedes the handoff. Without a handoff or selection, use the most recent unanswered question or open request; multiple open threads → pick most recent, note others.
 - `<requester-profile>`: author, role, technical level (infer from tone/content; don't assume).
 - `<ticket-facts>`: stated facts, constraints, prior answers, what's resolved.
 - `<open-gaps>`: still unclear/unaddressed items the reply must cover.
@@ -56,7 +56,7 @@ Store as `<evidence>`, internal grounding that stays in session. Cite `file:line
 Write `<draft-reply>` as a message the human can send with minimal edits:
 
 - **Audience match.** Tone/depth per `<requester-profile>` + `<additional-context>`. Customer-facing default: greet, plain language, no jargon, no `file:line` in the body. Internal reviewer: technical, cite `file:line`, no client tone.
-- **Answer first.** Lead with the answer to `<reply-target>`; background/caveats after. Match length and structure to the question; no padding.
+- **Answer first.** `<reply-mode>` = `resolution` → lead with the verified resolution and outcome evidence; otherwise lead with the answer to `<reply-target>`. Background/caveats after. Match length and structure to the question; no padding.
 - **Writing for humans.** Write `<draft-reply>` without staging, stock vocabulary, formatting tics, or chat residue. Keep the requester's vocabulary where the draft mirrors their words.
 - **Ground every claim.** Technical assertions trace to `<ticket-facts>`, `<evidence>`, or `<doc-context>`; ungrounded → `[NEEDS-REVIEW: <what's uncertain>]`, not stated as fact. Compare the original request and defining spec with evidence of delivered behavior; do not call an ask resolved when its requested outcome is missing or unverified.
 - **No invented details.** Do not fabricate dates, IDs, statuses, or quotes; say what's missing and flag it for the human.

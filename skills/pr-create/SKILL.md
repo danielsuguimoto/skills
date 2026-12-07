@@ -13,13 +13,13 @@ Use the interactive question tool for user-facing questions when available.
 
 MCP tools take business-level inputs (title, body, base, head), not CLI flags. All git host ops per `git-hosts.md` (detect branch+default base, check uncommitted, fetch base+diff, push, create issue, create/view PR, auth). Ticket comments via issue tracker update-ticket (`issue-trackers.md`).
 
-As a subskill, the invoking skill owns Steps 1-9; on "Nothing to ship.", proceed to Step 3 blockers.
+As a subskill, the caller owns change scanning and branch selection. Forwarded publication evidence means the caller also owns publication; otherwise `pr-create` owns the Step-7 push. `pr-create` always owns PR readiness, metadata, creation, and ticket linking.
 
-An explicit PR or shipping request authorizes the normal branch push and PR creation. A verified ticket selected for this workflow authorizes posting the PR link there as part of Step 9; create a ticket only in the explicitly selected `auto` mode. Do not ask again for these covered actions. Honor safety gates and tool-enforced permissions.
+An explicit PR or shipping request, or caller-forwarded authorization naming PR creation, authorizes the normal branch push and PR creation. A verified ticket selected within an authorization scope naming ticket linking authorizes posting the PR link there as part of Step 9; create a ticket only in the explicitly selected `auto` mode. Do not ask again for these covered actions. Honor safety gates and tool-enforced permissions.
 
 ### 1. Interpret Arguments
 
-Base branch → `<base>`; explicit auto-create ticket → `<ticket-mode>` = `auto`; explicit ticket URL/reference → `<ticket-url>` + `<ticket-mode>` = `provided`; explicit skip → `<ticket-mode>` = `skip`; guidance/focus areas → `<additional-context>`; files deliberately left uncommitted → `<excluded>`; no base → detect default in Step 2. Without an explicit ticket choice, retain a forwarded `<ticket-mode>`; otherwise use a forwarded `<ticket-url>` or the unambiguous ticket targeted by the session's current work as `provided`. Ambiguous → ask; no session ticket → `<ticket-mode>` = `skip`. `skip` → `<ticket-url>` = `SKIPPED`; `auto` → `<ticket-url>` empty until a ticket is created.
+Base branch → `<base>`; explicit auto-create ticket → `<ticket-mode>` = `auto`; explicit ticket URL/reference → `<ticket-url>` + `<ticket-mode>` = `provided`; explicit skip → `<ticket-mode>` = `skip`; guidance/focus areas, caller-supplied purpose, or layer scope → `<additional-context>`; binding caller title → `<pr-title>`; files deliberately left uncommitted → `<excluded>`; caller-suppressed ticket backlinks → `<link-mode>` = `skip`; caller publication evidence → `<published-head>`, `<push-target>`, and `<first-publish>` (`yes`/`no`); no base → detect default in Step 2. Without an explicit ticket choice, retain a forwarded `<ticket-mode>`; otherwise use a forwarded `<ticket-url>` or the unambiguous ticket targeted by the session's current work as `provided`. Ambiguous → ask; no session ticket → `<ticket-mode>` = `skip`. `skip` → `<ticket-url>` = `SKIPPED`; `auto` → `<ticket-url>` empty until a ticket is created.
 
 ### 2. Load & Analyze Changes
 
@@ -42,9 +42,9 @@ Probe all repo PR-template locations once. Keep the selected template verbatim i
 
 ### 6. Generate Metadata + Prepare Ticket Reference
 
-Generate `<pr-title>`, `<issue-summary>`, `<pr-body>`, and (when `auto`) `<ticket-title>`/`<ticket-body>` from `<resolved-base>`, `<ticket-mode>`, `<ticket-url>` (when `provided`), `<additional-context>`, `<pr-template>`.
+Generate missing `<pr-title>`, `<issue-summary>`, `<pr-body>`, and (when `auto`) `<ticket-title>`/`<ticket-body>` from `<resolved-base>`, `<ticket-mode>`, `<ticket-url>` (when `provided`), `<additional-context>`, `<pr-template>`. A caller-supplied `<pr-title>` is binding.
 
-`<pr-title>`: `<prefix>: <message>`, lowercase, under 50 chars. Prefixes: feat, fix, chore, docs, refactor, test, style; prefix = the dominant change type.
+Generated `<pr-title>`: `<prefix>: <message>`, lowercase, under 50 chars. Prefixes: feat, fix, chore, docs, refactor, test, style; prefix = the dominant change type.
 
 `<issue-summary>`: 1-2 sentences explaining the problem the PR addresses. For `provided`, use a forwarded `<ticket-brief-result>` only if it matches `<ticket-url>` and covers the original request and relevant requirements, or is a blocker for that lookup. Otherwise get a ticket brief (see Ticket Brief) for the missing scope. Compare those requirements with `<changes>`; disclose known undelivered outcomes and avoid claiming the whole request is resolved. No usable brief → note the gap and describe the changes without presenting an inferred customer request as fact. For `auto` or `skip`, infer from `<changes>` directly. Include only details appropriate for the PR audience. Restate the problem even when linking `<ticket-url>`.
 
@@ -56,7 +56,11 @@ Otherwise: `provided` → use it; `skip` → `SKIPPED`.
 
 ### 7. Push Branch
 
-When forwarded `<published-head>` and `<push-target>` match current HEAD and `origin`'s `refs/heads/<current-branch>`, verify that ref's current remote tip still equals HEAD and that the local branch tracks it. Both match → skip the redundant push. Otherwise push with upstream via git host push or `git push -u origin <current-branch>` (`git-hosts.md`); never force-push. Report `Push: yes/no` (`no` if skipped or "Everything up-to-date") → `<push-status>`, `<pushed-line>`.
+Any forwarded publication input means the caller intends to own publication. That handoff is incomplete without both `<published-head>` and `<push-target>` → stop and report the incomplete handoff. With both present, resolve the destination repository and full branch ref from `<push-target>` → `<pr-head>`; require `<published-head>` to match current HEAD. Verify the destination ref's current remote tip equals HEAD. Both match → skip the redundant push. Any mismatch → stop and report the publication mismatch; never substitute `origin` or another ref for the caller's verified destination.
+
+Without forwarded publication evidence, `<pr-head>` = `<current-branch>`; push with upstream via git host push or `git push -u origin <current-branch>` (`git-hosts.md`); never force-push.
+
+Report `Push: yes/no` (`no` if skipped or "Everything up-to-date") → `<push-status>`, `<pushed-line>`.
 
 ### 8. Create PR
 
@@ -75,14 +79,15 @@ Use `<pr-title>` + `<pr-body>` (already reflects `<pr-template>`). Body when `<p
 <checklist-items>
 ```
 - `<pr-template>` ≠ `none` → the filled template from Step 6. No attribution lines. Preserve markdown newlines (single-line strings render `\n` literally).
-- Create via git host create PR (title, body, base, head, assignee `@me`). CLI fallback: pass `<pr-title>`, `<resolved-base>`, `<current-branch>`, assignee `@me`, and `<pr-body>` inline with shell quoting that preserves its contents.
-- PR exists → git host view PR (pr_ref=`<current-branch>`, fields=`url,number`) or `gh pr view <current-branch> --json url,number`.
-- URL → `<pr-url>`. Verify the rendered body (fields=`body` or `gh pr view <current-branch> --json body | jq -r '.body'`); re-edit if needed.
+- `<first-publish>` ≠ `yes` → check for an existing open PR before creating; use it only when its base and head repository/ref pairs exactly match the create inputs. `<first-publish>` = `yes` → skip that lookup because the verified absent remote tip proves none existed before publication.
+- No reusable PR → create via git host create PR (title, body, base, head, assignee `@me`). CLI fallback: pass `<pr-title>`, `<resolved-base>`, `<pr-head>`, assignee `@me`, and `<pr-body>` inline with shell quoting that preserves its contents.
+- An already-exists response means a race; look up the PR matching those same base/head pairs through git host view PR or the spec CLI fallback (fields=`url,number`).
+- URL → `<pr-url>`. Verify the rendered body through the selected PR's number or URL (fields=`body`); re-edit if needed.
 - Output the PR URL, created or existing.
 
 ### 9. Link PR in Ticket(s)
 
-Skip when `<ticket-url>` = `SKIPPED` AND `<pr-body>` references no issues.
+Skip when `<link-mode>` = `skip`, or when `<ticket-url>` = `SKIPPED` AND `<pr-body>` references no issues.
 
 Reuse the creation workflow's authorization for verified, in-scope tickets. A stray or ambiguous reference is not consent to post; ask only if the target or intended link remains unresolved.
 

@@ -22,7 +22,7 @@ Create and switch to a categorized branch. All git/gh operations follow `git-hos
 
 ### 1. Interpret Arguments
 
-Classify the explicit argument first. A forwarded `<ticket-url>` counts as the ticket argument; a forwarded `<ticket-mode>` = `skip` suppresses session inference and sets `<arg-mode>` = `none`. Otherwise, without an explicit argument, use the unambiguous ticket targeted by the session's current work; ambiguous → ask. Classify the result → `<arg-mode>` (`description`|`ticket`|`none`) + `<branch-context>`:
+Classify the explicit argument first. A forwarded `<ticket-url>` counts as the ticket argument; a forwarded `<ticket-mode>` = `skip` suppresses session inference and sets `<arg-mode>` = `none`. `<orchestrated-branch-mode>` = `create-or-stop` means the caller owns current-branch reuse. Otherwise, without an explicit argument, use the unambiguous ticket targeted by the session's current work; ambiguous → ask. Classify the result → `<arg-mode>` (`description`|`ticket`|`none`) + `<branch-context>`:
 
 - **Description:** free-form text, not a URL/issue link → use directly as `<branch-context>`.
 - **Ticket/issue link:** get a ticket brief (see Ticket Brief) scoped to title and purpose, plus labels/type for branch naming only when no `<branch-category>` is forwarded → `<branch-context>`. A forwarded `<ticket-brief-result>` covering that scope → reuse it directly, no second read; a forwarded blocker for the same reference → accept it as the final lookup outcome, never retry. No usable brief → fall back to a slug-relevant fragment (issue number, path slug); note the gap.
@@ -39,6 +39,7 @@ Otherwise: (1) load change state per the table → `<current-branch>`, `<uncommi
 ### 3. Check Blockers
 
 - Nothing to branch from: `<arg-mode>` = `none` AND `<uncommitted>` AND `<ahead-commits>` all empty → STOP: "Nothing to branch from."
+- `<orchestrated-branch-mode>` = `create-or-stop` AND `<current-branch>` is neither empty nor the detected default → STOP: "Branching skipped because the caller did not select this branch for reuse."
 - Already on a work branch: `<current-branch>` has a `(feature|fix|refactor|docs|test|chore|feat|bugfix|hotfix|perf|build|ci)/` prefix → STOP: "Branching skipped because the current branch already looks like a work branch."
 
 Note: `<arg-mode>` = `description`/`ticket` → missing git changes do NOT block; the branch is created from the argument and the empty change state is recorded as validation output.

@@ -44,7 +44,7 @@ git remote set-head origin --auto 2>/dev/null
 BASE=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null || echo origin/main)
 ```
 
-Then invoke `using-workspaces` with `<setup-mode>` = `create-only`, `<workspace-name>`, and the resolved base. Consent is implied; skip its consent question. Require verified isolation before continuing; `using-workspaces` owns the base check.
+Then invoke `using-workspaces` with `<setup-mode>` = `create-only`, `<workspace-name>`, `<consent>` = `implied`, and the resolved base. Skip its consent question. Require verified isolation before continuing; `using-workspaces` owns the base check.
 
 Resolved target is a `<pr-ref>` → point the workspace at the PR branch between verified creation and project setup:
 
@@ -59,7 +59,7 @@ Run `using-workspaces` Step 2 (project setup) inside the verified workspace, the
 All downstream work happens inside the workspace:
 
 - Resolve `<project-root>` to the workspace root for code, tests, and commands. The `<project-root>/docs` specs may exist only in the source checkout.
-- Report the workspace path once, then run `<downstream>` as if invoked directly inside it. Load and follow that skill in full, including its required reads. Run work only when the invocation named it; the workspace existing is the deliverable otherwise.
+- Report the workspace path once, then run `<downstream>` as if invoked directly inside it, forwarding `<workspace-context>`: absolute path, resolved base, target reference, PR branch/head, head remote, and checkout result when present, project setup completion, and which docs specs are retained in context. Downstream may reuse those facts only where its own freshness rules accept caller evidence; state-dependent checks still verify current state. Load and follow that skill in full, including its required reads. Run work only when the invocation named it; the workspace existing is the deliverable otherwise.
 
 ## Edge Cases
 
