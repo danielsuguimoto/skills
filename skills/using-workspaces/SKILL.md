@@ -39,7 +39,7 @@ A caller-forwarded `<consent>` = `implied`, an explicit workspace request, or an
 
 ## Step 1: Create Isolated Workspace
 
-Resolve the base first: a base forwarded by the caller (e.g. `new-workspace` synced already) → use it; otherwise fetch per `git-hosts.md` and use `origin/<default>`. Pass the base to the mechanism wherever it accepts one. With no `<workspace-name>` forwarded, derive one: a concise kebab-case slug naming the work, sourced from the task, ticket, PR, branch, or session context; ask when nothing descriptive exists. Pass `<workspace-name>` to mechanisms that accept a name and use it for fallback directory naming; when the mechanism cannot honor it, report the actual name. A mechanism fixed to the current checkout may snapshot a stale or feature branch; align it after creation.
+Resolve the base first: a base forwarded by the caller (e.g. `new-workspace` synced already) → use it; otherwise fetch per `git-hosts.md` and use `origin/<default>`. Pass the base to the mechanism wherever it accepts one. With no `<workspace-name>` forwarded, derive one: a concise kebab-case slug naming the work, sourced from the task, ticket, PR, branch, or session context. Pass `<workspace-name>` to mechanisms that accept a name and use it for fallback directory naming; ask the user for a name only when nothing descriptive exists and the mechanism will use one; when the mechanism cannot honor it, report the actual name. A mechanism fixed to the current checkout may snapshot a stale or feature branch; align it after creation.
 
 Under `create-only`, a mechanism whose create operation requires running project setup → stop and report; creation alone must produce a verifiable isolated workspace. This applies to every variant below.
 

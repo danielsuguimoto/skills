@@ -33,7 +33,7 @@ Then derive `<workspace-name>`, a concise kebab-case slug (2–4 words) naming t
 - Resolved target is a ticket/card (URL or ID) → load it via `issue-trackers.md` and slug from `<ticket-title>` (an ID alone is not a friendly name); keep the reference and payload in context for `<downstream>` to reuse instead of loading it again. Without `<downstream>`, the payload, including specs, stays setup context, not work. Load fails → fall back to the ID, note the gap.
 - Resolved target is an existing PR (URL or number) → `<pr-ref>`; several PRs → `<pr-ref>` is the one `<downstream>` targets, the rest stay context. Load `<pr-ref>` via `git-hosts.md` (`View PR`), slug from `<pr-title>`, and keep the reference and payload in context for `<downstream>` to reuse instead of loading it again. Load fails → fall back to the PR number, note the gap.
 - Free-text task or description → slug from that text.
-- Otherwise (context-only input, bare skill invocation, empty) → slug from the context subject (file, topic, branch, or session work); nothing descriptive → ask the user for a name.
+- Otherwise (context-only input, bare skill invocation, empty) → slug from the context subject (file, topic, branch, or session work); nothing descriptive → leave `<workspace-name>` unset for `using-workspaces` to resolve.
 
 ## 2. Set Up the Workspace
 
@@ -45,7 +45,7 @@ git remote set-head origin --auto 2>/dev/null
 BASE=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null || echo origin/main)
 ```
 
-Then invoke `using-workspaces` with `<setup-mode>` = `create-only`, `<workspace-name>`, `<consent>` = `implied`, and the resolved base. Skip its consent question. Require verified isolation before continuing; `using-workspaces` owns the base check.
+Then invoke `using-workspaces` with `<setup-mode>` = `create-only`, `<consent>` = `implied`, the resolved base, and `<workspace-name>` when derived. Skip its consent question. Require verified isolation before continuing; `using-workspaces` owns the base check.
 
 Resolved target is a `<pr-ref>` → point the workspace at the PR branch between verified creation and project setup:
 
