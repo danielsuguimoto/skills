@@ -14,4 +14,34 @@ The input is one JSON object:
 
 Any field value may instead be `{"text": "<label>", "url": "<verified-http-or-https-url>"}` to link a source. Other field values are plain text.
 
+Minimal example with an assertion and inline evidence. Replace the example values with observed results; `{}` is valid for `fields` when no extra detail is needed.
+
+```json
+{
+  "title": "Print the version",
+  "pr_url": "https://github.com/example/project/pull/1",
+  "verdict": "PASSED",
+  "run": {
+    "Driver": "agent",
+    "Branch": "version-command",
+    "Tested state": "T01: 0123456789abcdef0123456789abcdef01234567 (clean)",
+    "Environment": "Local CLI"
+  },
+  "scenarios": [{
+    "id": "S01",
+    "title": "Print the version",
+    "status": "PASSED",
+    "fields": {"Required path": "app version printed the current version"},
+    "assertions": [{
+      "title": "Prints the current version",
+      "status": "PASSED",
+      "fields": {"Observed": "1.2.3"},
+      "evidence": ["E01"]
+    }]
+  }],
+  "evidence": {"E01": {"description": "app version: 1.2.3", "fields": {}}},
+  "boundaries": []
+}
+```
+
 The renderer escapes input, embeds each screenshot once at its first reference, computes scenario counts, checks IDs and statuses, and rejects missing, empty, escaping, or unreferenced artifacts. It cannot determine whether evidence proves assertions, whether fields are complete, or whether the verdict is correct. Reconcile those against the working plan and check the report under `reporting.md`.

@@ -32,7 +32,7 @@ Record observations and evidence references in the renderer input shape as execu
 
 Keep one file per capture under `evidence/`, using distinct descriptive filenames. Link shared captures directly to the same file without moving or copying it. Refer to shared inline observations by their scenario and a description. IDs need not match earlier runs.
 
-Capture to the final path when supported. Without further user approval, move or copy selected disposable artifacts created by this run into the package; copy user-supplied evidence and files of unknown provenance, preserving their originals. Use captures as taken for the local report without a sensitive-data inspection or redaction pass. Leave unrelated temporary files alone. Preserve earlier evidence when an already-permitted repeat supplies a later observation.
+Capture directly under `<report-dir>/evidence/` when the browser tool can write there. Otherwise stage captures in the browser tool's writable artifact directory (`browser-automation.md`) with names prefixed by the PR number and run ID, then batch-copy only this run's selected captures to `evidence/`. Verify the packaged files are nonempty before referencing them. Without further user approval, move or copy selected disposable artifacts created by this run into the package; copy user-supplied evidence and files of unknown provenance, preserving their originals. Use captures as taken for the local report without a sensitive-data inspection or redaction pass. Leave unrelated temporary files alone. Preserve earlier evidence when an already-permitted repeat supplies a later observation.
 
 **Done when:** each saved artifact is mapped to the assertions it supports.
 
