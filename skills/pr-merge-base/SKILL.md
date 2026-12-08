@@ -1,6 +1,6 @@
 ---
 name: pr-merge-base
-description: "Merge the latest master or main branch into a PR branch and resolve conflicts."
+description: "Merge the latest master or main branch into a PR branch, resolve conflicts, and push the result."
 ---
 
 ## Required `<project-root>/docs` reads
@@ -25,13 +25,13 @@ Fetch the chosen source branch from the base repository and record its fetched c
 
 ## 3. Merge and resolve
 
-Prepare `<merge-message>` using the repository's commit convention. Start a non-fast-forward merge of `<source-commit>` into the PR branch with that message and disable automatic committing so even a clean merge stays pending for review and approval. A merge error unrelated to conflicts → stop and report.
+Prepare `<merge-message>` using the repository's commit convention. Run `git merge --no-ff --no-commit -m "<merge-message>" <source-commit>`; even a clean merge stays pending for review and approval, and `--squash` is never an option. A clean merge → Step 4. A merge error unrelated to conflicts → stop and report.
 
 If conflicts exist, anchor `<pr-intent>` at the smallest sufficient scope. A localized mechanical conflict fully explained by both sides → use title, body, and the conflicting hunks. Behavioral or product-shaping conflicts → add ticket briefs (see Ticket Brief) for the issue/card references needed to settle the intent or constraints behind those hunks. For each scope-relevant target PR decision reference returned by a needed brief, reuse loaded feedback or retrieve only that decision and its status context (`git-hosts.md`); unavailable or ambiguous → note the gap. A needed but unusable brief → fall back to title/body plus any verified decision; note the gap.
 
-Investigate each conflict using the merge base, both sides, and the surrounding behavior. Preserve the intent of both changes and judge the PR side against `<pr-intent>`; do not blindly select one side. Resolve and stage each affected path, including deletions and renames. The base removing or replacing behavior `<pr-intent>` assumes is premise drift → a product decision per below, never a silent resolution.
+Investigate each conflict using the merge base, both sides, and the surrounding behavior. Preserve the intent of both changes and judge the PR side against `<pr-intent>`; do not blindly select one side. Resolve and stage each affected path, including deletions and renames. The base removing or replacing behavior `<pr-intent>` assumes is premise drift → a product decision per below, never a silent resolution. No unmerged entries remain → Step 4 with the merge still pending; do not commit or continue it before approval.
 
-If a conflict requires a product decision or cannot be resolved safely, leave the merge pending and ask the user. Only with explicit approval to abort, abort the pending merge and stop without pushing.
+If a conflict requires a product decision or cannot be resolved safely, leave the merge pending and ask the user; apply the answer and finish resolving → Step 4. Only with explicit approval to abort, abort the pending merge and stop without pushing.
 
 ## 4. Verify and approve the batch
 
@@ -45,7 +45,7 @@ Ask once (header `Approval`): "Approve this batch for <pr-url>: finish the pendi
 
 ## 5. Finish and push
 
-On `approved`, re-fetch the PR head first; if it changed since preparation, stop and report. If Step 3 started a merge, confirm `HEAD` is `<aligned-tip>` and `MERGE_HEAD` is `<source-commit>`. Missing or mismatched state → stop and report. Continue the pending merge with the editor disabled for that command so Git accepts the prepared message. Do not create a separate commit. Continuation fails → report and stop without pushing. Before pushing, require exactly two parents in order: `<aligned-tip>`, `<source-commit>`. If Step 2 found the source already in the local tip, push that tip without creating a commit. Push normally to the verified head repository and PR branch, never force-push. Report the merge commit or pre-existing tip and the pushed ref.
+On `approved`, re-fetch the PR head first; if it changed since preparation, stop and report. If Step 3 started a merge, confirm `HEAD` is `<aligned-tip>` and `MERGE_HEAD` is `<source-commit>`. Missing or mismatched state → stop and report. Conclude it with `git -c core.editor=true commit` so Git accepts the prepared `<merge-message>`; that commit is the merge commit; create no other commits. Continuation fails → report and stop without pushing. Before pushing, require `HEAD` to be that merge commit with exactly two parents in order: `<aligned-tip>`, `<source-commit>`; any other shape → stop and report. If Step 2 found the source already in the local tip, push that tip without creating a commit. Push normally to the verified head repository and PR branch, never force-push. Report the merge commit or pre-existing tip and the pushed ref.
 
 ## Ticket Brief
 
