@@ -39,7 +39,7 @@ Classify each `<check>`:
 - `flaky`: transient (network timeout, race, known-flaky test) → rerun per Action Rerun; don't fix code.
 - `infra`: environment/runner (missing secret, service down, quota) → report; rerun only if user confirms.
 - `required-status`: required check missing/pending (e.g. no recent review) → out of scope; report.
-- Premise check: a `code` failure in code the PR doesn't touch, or one showing `<pr-intent>`'s assumed behavior no longer holds → verify against `<base-branch>` and the original request or spec. A pre-existing failure that prevents a requested outcome remains in scope; an unrelated pre-existing or drifted failure → `<not-fixing>` with reason. Don't widen scope silently.
+- Premise check: a `code` failure in code the PR doesn't touch, or one showing `<pr-intent>`'s assumed behavior no longer holds → verify against `<base-branch>` and the original request or spec. A pre-existing failure that prevents a requested outcome remains in scope; an unrelated pre-existing or drifted failure → `<not-fixing>` with reason. Don't widen scope silently. PR scope covers the PR's changed files and hunks, code directly affected by those changes, and everything connected to the issues, cards, or client tickets the PR references; a `code` fix requiring changes outside it → `<not-fixing>` with reason and report it for a user decision, never implement it without explicit direction.
 
 Record `<classification>`; `flaky`/`infra`/`required-status` → `<not-fixing>` with reason. All failures non-`code` → apply Action Rerun when required, then report the summary and stop.
 
