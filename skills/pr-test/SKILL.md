@@ -11,7 +11,7 @@ Use the user's explicit driver choice from this session; otherwise default to `a
 
 Shell-read before testing the PR (reuse session reads): `<project-root>/docs/git-hosts.md`; `<project-root>/docs/testing.md` for project-specific testing requirements · `<project-root>/docs/issue-trackers.md` for linked requirements · `<project-root>/docs/database-tools.md` for database target and data verification · `<project-root>/docs/code-navigation.md` for behavioral-surface analysis or entry-point location · `<project-root>/docs/browser-automation.md` for agent-driven UI execution. If a spec is missing, report the gap and use a documented fallback.
 
-Apply `testing.md` to planning, setup, execution, and evidence: startup, test data, actors, browser/environment constraints, and external-service substitutes. It cannot widen `<behavioral-surface>`, waive browser journeys, or replace safety approvals.
+Apply `testing.md` to planning, setup, execution, and evidence: startup, test data, actors, browser/environment constraints, external-service substitutes, and required browser checks. It cannot widen `<behavioral-surface>`, waive browser journeys, or replace safety approvals.
 
 ## Canon
 
@@ -89,6 +89,8 @@ Select the smallest set of journeys and representative inputs that proves the re
 A user-supplied focus narrows execution when recorded as a boundary; excluded work is out of scope, not deferred. Prioritize by user impact and regression risk. Keep each selected dependency chain complete, with prerequisites before dependent assertions and inside the journey when they belong together. Fixture creation effort alone cannot justify proposing deferral or dropping a selected chain. During planning, scenarios with missing prerequisites stay selected for Step 6 preparation.
 
 Give each scenario an ID, source outcome or surface entry, entry point, prerequisites, observable assertions, planned evidence type for each assertion, and risk for edge/regression/reviewer-finding scenarios. Map each required entry path to a scenario ID and identify it in the source so unexercised paths remain visible. Match fixtures and inputs to assertions: use representative source data, prefer existing records, and compare expected results when asserting content or downstream effects. Delivery or preservation alone does not prove content correctness or unobserved effects; verify distinct in-scope effects separately. Deferred IDs need source and reason; blocked IDs need source, blocker, attempts, known untried alternatives, and unblock path. Out-of-scope permutations need no rows; summarize that boundary once.
+
+Treat a browser journey or browser E2E check that `testing.md` explicitly requires as selected work: map it to a scenario or required path with source, assertions, and evidence like any other plan item.
 
 Every `<expected-outcomes>` entry and `<client-cases>` symptom maps to a selected assertion, evidenced `<requirement-failure>`, or blocked/deferred ID, regardless of the diff. Every `<behavioral-surface>` entry and retained behavioral `<review-findings>` entry maps to a selected assertion, an evidenced `<requirement-failure>` covering it, or a blocked/deferred ID. Findings without observable behavior need no rows; implementation tasks do not add scenario rows.
 
