@@ -14,6 +14,8 @@ When tested code changes, record the next state ID (`T02`, `T03`, ...) with the 
 
 ## Rerun and report
 
+When Step 9 handles a failure during Step 5 before the test plan and authorized report destination are complete, queue journey verification for Steps 6 and 7 after those Step 5 gates finish; keep the failure current until fresh evidence proves the requested outcome.
+
 Reassess affected `<requirement-failure>` entries against the new tested state. If a code-proven failure may be fixed, plan and exercise its required journey under Step 7; retain the failure until fresh evidence proves the requested outcome. Restore minimum prerequisites under Step 6. Rerun affected journeys end to end under Step 7, including failed required paths. Tag fresh evidence with the tested-state ID. Keep earlier results and IDs for independent items; clear no result without fresh execution.
 
 Apply the database restoration rule for already-applied artifacts before handoff. Regenerate the report under [reporting.md](reporting.md) with fresh results and evidence, even if the verdict stands. Check destination safety. On delivery failure, preserve fresh evidence and disclose the blocker. Report verdict, counts, remaining failures or blockers, and absolute report location.
