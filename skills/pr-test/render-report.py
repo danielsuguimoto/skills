@@ -71,15 +71,13 @@ def render(data, root):
     css = template.split("<style>", 1)[1].split("</style>", 1)[0]
     title = text(data["title"])
     scenarios = data["scenarios"]
-    checks = data.get("checks", [])
     evidence = data.get("evidence", {})
-    if not isinstance(scenarios, list) or not isinstance(checks, list) or not isinstance(evidence, dict):
-        raise ValueError("scenarios and checks must be arrays, and evidence must be an object")
+    if not isinstance(scenarios, list) or not isinstance(evidence, dict):
+        raise ValueError("scenarios must be an array and evidence must be an object")
 
     scenario_ids = [identifier(item["id"], r"S[0-9]{2,}") for item in scenarios]
-    check_ids = [identifier(item["id"], r"C[0-9]{2,}") for item in checks]
-    if len(set(scenario_ids)) != len(scenario_ids) or len(set(check_ids)) != len(check_ids):
-        raise ValueError("duplicate scenario or check ID")
+    if len(set(scenario_ids)) != len(scenario_ids):
+        raise ValueError("duplicate scenario ID")
 
     evidence_urls = {}
     paths = set()
@@ -172,17 +170,6 @@ def render(data, root):
             out.append(references(assertion.get("evidence", [])))
             out.append("</div>")
         out.append(references(item.get("evidence", [])))
-        out.append("</section>")
-
-    if checks:
-        out.append('<section id="supporting-checks"><h2>Supporting checks</h2>')
-        for item in checks:
-            cid = item["id"]
-            out.append(f'<div class="check" id="check-{cid.lower()}"><h3>{cid} '
-                       f'{status(item["status"], SCENARIO_STATUSES)}</h3>')
-            out.append(fields(item["fields"]))
-            out.append(references(item.get("evidence", [])))
-            out.append("</div>")
         out.append("</section>")
 
     if used != set(evidence):

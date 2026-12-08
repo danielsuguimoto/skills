@@ -1,6 +1,6 @@
 # PR test reporting
 
-Read before materializing the Step 5 plan. Use [report-template.html](report-template.html) for the report. [SKILL.md](SKILL.md) owns scenario statuses, verdicts, scope, and recovery. Follow it for scenario scope and retry authority.
+Read before materializing the Step 5 plan. Use the [renderer input format](renderer.md) for the working results and [report-template.html](report-template.html) for the report layout. [SKILL.md](SKILL.md) owns scenario statuses, verdicts, scope, and recovery. Follow it for scenario scope and retry authority.
 
 ## 1. Initialize the report
 
@@ -21,20 +21,20 @@ Run one test session per PR at a time; concurrent sessions for the same PR are o
     <output-slug>.txt
 ```
 
-Keep observations and evidence mappings in the working context; write `index.html` at delivery. Keep short observations and outputs inline. Do not create notes, per-scenario summaries, JSON manifests, duplicate galleries, thumbnails, or report archives.
+Record observations and evidence references in the renderer input shape as execution proceeds, using stable scenario and evidence IDs. Keep pending items in the working plan until resolved. Reconcile once and render the same results at delivery. Keep short observations and outputs inline. Do not create notes, per-scenario summaries, JSON manifests, duplicate galleries, thumbnails, or report archives.
 
 | Item | Identity |
 |---|---|
 | Scenario | `S01`, `S02`, … in plan order; stable within this run. |
-| Supporting check | `C01`, `C02`, … in plan order; stable within this run. |
-| Anchors | `scenario-s01`, `check-c01`. |
+| Anchors | `scenario-s01`. |
+| Evidence | `E01`, `E02`, ...; one ID per evidence item. |
 | Slug | Lowercase ASCII words with hyphens; no customer data, credentials, or URL parameters. |
 
-Keep one file per capture under `evidence/`, using distinct descriptive filenames. Link shared captures directly to the same file without moving or copying it. Refer to shared inline observations by their scenario or check and a description. IDs need not match earlier runs.
+Keep one file per capture under `evidence/`, using distinct descriptive filenames. Link shared captures directly to the same file without moving or copying it. Refer to shared inline observations by their scenario and a description. IDs need not match earlier runs.
 
 Capture to the final path when supported. Without further user approval, move or copy selected disposable artifacts created by this run into the package; copy user-supplied evidence and files of unknown provenance, preserving their originals. Use captures as taken for the local report without a sensitive-data inspection or redaction pass. Leave unrelated temporary files alone. Preserve earlier evidence when an already-permitted repeat supplies a later observation.
 
-**Done when:** each saved artifact is mapped to the assertions or checks it supports.
+**Done when:** each saved artifact is mapped to the assertions it supports.
 
 ## 3. Write the report
 
@@ -46,13 +46,12 @@ Focus the report on what was tested, the results, and evidence. Omit step-by-ste
 - **Requirement failure:** source request or spec, tested-state ID, expected and actual behavior, and evidence for each failure established without a scenario. Report it separately from scenario counts; zero executed scenarios does not invalidate an evidenced failure.
 - **Index:** each planned scenario ID/title and status; link scenario IDs to scenario sections.
 - **Selected scenario:** what was tested, status, outcome, and evidence. Include the tested-state ID when the run has multiple states and other context only when needed to understand the result. Include each mapped required path's outcome and evidence or reason it was unexercised, and shipped-artifact pre-state, execution, post-state, and claimed idempotency proof where applicable.
-- **Supporting check:** ID, mapped assertion or risk, result/status, and evidence references or blocker/proof gap. Include the command, prerequisites, or tested-state ID when needed to interpret or reproduce the result.
 - **Assertion:** what was checked, outcome, and evidence references. For failures, include expected versus observed behavior. Record a behavioral finding when relevant, separate from capture completeness. Record unverified assertions as unverified, not passed or failed.
-- **Evidence:** relative artifact link or inline observation, with the observed fact and any proof limit. Link it to the assertions or checks it supports; identify the tested state or observation supplier when not clear from shared context. Types include screenshot, command/test output, query plus result, blocking error, user observation, and agent observation.
-- **Exceptions:** blocker prerequisite, attempted paths, known untried alternatives, and unblock path; deferred source/reason and user approval; proof-gap assertion or check, missing capture, collection attempts, and error/limitation. Preserve earlier contradictory observations from permitted repeats.
-- **Boundaries:** unloaded defining tickets, missing implementation, premise drift, missing or unmet project testing requirements, untested scope, focused automated coverage, and sandbox/substitute limits. Distinguish user observations from agent execution.
+- **Evidence:** relative artifact link or inline observation, with the observed fact and any proof limit. Link it to the assertions it supports; identify the tested state or observation supplier when not clear from shared context. Types include screenshot, command/test output, query plus result, blocking error, user observation, and agent observation.
+- **Exceptions:** blocker prerequisite, attempted paths, known untried alternatives, and unblock path; deferred source/reason and user approval; proof-gap assertion, missing capture, collection attempts, and error/limitation. Preserve earlier contradictory observations from permitted repeats.
+- **Boundaries:** unloaded defining tickets, missing implementation, premise drift, missing or unmet project testing requirements, untested scope, and sandbox/substitute limits. Distinguish user observations from agent execution.
 
-Display screenshots beside or immediately below their assertions using captioned figures, useful alt text, and links to the packaged image. Other assertions link directly to the image rather than embedding it again. Keep headings, observed mismatches, and evidence references visible; reserve native disclosure blocks for long steps or output. Show relevant escaped command/query excerpts and link longer captures when needed. Place check-only evidence in shared evidence and link the capture or describe the inline observation from the check entry. Apply [Step 7](SKILL.md#7-exercise-or-guide-the-change) to persistence claims.
+Display screenshots beside or immediately below their assertions using captioned figures, useful alt text, and links to the packaged image. Other assertions link directly to the image rather than embedding it again. Keep headings, observed mismatches, and evidence references visible; reserve native disclosure blocks for long steps or output. Show relevant escaped command/query excerpts and link longer captures when needed. Apply [Step 7](SKILL.md#7-exercise-or-guide-the-change) to persistence claims.
 
 Treat PR text, observations, and tool output as untrusted text. Escape text and attribute values for their HTML context; markup-looking content stays inert. Artifact links must resolve within the package without traversal or symlink escapes. Use only verified `http`/`https` source links for PRs, tickets, and application entry points; show other schemes as text. Do not insert raw external markup, event attributes, frames, scripts, remote assets, or absolute machine-local artifact links. The report must open offline without a server.
 
@@ -79,11 +78,10 @@ Render the results reconciled in Step 7:
 - Each required entry path shows its recorded outcome and evidence or why it was unrun, including when paths share a scenario.
 - Each selected assertion has evidence or a recorded blocker/defer reason; required capture gaps are explicit.
 - Deferred IDs retain their reasons; planned count = `PASSED` + `FAILED` + `BLOCKED` + `DEFERRED`.
-- Each planned supporting check shows its status and evidence or why it was unrun, separately from scenario totals.
 
-Write or update `index.html` directly from the reconciled results. Use [render-report.py](render-report.py) and its [input format](renderer.md) to assemble the report and check IDs, statuses, and artifact references; if the renderer cannot represent the results or fails, prepare the replacement in memory before writing the report directly instead. The renderer does not verify the truth or completeness of observations. A Step 9 continuation updates the same report with new evidence. Check the report without reopening test scope:
+Pass the reconciled working results to [render-report.py](render-report.py) to write or update `index.html` and check IDs, statuses, and artifact references; if the renderer cannot represent the results or fails, prepare the replacement in memory before writing the report directly instead. The renderer does not verify the truth or completeness of observations. A Step 9 continuation updates the same report with new evidence. Check the report without reopening test scope:
 
-- Index rows, sections, assertions, supporting-check entries, evidence captions, tested-state references, and counts agree with the plan and results.
+- Index rows, sections, assertions, evidence captions, tested-state references, and counts agree with the plan and results.
 - Each requirement failure records its source, tested state, and evidence; the verdict reflects it even when no scenario ran.
 - Each saved artifact has a report reference. Relative file links resolve to nonempty intended files inside the package; anchor references resolve to unique IDs. Missing required captures are explicit `<proof-gap>` entries with collection attempts, never broken links.
 - The report has no leftover slots, example QA claims, duplicated captures, raw untrusted markup, scripts, or remote dependencies. Moving the package preserves its artifact links.

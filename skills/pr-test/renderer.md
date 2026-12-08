@@ -8,9 +8,8 @@ The input is one JSON object:
 - `run`: object of display labels to nonempty text values, including the run metadata required by `reporting.md`.
 - `scenarios`: array of objects with `id` (`S01`, etc.), `title`, `status`, and `fields` (display labels to text). Include required paths and relevant details in `fields` under `reporting.md`. Status is `PASSED`, `FAILED`, `BLOCKED`, or `DEFERRED`.
 - A scenario may have `assertions`, each with `title`, `status`, `fields`, and `evidence` (array of evidence IDs). Include the outcome and any finding or proof gap in `fields`; include expected versus observed behavior for failures. Assertion status may also be `UNVERIFIED`, `PROOF GAP`, or `INCOMPLETE`. Scenario-level `evidence` may link evidence not attached to an assertion.
-- `checks`: optional array of objects with `id` (`C01`, etc.), `status`, `fields`, and `evidence` IDs. Include the supporting check's required details in `fields`.
 - `requirement_failures`: optional array of objects with `fields` and `evidence` IDs. Include source, tested state, expected and actual behavior, and evidence.
-- `evidence`: object keyed by IDs such as `E01`. Each value has a `description` and a `fields` object for details needed under `reporting.md`; shared context need not be repeated. Optional `path` is a nonempty file relative to the report directory. For screenshots, set `image` to `true` and supply descriptive `alt` text. Each artifact uses one ID; reference it wherever it proves an assertion or check.
+- `evidence`: object keyed by IDs such as `E01`. Each value has a `description` and a `fields` object for details needed under `reporting.md`; shared context need not be repeated. Optional `path` is a nonempty file relative to the report directory. For screenshots, set `image` to `true` and supply descriptive `alt` text. Each artifact uses one ID; reference it wherever it proves an assertion.
 - `boundaries`: array of nonempty text entries.
 
 Any field value may instead be `{"text": "<label>", "url": "<verified-http-or-https-url>"}` to link a source. Other field values are plain text.
