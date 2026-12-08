@@ -1,8 +1,8 @@
 # Conditional parallel execution
 
-Read before parallelizing Step 7. Parallel execution is the default for agent-driven independent scenarios; serial execution remains the default for user-driven runs and doubtful independence.
+Read before parallelizing Step 7. Keep user-driven and dependent journeys serial.
 
-Parallel execution is agent-driven only and requires a suitable subagent profile. Decide before running any scenario. Use it whenever at least two selected scenarios are independent and the harness's delegation gates permit dispatch; keep serial for dependencies, shared mutable writes, doubtful independence, or when those gates do not permit fan-out.
+Run agent-driven batches concurrently only when at least two batches are independent, a suitable profile is available, the harness permits dispatch, and expected time savings exceed isolation and handoff costs. Decide before execution. Keep journeys using the same actor, fixtures, or mutable state in one batch; keep their dependency order. Doubtful independence stays serial.
 
 Independent means:
 
@@ -10,4 +10,4 @@ Independent means:
 - Assertions only on owned data, never unfiltered global views, counts, or queues.
 - No shared mutable writes: shipped-artifact execution, feature-flag changes, or global configuration updates.
 
-Shared infrastructure is not a barrier: one database, server, or browser process qualifies. Doubtful independence stays serial. Parallel workers do not write shared fixtures. Remove or quarantine a failed fixture stream's partial records before other streams proceed. Each parallel browser scenario uses a separate context or profile for its dedicated actor because tabs in one context share cookies and storage.
+Shared infrastructure is not a barrier: one database, server, or browser process qualifies. Doubtful independence stays serial. Parallel workers do not write shared fixtures. Remove or quarantine a failed fixture stream's partial records before other streams proceed. Use a separate browser context or profile per actor in each concurrent batch. Reuse it for compatible journeys in that batch; tabs in one context share cookies and storage.
