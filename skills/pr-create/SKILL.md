@@ -30,17 +30,26 @@ Base branch → `<base>`; explicit auto-create ticket → `<ticket-mode>` = `aut
 
 Uncommitted changes outside `<excluded>` → STOP (report + list files). A staged `<excluded>` path → STOP (staged work escapes the exclusion). On base branch → STOP (suggest `git checkout -b <feature-name>`). No changes → STOP ("Nothing to include in a PR.").
 
-### 4. Summarize Changes
+### 4. Sync with Base
+
+The base can advance while implementation runs. `git merge-base --is-ancestor <base-tip> HEAD` → up to date, skip to Step 5. Otherwise merge `<base-tip>` into `<current-branch>` before summarizing and publishing so the PR does not open on a stale base.
+
+- Forwarded `<published-head>`/`<push-target>`: the merge moves HEAD past the caller's verified commit, so `pr-create` completes that publication. Before merging, require the destination ref's remote tip to equal `<published-head>`; mismatch → STOP and report. After a clean merge, push HEAD to that exact destination — fast-forward only, the pre-merge tip is an ancestor; rejected → STOP and report — then set `<published-head>` to the new HEAD so Step 8 verifies the synced tip.
+- A merge/rebase already in progress → STOP and preserve.
+- `git merge --no-ff --no-edit --no-overwrite-ignore <base-tip>` → clean → continue. Conflicts → resolve within the branch's scope, preserving both sides' intent; a conflict needing a product decision → `git merge --abort`, STOP and report the paths. Other merge errors → STOP and report. Never `--squash`.
+- After a merge, recompute `<changes>` as the three-dot diff `<remote-base>...HEAD`; empty → STOP ("Nothing to include in a PR."). Steps 5–7 use the refreshed `<changes>`.
+
+### 5. Summarize Changes
 
 `<change-summary>` forwarded → reuse verbatim, skip re-analysis. Otherwise derive from commits ahead of `<remote-base>`: review messages, group into 2-4 themes, summarize what and why (not how) → `<change-summary>`.
 
-### 5. Load PR Template
+### 6. Load PR Template
 
 Do not compose `<pr-body>` until this gate completes.
 
-Probe all repo PR-template locations once. Keep the selected template verbatim in `<pr-template>`; set it to `none` only when the completed probe finds none. Step 6 fills it.
+Probe all repo PR-template locations once. Keep the selected template verbatim in `<pr-template>`; set it to `none` only when the completed probe finds none. Step 7 fills it.
 
-### 6. Generate Metadata + Prepare Ticket Reference
+### 7. Generate Metadata + Prepare Ticket Reference
 
 Generate missing `<pr-title>`, `<issue-summary>`, `<pr-body>`, and (when `auto`) `<ticket-title>`/`<ticket-body>` from `<resolved-base>`, `<ticket-mode>`, `<ticket-url>` (when `provided`), `<additional-context>`, `<pr-template>`. A caller-supplied `<pr-title>` is binding.
 
@@ -53,14 +62,6 @@ Generated `<pr-title>`: `<prefix>: <message>`, lowercase, under 50 chars. Prefix
 Otherwise: `provided` → use it; `skip` → `SKIPPED`.
 
 **Compose `<pr-body>` from `<pr-template>`:** ≠ `none` → template verbatim as skeleton; fill placeholders/sections (`## Ticket`, `## Description`, `## Checklist`) from `<changes>` + `<ticket-url>` + `<issue-summary>`; preserve structure, headings, and reviewer checkboxes. Do not use the Step-9 hardcoded body. `<issue-summary>` must appear in the body: merge into the template's description section, else append a `## Issue` section as the sole permitted structure change. `none` → the Step-9 default structure.
-
-### 7. Sync with Base
-
-The base can advance while implementation runs. `git merge-base --is-ancestor <base-tip> HEAD` → already up to date, continue. Otherwise merge `<base-tip>` into `<current-branch>` before publishing so the PR does not open on a stale base.
-
-- Forwarded `<published-head>`/`<push-target>` pins HEAD → STOP and report the publication evidence as stale; the caller must re-verify after a sync.
-- A merge/rebase already in progress, or uncommitted `<excluded>` paths the merge could touch → STOP and preserve.
-- `git merge --no-ff --no-edit <base-tip>` → clean → continue. Conflicts → resolve within the branch's scope, preserving both sides' intent; a conflict needing a product decision → `git merge --abort`, STOP and report the paths. Never `--squash`.
 
 ### 8. Push Branch
 
@@ -86,7 +87,7 @@ Use `<pr-title>` + `<pr-body>` (already reflects `<pr-template>`). Body when `<p
 ## Checklist
 <checklist-items>
 ```
-- `<pr-template>` ≠ `none` → the filled template from Step 6. No attribution lines. Preserve markdown newlines (single-line strings render `\n` literally).
+- `<pr-template>` ≠ `none` → the filled template from Step 7. No attribution lines. Preserve markdown newlines (single-line strings render `\n` literally).
 - `<first-publish>` ≠ `yes` → check for an existing open PR before creating; use it only when its base and head repository/ref pairs exactly match the create inputs. `<first-publish>` = `yes` → skip that lookup because the verified absent remote tip proves none existed before publication.
 - No reusable PR → create via git host create PR (title, body, base, head, assignee `@me`). CLI fallback: pass `<pr-title>`, `<resolved-base>`, `<pr-head>`, assignee `@me`, and `<pr-body>` inline with shell quoting that preserves its contents.
 - An already-exists response means a race; look up the PR matching those same base/head pairs through git host view PR or the spec CLI fallback (fields=`url,number`).
