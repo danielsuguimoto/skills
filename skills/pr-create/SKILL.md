@@ -13,9 +13,9 @@ Use the interactive question tool for user-facing questions when available.
 
 MCP tools take business-level inputs (title, body, base, head), not CLI flags. All git host ops per `git-hosts.md` (detect branch+default base, check uncommitted, fetch base+diff, push, create issue, create/view PR, auth). Ticket comments via issue tracker update-ticket (`issue-trackers.md`).
 
-As a subskill, the caller owns change scanning and branch selection. Forwarded publication evidence means the caller also owns publication; otherwise `pr-create` owns the Step-7 push. `pr-create` always owns PR readiness, metadata, creation, and ticket linking.
+As a subskill, the caller owns change scanning and branch selection. Forwarded publication evidence means the caller also owns publication; otherwise `pr-create` owns the Step-8 push. `pr-create` always owns PR readiness, metadata, creation, and ticket linking.
 
-An explicit PR or shipping request, or caller-forwarded authorization naming PR creation, authorizes the normal branch push and PR creation. A verified ticket selected within an authorization scope naming ticket linking authorizes posting the PR link there as part of Step 9; create a ticket only in the explicitly selected `auto` mode. Do not ask again for these covered actions. Honor safety gates and tool-enforced permissions.
+An explicit PR or shipping request, or caller-forwarded authorization naming PR creation, authorizes the normal branch push and PR creation. A verified ticket selected within an authorization scope naming ticket linking authorizes posting the PR link there as part of Step 10; create a ticket only in the explicitly selected `auto` mode. Do not ask again for these covered actions. Honor safety gates and tool-enforced permissions.
 
 ### 1. Interpret Arguments
 
@@ -24,7 +24,7 @@ Base branch → `<base>`; explicit auto-create ticket → `<ticket-mode>` = `aut
 ### 2. Load & Analyze Changes
 
 - **Context.** `git branch --show-current` → `<current-branch>` (`git-hosts.md`). No `<base>` → detect default base per spec fallback. `<resolved-base>` = user `<base>` or detected default (strip `origin/`). Use `<remote-base>` = `origin/<resolved-base>` for all comparisons; the local base is often stale.
-- **Changes.** Rescan worktree and index, listing individual untracked files; fetch `<resolved-base>` from `origin`. Diff against `<remote-base>` with **three-dot syntax** (`...`) to exclude base-branch-only changes: ahead log, `git diff --stat`, `git diff` → `<changes>`.
+- **Changes.** Rescan worktree and index, listing individual untracked files; fetch `<resolved-base>` from `origin` and record its tip → `<base-tip>`. Diff against `<remote-base>` with **three-dot syntax** (`...`) to exclude base-branch-only changes: ahead log, `git diff --stat`, `git diff` → `<changes>`.
 
 ### 3. Check Blockers
 
@@ -52,9 +52,17 @@ Generated `<pr-title>`: `<prefix>: <message>`, lowercase, under 50 chars. Prefix
 
 Otherwise: `provided` → use it; `skip` → `SKIPPED`.
 
-**Compose `<pr-body>` from `<pr-template>`:** ≠ `none` → template verbatim as skeleton; fill placeholders/sections (`## Ticket`, `## Description`, `## Checklist`) from `<changes>` + `<ticket-url>` + `<issue-summary>`; preserve structure, headings, and reviewer checkboxes. Do not use the Step-8 hardcoded body. `<issue-summary>` must appear in the body: merge into the template's description section, else append a `## Issue` section as the sole permitted structure change. `none` → the Step-8 default structure.
+**Compose `<pr-body>` from `<pr-template>`:** ≠ `none` → template verbatim as skeleton; fill placeholders/sections (`## Ticket`, `## Description`, `## Checklist`) from `<changes>` + `<ticket-url>` + `<issue-summary>`; preserve structure, headings, and reviewer checkboxes. Do not use the Step-9 hardcoded body. `<issue-summary>` must appear in the body: merge into the template's description section, else append a `## Issue` section as the sole permitted structure change. `none` → the Step-9 default structure.
 
-### 7. Push Branch
+### 7. Sync with Base
+
+The base can advance while implementation runs. `git merge-base --is-ancestor <base-tip> HEAD` → already up to date, continue. Otherwise merge `<base-tip>` into `<current-branch>` before publishing so the PR does not open on a stale base.
+
+- Forwarded `<published-head>`/`<push-target>` pins HEAD → STOP and report the publication evidence as stale; the caller must re-verify after a sync.
+- A merge/rebase already in progress, or uncommitted `<excluded>` paths the merge could touch → STOP and preserve.
+- `git merge --no-ff --no-edit <base-tip>` → clean → continue. Conflicts → resolve within the branch's scope, preserving both sides' intent; a conflict needing a product decision → `git merge --abort`, STOP and report the paths. Never `--squash`.
+
+### 8. Push Branch
 
 Any forwarded publication input means the caller intends to own publication. That handoff is incomplete without both `<published-head>` and `<push-target>` → stop and report the incomplete handoff. With both present, resolve the destination repository and full branch ref from `<push-target>` → `<pr-head>`; require `<published-head>` to match current HEAD. Verify the destination ref's current remote tip equals HEAD. Both match → skip the redundant push. Any mismatch → stop and report the publication mismatch; never substitute `origin` or another ref for the caller's verified destination.
 
@@ -62,7 +70,7 @@ Without forwarded publication evidence, `<pr-head>` = `<current-branch>`; push w
 
 Report `Push: yes/no` (`no` if skipped or "Everything up-to-date") → `<push-status>`, `<pushed-line>`.
 
-### 8. Create PR
+### 9. Create PR
 
 Use `<pr-title>` + `<pr-body>` (already reflects `<pr-template>`). Body when `<pr-template>` = `none`:
 ```markdown
@@ -85,7 +93,7 @@ Use `<pr-title>` + `<pr-body>` (already reflects `<pr-template>`). Body when `<p
 - URL → `<pr-url>`. Verify the rendered body through the selected PR's number or URL (fields=`body`); re-edit if needed.
 - Output the PR URL, created or existing.
 
-### 9. Link PR in Ticket(s)
+### 10. Link PR in Ticket(s)
 
 Skip when `<link-mode>` = `skip`, or when `<ticket-url>` = `SKIPPED` AND `<pr-body>` references no issues.
 
