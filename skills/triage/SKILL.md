@@ -46,7 +46,7 @@ Delegation follows the same boundary and stop condition: name the unresolved que
 
 **debug:** trace the reported action → failure and locate the divergence from the request's expected behavior → `<investigation-findings>`. Current code establishes actual behavior, not the requested outcome; retain each in-scope customer symptom even when the code behaves differently. Inspect live data, logs, or docs only when a specific unanswered question about the reported behavior requires them. Reproduce or assess impact only as far as needed to distinguish the cause and fix. Investigate necessary security and side effects of the proposed change, not pre-existing adjacent issues. Use sequential thinking when competing causes remain.
 
-The first cause found is usually a consequence, not the root cause. For each `debug` malfunction, after establishing a cause ask why it occurs and trace that hop upstream: repeat until the cause is the earliest point whose correction prevents the reported failure — fixing it removes the failure without requiring the causes below it to change. That earliest cause is the root cause; report it. Stop descending when each hop is proven, when the next hop needs evidence you cannot reach (name it unresolved), or when the remaining cause is environmental or external rather than a defect.
+The first cause found is usually a consequence, not the root cause. For each `debug` malfunction, after establishing a cause ask why it occurs and trace that hop upstream: repeat until the cause is the earliest point whose correction prevents the reported failure — fixing it removes the failure without requiring the causes below it to change. That earliest cause is the root cause; report it. Proving a hop does not end the trace: check whether its cause has another relevant upstream cause, and continue until the last proven cause has none. Stop descending only when evidence establishes the root cause, when the next hop needs evidence you cannot reach (name it unresolved), or when the remaining cause is environmental or external rather than a defect.
 
 ## Conditional: Production Data for Local Reproduction
 
@@ -67,7 +67,7 @@ Use one output shape per ask:
 
 For mixed asks, use the corresponding shape for each. Preserve each source ask and its classification in the synced findings; label proposed remedies as proposals. Include only evidence and decisions needed for the ask and its next action; omit exploratory context, unrelated defects, speculative hardening, and unrequested features. Answer a question even when a separate fix is needed. A discovered defect alone does not turn a question into an implementation request.
 
-Completion: `debug` finishes when the requested outcome is grounded and, for a malfunction, evidence proves the cause and conditions or impact needed to choose the fix; `blocked` finishes when verified facts, missing evidence, and resolver are named. Name an unconfirmed detail only when it changes the next action.
+Completion: `debug` finishes when the requested outcome is grounded and, for a malfunction, evidence proves the root cause and the conditions or impact needed to choose the fix; `blocked` finishes when verified facts, missing evidence, and resolver are named. Name an unconfirmed detail only when it changes the next action.
 
 ## 6. Route
 
