@@ -34,10 +34,11 @@ Uncommitted changes outside `<excluded>` → STOP (report + list files). A stage
 
 The base can advance while implementation runs. `git merge-base --is-ancestor <base-tip> HEAD` → up to date, skip to Step 5. Otherwise merge `<base-tip>` into `<current-branch>` before summarizing and publishing so the PR does not open on a stale base.
 
-- Forwarded `<published-head>`/`<push-target>`: the merge moves HEAD past the caller's verified commit, so `pr-create` completes that publication. Before merging, require the destination ref's remote tip to equal `<published-head>`; mismatch → STOP and report. After a clean merge, push HEAD to that exact destination — fast-forward only, the pre-merge tip is an ancestor; rejected → STOP and report — then set `<published-head>` to the new HEAD so Step 8 verifies the synced tip.
+- Forwarded `<published-head>`/`<push-target>`: the merge moves HEAD past the caller's verified commit, so `pr-create` completes that publication — but only of that verified commit. Before merging, require HEAD and the destination ref's remote tip to both equal `<published-head>`; mismatch → STOP and report.
 - A merge/rebase already in progress → STOP and preserve.
-- `git merge --no-ff --no-edit --no-overwrite-ignore <base-tip>` → clean → continue. Conflicts → resolve within the branch's scope, preserving both sides' intent; a conflict needing a product decision → `git merge --abort`, STOP and report the paths. Other merge errors → STOP and report. Never `--squash`.
-- After a merge, recompute `<changes>` as the three-dot diff `<remote-base>...HEAD`; empty → STOP ("Nothing to include in a PR."). Steps 5–7 use the refreshed `<changes>`.
+- `git merge --no-ff --no-edit --no-overwrite-ignore --no-autostash <base-tip>` → clean → continue. Conflicts → resolve within the branch's scope, preserving both sides' intent; a conflict needing a product decision → `git merge --abort`, STOP and report the paths. Other merge errors → STOP and report. Never `--squash`.
+- After a merge, recompute `<changes>` as the three-dot diff `<remote-base>...HEAD`; empty → STOP ("Nothing to include in a PR.") before any push. Steps 5–7 use the refreshed `<changes>`.
+- Forwarded evidence present → push HEAD to the `<push-target>` destination, fast-forward only (the pre-merge tip is an ancestor); rejected → STOP and report. Set `<published-head>` to the new HEAD so Step 8 verifies the synced tip.
 
 ### 5. Summarize Changes
 
