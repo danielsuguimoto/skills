@@ -73,12 +73,6 @@ If a required agent-driven capture cannot be saved, retry it while the state rem
 
 On an orderly user stop, apply the main workflow's session-ending rule while preserving established failures and observations.
 
-Render the results reconciled in Step 7:
-
-- Each required entry path shows its recorded outcome and evidence or why it was unrun, including when paths share a scenario.
-- Each selected assertion has evidence or a recorded blocker/defer reason; required capture gaps are explicit.
-- Deferred IDs retain their reasons; planned count = `PASSED` + `FAILED` + `BLOCKED` + `DEFERRED`.
-
 Pass the reconciled working results to [render-report.py](render-report.py) to write or update `index.html` and check IDs, statuses, and artifact references; if the renderer cannot represent the results or fails, prepare the replacement in memory before writing the report directly instead. The renderer does not verify the truth or completeness of observations. A Step 9 continuation updates the same report with new evidence. Check the report without reopening test scope:
 
 - Index rows, sections, assertions, evidence captions, tested-state references, and counts agree with the plan and results.
