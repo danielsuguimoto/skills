@@ -9,7 +9,7 @@ Shell-read before fixing failing CI checks (reuse session reads): `<project-root
 
 Fix failing CI checks on a PR: read logs, fix code, push, verify. Tools: git host (`<project-root>/docs/git-hosts.md`). Check source: `gh pr checks` / `gh pr view --json statusCheckRollup`.
 
-Modes: `review` (default) or `auto`; only the literal `auto` argument explicitly supplied by the user skips the Step 10 approval gate, and invocation or caller-forwarded input never does. `<pr-ref>` is the only authoritative source for the target PR; never infer from the current branch.
+Modes: `review` (default) or `auto`; only the literal `auto` argument explicitly supplied by the user skips the Step 10 approval gate, whether supplied directly or forwarded verbatim by a caller. Invocation and caller-generated authorization never skip it. `<pr-ref>` is the only authoritative source for the target PR; never infer from the current branch.
 
 Use the interactive question tool for user-facing questions when available.
 
