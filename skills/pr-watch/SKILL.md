@@ -9,13 +9,13 @@ Shell-read before watching a PR (reuse session reads): `<project-root>/docs/git-
 
 Use the interactive question tool for user-facing questions when available.
 
-Explicitly invoking `pr-watch` authorizes evidence-backed replies and resolutions through `pr-fix` and CI fixes through `pr-fix-ci` within their own validation and publication gates. Commit and push approval still follows those gates unless the user explicitly supplied `auto`.
+Explicitly invoking `pr-watch` authorizes dispatching `pr-fix` for evidence-backed replies and resolutions and `pr-fix-ci` for CI fixes. Commit and push still require each fix skill's own approval gate; only the literal `auto` argument explicitly supplied by the user skips it.
 
 ## 1. Select the PR
 
 Input source: the visible invoking user message or input explicitly forwarded by a caller; "explicit" values come only from that input.
 
-Resolve `<pr-ref>` from the explicit PR number/URL, else the unambiguous PR targeted by the session's current work. Missing or ambiguous → ask; never select an unrelated PR. Record the repository, PR number, URL, and current head. Pass `auto` to fix skills only when the user explicitly supplied `auto`; otherwise use their default approval gates. Verify git host access and that `pr-fix` and `pr-fix-ci` are available; record a missing skill and its installation as a blocker and required action.
+Resolve `<pr-ref>` from the explicit PR number/URL, else the unambiguous PR targeted by the session's current work. Missing or ambiguous → ask; never select an unrelated PR. Record the repository, PR number, URL, and current head. Define the Step-1 authorization forwarded to fix skills: evidence-backed replies and resolutions on the bounded feedback, never commit or push; include `auto` only when the user explicitly supplied the literal `auto` argument, otherwise fix skills run their default approval gates. Verify git host access and that `pr-fix` and `pr-fix-ci` are available; record a missing skill and its installation as a blocker and required action.
 
 ## 2. Observe
 

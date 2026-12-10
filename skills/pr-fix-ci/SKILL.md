@@ -9,7 +9,7 @@ Shell-read before fixing failing CI checks (reuse session reads): `<project-root
 
 Fix failing CI checks on a PR: read logs, fix code, push, verify. Tools: git host (`<project-root>/docs/git-hosts.md`). Check source: `gh pr checks` / `gh pr view --json statusCheckRollup`.
 
-Modes: `review` (default) or `auto`; `auto` skips the Step 10 approval gate. `<pr-ref>` is the only authoritative source for the target PR; never infer from the current branch.
+Modes: `review` (default) or `auto`; only the literal `auto` argument explicitly supplied by the user skips the Step 10 approval gate, and invocation or caller-forwarded input never does. `<pr-ref>` is the only authoritative source for the target PR; never infer from the current branch.
 
 Use the interactive question tool for user-facing questions when available.
 
@@ -17,7 +17,7 @@ Use the interactive question tool for user-facing questions when available.
 
 Input source: the visible invoking user message or input explicitly forwarded by a caller; "explicit" values come only from that input.
 
-`auto` → `<execution-mode>` = `auto`; extra guidance → `<additional-context>`; caller workspace handoff → `<workspace-context>`; otherwise → `review`. Resolve `<pr-ref>` from the explicit PR number/URL, else the unambiguous PR targeted by the session's current work. Missing or ambiguous → ask; never pick an unrelated PR. Load current PR and check state even when the reference came from the session.
+The literal argument `auto` → `<execution-mode>` = `auto`; a general instruction to proceed, fix, or handle the PR is not `auto`; extra guidance → `<additional-context>`; caller workspace handoff → `<workspace-context>`; otherwise → `review`. Resolve `<pr-ref>` from the explicit PR number/URL, else the unambiguous PR targeted by the session's current work. Missing or ambiguous → ask; never pick an unrelated PR. Load current PR and check state even when the reference came from the session.
 
 ### 2. Load PR Context
 Verify git host auth (`git-hosts.md`). `git rev-parse --show-toplevel` → `<repo-path>` (use as `cwd`). View the current PR, including its `statusCheckRollup`, via git host view PR or the spec CLI fallback. Reuse an in-session copy of the same PR's state or check rollup loaded earlier this session when it still covers the needed fields; reload what is missing or changed, including new check results. Extract `<pr-branch>`, `<base-branch>`, `<pr-number>`, `<pr-url>`. `git branch --show-current` → `<current-branch>`.
