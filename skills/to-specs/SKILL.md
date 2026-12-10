@@ -92,7 +92,7 @@ After that check, finalize `<requirement-items>` and allocate unique IDs against
 
 Present the full, concise spec exactly once in chat: `<spec-title>`, `<spec-description>`, `<requirement-items>`. Flag material uncertainty.
 
-**Content approval gate:** ask the user to approve the spec content through the interactive question tool; do not proceed to Step 10 until approved. This one approval authorizes this spec's entire Step 10 batch: create or update the resolved spec ticket, add or supersede any patches comment or attachment, and link it from the source ticket when applicable. Execute those writes without further prompts; honor tool-enforced permissions. A revision request returns to Step 5, reshapes the spec, and presents the revision once through the same gate. Never offer to apply/implement/execute; user asks to implement → decline, point to the implementation workflow.
+**Content approval gate:** ask the user to approve the spec content through the interactive question tool when available, or in chat otherwise; do not proceed to Step 10 until approved. This one approval authorizes this spec's entire Step 10 batch: create or update the resolved spec ticket, add or supersede any patches comment or attachment, and link it from the source ticket when applicable. Execute those writes without further prompts; honor tool-enforced permissions. A revision request returns to Step 5, reshapes the spec, and presents the revision once through the same gate. Never offer to apply/implement/execute; user asks to implement → decline, point to the implementation workflow.
 
 ## 10. Sync Ticket
 
