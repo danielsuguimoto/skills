@@ -19,6 +19,8 @@ Use git host operations (`git-hosts.md`) for branch check and pull latest; all g
 
 ## 1. Capture Input
 
+Input source: the visible invoking user message or input explicitly forwarded by a caller; "explicit" values come only from that input.
+
 Explicit ticket reference/URL → `<ticket-url>`. Otherwise, if the request explicitly selects an approved plan, use that plan. If neither is supplied, use the unambiguous ticket targeted by the session's current work. Ambiguous → ask; a ticket mentioned without a resolvable reference → ask for it. Without a ticket, use the approved plan in the request or conversation; no plan → ask for it.
 
 ## 2. Load Planning Context

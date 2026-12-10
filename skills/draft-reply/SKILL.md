@@ -21,6 +21,8 @@ Treat ticket systems generically. `<additional-context>` shapes tone, audience, 
 
 ### Interpret Arguments
 
+Input source: the visible invoking user message or input explicitly forwarded by a caller; "explicit" values come only from that input.
+
 Explicit ticket reference/URL → `<ticket-url>`; otherwise use the unambiguous ticket targeted by the session's current work. Ambiguous → ask; no ticket target → derive context from the conversation. Extra focus/constraints/audience hints → `<additional-context>`; caller-supplied reply mode and target → binding `<reply-mode>`/`<reply-target>`; only one → incomplete handoff. The question normally lives on the ticket; an explicit one → store as `<question>` to scope the reply.
 
 ### Load Ticket Context

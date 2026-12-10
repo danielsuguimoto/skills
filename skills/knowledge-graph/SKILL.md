@@ -1,8 +1,9 @@
 ---
 name: knowledge-graph
 description: "Build, update, cluster, add sources to, or watch a persistent knowledge graph; query it, trace paths, explain nodes, answer architecture questions, generate wikis/reports, or manage hooks and always-on context."
-argument-hint: "[path|query|subcommand]"
 ---
+
+Input source: the visible invoking user message or input explicitly forwarded by a caller; "explicit" values come only from that input.
 
 Shell-read `<project-root>/docs/knowledge-graphs.md` before a graph operation. If missing, note the gap; do not invent tool interfaces.
 

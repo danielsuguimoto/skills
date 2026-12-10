@@ -22,6 +22,8 @@ Create and switch to a categorized branch. All git/gh operations follow `git-hos
 
 ### 1. Interpret Arguments
 
+Input source: the visible invoking user message or input explicitly forwarded by a caller; "explicit" values come only from that input.
+
 Classify the explicit argument first. A forwarded `<ticket-url>` counts as the ticket argument; a forwarded `<ticket-mode>` = `skip` suppresses session inference and sets `<arg-mode>` = `none`. `<orchestrated-branch-mode>` = `create-or-stop` means the caller owns current-branch reuse. Otherwise, without an explicit argument, use the unambiguous ticket targeted by the session's current work; ambiguous → ask. Classify the result → `<arg-mode>` (`description`|`ticket`|`none`) + `<branch-context>`:
 
 - **Description:** free-form text, not a URL/issue link → use directly as `<branch-context>`.

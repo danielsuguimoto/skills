@@ -13,6 +13,8 @@ Explicitly invoking `pr-watch` authorizes evidence-backed replies and resolution
 
 ## 1. Select the PR
 
+Input source: the visible invoking user message or input explicitly forwarded by a caller; "explicit" values come only from that input.
+
 Resolve `<pr-ref>` from the explicit PR number/URL, else the unambiguous PR targeted by the session's current work. Missing or ambiguous → ask; never select an unrelated PR. Record the repository, PR number, URL, and current head. Pass `auto` to fix skills only when the user explicitly supplied `auto`; otherwise use their default approval gates. Verify git host access and that `pr-fix` and `pr-fix-ci` are available; record a missing skill and its installation as a blocker and required action.
 
 ## 2. Observe
@@ -33,7 +35,7 @@ Before dispatch, a closed or merged PR → stop; report a clean verdict only if 
 - Failing checks → invoke `pr-fix-ci` for `<pr-ref>` with the Step-1 authorization. Preserve its triage, validation, and publication gates.
 - When both exist, handle feedback first. After either skill returns without a stop condition, return to Step 2 before deciding what remains; a push starts a new head's review and check cycle.
 
-Invoke each skill serially. If a required skill is unavailable, an approval is declined, or a fix is blocked or deferred, record the item and reason. Before routing each later pass, record any unchanged feedback or failure that remains after a completed attempt. Skip dispatch for a recorded item until its evidence or blocker changes; route other actionable items normally. If any check is pending, continue observing in Step 4; otherwise stop and report the item and reason. Never treat an unanswered reviewer decision, failed reply or resolution, or unverified fix as clean.
+Invoke each skill serially, forwarding `<pr-ref>` and listed inputs verbatim as explicit input; never rely on harness invocation syntax to carry them. If a required skill is unavailable, an approval is declined, or a fix is blocked or deferred, record the item and reason. Before routing each later pass, record any unchanged feedback or failure that remains after a completed attempt. Skip dispatch for a recorded item until its evidence or blocker changes; route other actionable items normally. If any check is pending, continue observing in Step 4; otherwise stop and report the item and reason. Never treat an unanswered reviewer decision, failed reply or resolution, or unverified fix as clean.
 
 ## 4. Wait or Finish
 

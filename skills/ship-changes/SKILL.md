@@ -23,6 +23,8 @@ All git/gh operations follow `git-hosts.md`. Forward git host tool availability 
 
 ### 1. Interpret Arguments
 
+Input source: the visible invoking user message or input explicitly forwarded by a caller; "explicit" values come only from that input.
+
 Explicit ticket URL/reference → `<ticket-url>` · explicit skip → `<ticket-mode>` = `skip` · wording influencing branch name/commit → `<additional-context>` · base branch → `<base>`. Without an explicit ticket or skip, use the unambiguous ticket targeted by the session's current work; ambiguous → ask; no session ticket → `<ticket-mode>` = `skip`. A selected ticket → `<ticket-mode>` = `provided`; `skip` → `<ticket-url>` empty.
 
 ### 2. Pre-Scan Changes (Shared Context)
@@ -43,7 +45,7 @@ Derive `<branch-category>` from `<change-summary>`: `feature`, `fix`, `refactor`
 
 Use an installed companion for its stage; use a standalone path only for a missing companion. Before publishing, resolve the base host/repository and push remote/repository; ambiguous → ask. Verify authenticated PR creation and lookup access and host support for the head, including cross-fork ownership; unsupported or unavailable → stop. Resolve the full destination ref before publishing.
 
-Forward to subskills:
+Forward to subskills as explicit input, never relying on harness invocation syntax to carry values:
 - `new-branch`: `<additional-context>`, `<current-branch>`, `<uncommitted>`, `<ahead-commits>`, `<change-summary>`, `<branch-category>`, `<ticket-url>`, `<ticket-mode>`, `<ticket-brief-result>`, `<orchestrated-branch-mode>` = `create-or-stop`.
 - `commit-and-push`: `<additional-context>`, `<uncommitted>`, `<ahead-commits>`, `<change-summary>`, `<excluded>`, `<pr-update-mode>` = `defer`.
 - `pr-create`: `<additional-context>`, `<change-summary>`, `<excluded>`, `<ticket-url>`, `<ticket-mode>`, `<ticket-brief-result>`, and `<base>` when defined.

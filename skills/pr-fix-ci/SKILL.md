@@ -14,6 +14,9 @@ Modes: `review` (default) or `auto`; `auto` skips the Step 10 approval gate. `<p
 Use the interactive question tool for user-facing questions when available.
 
 ### 1. Interpret Arguments
+
+Input source: the visible invoking user message or input explicitly forwarded by a caller; "explicit" values come only from that input.
+
 `auto` → `<execution-mode>` = `auto`; extra guidance → `<additional-context>`; caller workspace handoff → `<workspace-context>`; otherwise → `review`. Resolve `<pr-ref>` from the explicit PR number/URL, else the unambiguous PR targeted by the session's current work. Missing or ambiguous → ask; never pick an unrelated PR. Load current PR and check state even when the reference came from the session.
 
 ### 2. Load PR Context

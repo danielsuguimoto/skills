@@ -19,6 +19,8 @@ An explicit PR or shipping request, or caller-forwarded authorization naming PR 
 
 ### 1. Interpret Arguments
 
+Input source: the visible invoking user message or input explicitly forwarded by a caller; "explicit" values come only from that input.
+
 Base branch → `<base>`; explicit auto-create ticket → `<ticket-mode>` = `auto`; explicit ticket URL/reference → `<ticket-url>` + `<ticket-mode>` = `provided`; explicit skip → `<ticket-mode>` = `skip`; guidance/focus areas, caller-supplied purpose, or layer scope → `<additional-context>`; binding caller title → `<pr-title>`; files deliberately left uncommitted → `<excluded>`; caller-suppressed ticket backlinks → `<link-mode>` = `skip`; caller publication evidence → `<published-head>`, `<push-target>`, and `<first-publish>` (`yes`/`no`); no base → detect default in Step 2. Without an explicit ticket choice, retain a forwarded `<ticket-mode>`; otherwise use a forwarded `<ticket-url>` or the unambiguous ticket targeted by the session's current work as `provided`. Ambiguous → ask; no session ticket → `<ticket-mode>` = `skip`. `skip` → `<ticket-url>` = `SKIPPED`; `auto` → `<ticket-url>` empty until a ticket is created.
 
 ### 2. Load & Analyze Changes

@@ -13,6 +13,8 @@ Use the interactive question tool for user-facing questions when available.
 
 ### 1. Identify the PR and Load Project Memory
 
+Input source: the visible invoking user message or input explicitly forwarded by a caller; "explicit" values come only from that input.
+
 Explicit PR URL/number → `<pr-ref>`; extra constraints → `<additional-context>`. Without an explicit reference, use the unambiguous PR targeted by the session's current work; ambiguous → ask. No session target → use the current branch's PR only when it identifies one open PR unambiguously; otherwise ask.
 
 Resolve only the identity fields needed to establish the target and project through `git-hosts.md`: PR URL/number/repository, state, base/head repositories, and branches. Do not load the changed-file list or diff yet. Closed/merged PR or ambiguous target → report and stop.
@@ -69,7 +71,7 @@ Reuse the agreed plan as authorization for its named reversible conversion steps
 
 Use the approved project workflow through `git-hosts.md`; prepare an isolated workspace through `using-workspaces` when needed, preserving unrelated work. Save recoverable refs to the original commits. Reuse clean commit boundaries where they match the plan; otherwise split mixed commits by hunk into new branches, preserving authorship and the original behavior. Keep the original PR and discussion on the agreed layer when possible.
 
-Fetch and record the agreed trunk's head commit; create the bottom layer at that commit and each higher layer from the preceding layer's head. Use `pr-create` for new PRs, forwarding the plan's PR-creation authorization, each agreed base as `<base>`, its binding title as `<pr-title>`, and its purpose and layer scope as `<additional-context>`. Forward ticket selection only for layers the agreed plan assigns those references; otherwise forward `<ticket-mode>` = `skip`. Forward `<link-mode>` = `skip` unless the plan explicitly approves posting PR backlinks to those tickets. When native support was agreed, register/link the chain with the supported stack operation; branch targeting alone does not register a native GitHub stack. If native support proves unavailable, disclose ordinary-chain maintenance and CI differences and obtain agreement to that changed plan before proceeding.
+Fetch and record the agreed trunk's head commit; create the bottom layer at that commit and each higher layer from the preceding layer's head. Use `pr-create` for new PRs, forwarding as explicit input the plan's PR-creation authorization, each agreed base as `<base>`, its binding title as `<pr-title>`, and its purpose and layer scope as `<additional-context>`. Forward ticket selection only for layers the agreed plan assigns those references; otherwise forward `<ticket-mode>` = `skip`. Forward `<link-mode>` = `skip` unless the plan explicitly approves posting PR backlinks to those tickets. When native support was agreed, register/link the chain with the supported stack operation; branch targeting alone does not register a native GitHub stack. If native support proves unavailable, disclose ordinary-chain maintenance and CI differences and obtain agreement to that changed plan before proceeding.
 
 Follow the approved plan for existing PR metadata and base changes. Rewrite or force-push an existing branch, close a superseded PR, or delete a branch only when the user explicitly approved that named action; use an expected-head lease for any approved force-push. Never overwrite concurrent updates. Do not merge, enable auto-merge, or deploy as part of conversion.
 

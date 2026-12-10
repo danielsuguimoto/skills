@@ -17,6 +17,8 @@ Shell-read before investigating the ticket (reuse session reads): `<project-root
 
 ## 1. Interpret Arguments
 
+Input source: the visible invoking user message or input explicitly forwarded by a caller; "explicit" values come only from that input.
+
 Explicit ticket reference/URL → `<ticket-url>`; otherwise use the unambiguous ticket targeted by the session's current work. Ambiguous → ask; no ticket target → derive context from the conversation. Extra focus/constraints → `<additional-context>`. An explicit question overrides or refines the ticket question → `<question>`.
 
 ## 2. Load Ticket Context
