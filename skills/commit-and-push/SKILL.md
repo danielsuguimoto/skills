@@ -23,6 +23,8 @@ An explicit commit-and-push request authorizes staging, committing, pushing, and
 
 ### 1. Interpret Arguments
 
+Input source: the visible invoking user message or input explicitly forwarded by a caller; "explicit" values come only from that input.
+
 - Wording influencing commit message → `<additional-context>`
 - Files to leave out (forwarded by an orchestrator or named by the user) → `<excluded>`
 - `<pr-update-mode>` = `defer` when an orchestrator owns PR metadata for this publication

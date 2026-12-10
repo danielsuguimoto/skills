@@ -13,6 +13,8 @@ Use the interactive question tool for user-facing questions when available.
 
 ## 1. Parse the Invocation
 
+Input source: the visible invoking user message or input explicitly forwarded by a caller; "explicit" values come only from that input.
+
 Everything after `new-workspace` is downstream input:
 
 - **Work request:** skill invocation (`/implement <card>`), named skill + args, or explicit task ("fix the logout bug") → `<downstream>`.
@@ -60,7 +62,7 @@ Run `using-workspaces` Step 2 (project setup) inside the verified workspace, the
 All downstream work happens inside the workspace:
 
 - Resolve `<project-root>` to the workspace root for code, tests, and commands. The `<project-root>/docs` specs may exist only in the source checkout.
-- Report the workspace path once, then run `<downstream>` as if invoked directly inside it, forwarding `<workspace-context>`: absolute path, resolved base, target reference, PR branch/head, head remote, and checkout result when present, project setup completion, and which docs specs are retained in context. Downstream may reuse those facts only where its own freshness rules accept caller evidence; state-dependent checks still verify current state. Load and follow that skill in full, including its required reads. Run work only when the invocation named it; the workspace existing is the deliverable otherwise.
+- Report the workspace path once, then run `<downstream>` inside it. For a skill invocation, separate its identifier from its arguments and forward only the arguments verbatim as explicit input; for a plain task, forward the task verbatim. Never rely on harness invocation syntax to carry arguments. Forward `<workspace-context>`: absolute path, resolved base, target reference, PR branch/head, head remote, and checkout result when present, project setup completion, and which docs specs are retained in context. Downstream may reuse those facts only where its own freshness rules accept caller evidence; state-dependent checks still verify current state. Load and follow that skill in full, including its required reads. Run work only when the invocation named it; the workspace existing is the deliverable otherwise.
 
 ## Edge Cases
 

@@ -34,6 +34,8 @@ Apply `testing.md` to planning, setup, execution, and evidence: startup, test da
 
 ### 1. Interpret Arguments
 
+Input source: the visible invoking user message or input explicitly forwarded by a caller; "explicit" values come only from that input.
+
 Explicit PR number/URL → `<pr-ref>`; focus areas or constraints → `<additional-context>`. Without an explicit reference, use the unambiguous PR targeted by the session's current work; ambiguous → ask. No session target → use the current branch's open PR (`git-hosts.md`) when unambiguous; otherwise ask.
 
 ### 2. Load PR Context

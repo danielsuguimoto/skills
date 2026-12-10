@@ -28,6 +28,8 @@ Shell-read before turning the request into a spec (reuse session reads): `<proje
 
 ## 1. Interpret Arguments
 
+Input source: the visible invoking user message or input explicitly forwarded by a caller; "explicit" values come only from that input.
+
 Explicit ticket reference/URL → `<ticket-url>`; any other input → `<request>`; extra focus/constraints → `<additional-context>`. A written `<request>` is authoritative; skip session inference. Without a ticket or `<request>`, use the unambiguous ticket targeted by the session's current work; ambiguous → ask. Without a ticket or arguments → use the ticket list tool to discover unresolved assigned tickets first, then fall back to `<request>` from the conversation.
 
 ## 2. Load Planning Context

@@ -13,6 +13,8 @@ Use the interactive question tool for user-facing questions when available.
 
 ### 1. Interpret Arguments
 
+Input source: the visible invoking user message or input explicitly forwarded by a caller; "explicit" values come only from that input.
+
 Explicit PR number/URL → `<pr-ref>`; extra guidance → `<additional-context>`. Without an explicit reference, use the unambiguous PR targeted by the session's current work; ambiguous → ask. No session target → use the most recently merged PR on the current branch (git host list PRs, merged state); unavailable or ambiguous → ask.
 
 ### 2. Load PR Context
@@ -52,7 +54,7 @@ Skip an already closed/completed/done `<spec-tickets>` entry as `already done`. 
 
 ### 7. Draft Resolution Replies
 
-Per `<customer-tickets>` entry in neither `<drifted-tickets>` nor `<unverified-tickets>`, invoke `draft-reply` with the ticket URL, `<reply-mode>` = `resolution`, `<reply-target>` = the customer request the PR resolves, and `<additional-context>` carrying:
+Per `<customer-tickets>` entry in neither `<drifted-tickets>` nor `<unverified-tickets>`, invoke `draft-reply`, forwarding as explicit input the ticket URL, `<reply-mode>` = `resolution`, `<reply-target>` = the customer request the PR resolves, and `<additional-context>` carrying:
 
 - The evidenced fix shipped: merged in `<pr-url>`, now deployed; describe the requested outcomes the evidence supports without overstating resolution.
 - What the issue was: plain-language explanation from `<pr-summary>` + the thread. Include **only when nobody explained it to the customer before** (check comments first); describe symptom → cause → fix at their level, no root-cause jargon.

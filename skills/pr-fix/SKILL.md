@@ -12,6 +12,9 @@ Use the interactive question tool for user-facing questions when available.
 Explicitly invoking `pr-fix`, or caller-forwarded authorization for the selected feedback, authorizes evidence-backed replies to that feedback and resolution of fully addressed threads, including comment-only and resolution-only batches. Execute those required posts without a separate posting prompt once their validation requirements pass; honor tool-enforced permissions. Commit and push publication follows Step 9.
 
 ### 1. Interpret Arguments
+
+Input source: the visible invoking user message or input explicitly forwarded by a caller; "explicit" values come only from that input.
+
 `auto` → `<execution-mode>` = `auto`; extra guidance → `<additional-context>`; caller-supplied feedback boundary → `<feedback-boundary>`; caller workspace handoff → `<workspace-context>`; otherwise → `review`. Resolve `<pr-ref>` from the explicit PR number/URL, else the unambiguous PR targeted by the session's current work. Missing or ambiguous → ask; never pick an unrelated PR. Load current PR state even when its reference came from the session.
 
 ### 2. Load PR Context

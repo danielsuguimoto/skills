@@ -19,7 +19,9 @@ Act on the request only. Propagating applied adjustments to detected affected ar
 
 ## Quick Reference
 
-- Input: `$ARGUMENTS` = user adjustment request (free-form prose, possibly multi-point), parsed directly.
+Input source: the visible invoking user message or input explicitly forwarded by a caller; "explicit" values come only from that input.
+
+- Input: `<adjustment-input>` = user adjustment request (free-form prose, possibly multi-point); session context, open files, and pending todos never supply it.
 
 ## Grilling Discipline
 
@@ -27,7 +29,7 @@ Use `grill-with-codebase` only for unresolved decisions that code and the reques
 
 ### 1. Capture the Request
 
-Read `$ARGUMENTS` → `<adjust-raw>`. Empty or only a question → STOP, ask for concrete adjustments.
+Read `<adjustment-input>` → `<adjust-raw>`. Empty, missing, or only a question → STOP, ask for concrete adjustments. Reference expansions supply only their visible content; missing material details → ask.
 
 ### 2. Grill: Clarify the Request
 
@@ -38,7 +40,7 @@ Resolve these from the request and code. Ask only about material unknowns:
 - **Scope:** explicitly out of scope; existing behavior that must not change.
 - **Priority:** multi-point → which matters most; recommend ordering.
 - **Conflict check:** compare the requested outcome with current behavior and relevant invariants, patterns, or decisions. Existing code describes current behavior, not a reason to discard the requested change. Surface material conflicts and resolve trade-offs the request does not settle.
-- **Spec check:** a spec card reachable (ticket ref in `$ARGUMENTS`/conversation, or linked from the loaded ticket) → load it unless the session already holds its body, full current comment thread, checklists, and patch attachments, including confirmation when optional artifacts are absent. After reuse or loading, exclude patches superseded by a later revision, including notices without replacements. A request point contradicting a spec item or a locked `Solution` decision → **divergence**: show the spec line vs. the request, ask whether the spec should change. Record each as `<spec-divergence>` (`confirmed`/`declined`); additions the spec simply doesn't cover aren't divergences.
+- **Spec check:** a spec card reachable (ticket ref in `<adjustment-input>`/conversation, or linked from the loaded ticket) → load it unless the session already holds its body, full current comment thread, checklists, and patch attachments, including confirmation when optional artifacts are absent. After reuse or loading, exclude patches superseded by a later revision, including notices without replacements. A request point contradicting a spec item or a locked `Solution` decision → **divergence**: show the spec line vs. the request, ask whether the spec should change. Record each as `<spec-divergence>` (`confirmed`/`declined`); additions the spec simply doesn't cover aren't divergences.
 
 Store as `<request-context>`. Intent still undefined after one round → stop and list unknowns; do not act speculatively.
 
