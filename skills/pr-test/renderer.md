@@ -4,9 +4,9 @@ Use `render-report.py` from this skill directory with Python 3.9 or later. Pass 
 
 The input is one JSON object:
 
-- `title`, `pr_url`, and `verdict`: PR title, verified HTTP(S) URL, and `PASSED`, `FAILED`, or `INCOMPLETE`.
+- `title`, `pr_url`, and `verdict`: PR title, verified HTTP(S) URL, and `PASSED`, `FAILED`, or `BLOCKED`.
 - `run`: object of display labels to nonempty text values, including the run metadata required by `reporting.md`.
-- `scenarios`: array of objects with `id` (`S01`, etc.), `title`, `status`, and `fields` (display labels to text). Include required paths and relevant details in `fields` under `reporting.md`. Status is `PASSED`, `FAILED`, `BLOCKED`, or `DEFERRED`.
+- `scenarios`: array of objects with `id` (`S01`, etc.), `title`, `status`, and `fields` (display labels to text). Include required paths and relevant details in `fields` under `reporting.md`. Status is `PASSED`, `FAILED`, `BLOCKED`, or `DEFERRED`. `BLOCKED` scenarios require `fields` keys `Missing prerequisite`, `Attempts / alternatives`, and `Unblock path`; `DEFERRED` scenarios require `Source`, `Reason`, and `User approval`.
 - A scenario may have `assertions`, each with `title`, `status`, `fields`, and `evidence` (array of evidence IDs). Include the outcome and any finding or proof gap in `fields`; include expected versus observed behavior for failures. Assertion status may also be `UNVERIFIED`, `PROOF GAP`, or `INCOMPLETE`. Scenario-level `evidence` may link evidence not attached to an assertion.
 - `requirement_failures`: optional array of objects with `fields` and `evidence` IDs. Include source, tested state, expected and actual behavior, and evidence.
 - `evidence`: object keyed by IDs such as `E01`. Each value has a `description` and a `fields` object for details needed under `reporting.md`; shared context need not be repeated. Optional `path` is a nonempty file relative to the report directory. For screenshots, set `image` to `true` and supply descriptive `alt` text. Each artifact uses one ID; reference it wherever it proves an assertion.
