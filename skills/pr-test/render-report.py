@@ -11,6 +11,10 @@ from urllib.parse import quote, urlsplit
 
 SCENARIO_STATUSES = {"PASSED", "FAILED", "BLOCKED", "DEFERRED"}
 FINDING_STATUSES = SCENARIO_STATUSES | {"UNVERIFIED", "PROOF GAP", "INCOMPLETE"}
+REQUIRED_SCENARIO_FIELDS = {
+    "BLOCKED": {"Missing prerequisite", "Attempts / alternatives", "Unblock path"},
+    "DEFERRED": {"Source", "Reason", "User approval"},
+}
 
 
 def text(value):
@@ -79,6 +83,16 @@ def render(data, root):
     if len(set(scenario_ids)) != len(scenario_ids):
         raise ValueError("duplicate scenario ID")
 
+    for item in scenarios:
+        scenario_fields = item.get("fields")
+        required = REQUIRED_SCENARIO_FIELDS.get(item.get("status"), set())
+        if required and isinstance(scenario_fields, dict):
+            missing = required - scenario_fields.keys()
+            if missing:
+                raise ValueError(
+                    f"scenario {item.get('id')}: {item.get('status')} requires fields {sorted(missing)}"
+                )
+
     evidence_urls = {}
     paths = set()
     for key, item in evidence.items():
@@ -132,7 +146,7 @@ def render(data, root):
         f"<title>{title}: PR test report</title><style>{css}</style></head><body><main class=\"page\">",
         f"<header><h1>PR test report: {source_link(data['pr_url'], data['title'])}</h1>",
         fields(data["run"]),
-        f"<p>Verdict: {status(data['verdict'], {'PASSED', 'FAILED', 'INCOMPLETE'})}</p>",
+        f"<p>Verdict: {status(data['verdict'], {'PASSED', 'FAILED', 'BLOCKED'})}</p>",
     ]
     counts = {value: sum(item["status"] == value for item in scenarios) for value in SCENARIO_STATUSES}
     out.append(

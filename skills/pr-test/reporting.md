@@ -9,6 +9,8 @@ Run one test session per PR at a time; concurrent sessions for the same PR are o
 - Verify the resolved destination is ignored and contains no tracked files. If not ignored, add one narrow repository-local exclusion under the skill's local test authorization without asking. Resolve the actual local exclusion file through repository tooling, preserve existing entries, and leave tracked `.gitignore` untouched. If repository ignore rules override the exclusion, choose another safe project-local PR-specific destination and add its narrow local exclusion if needed. Verify the effective ignore result and record the actual `<report-dir>`. Resolve tracked content, symlink escapes, and path conflicts before writing; leave parent directories and other runs untouched.
 - Keep one report writer; parallel test actions return observations to it. Once the destination is safe and authorized, use it for evidence. Declined permission or unresolved safety pauses testing.
 
+Verify `<pr-state-file>` (defined in [SKILL.md](SKILL.md) Step 2) is ignored under the same check as `<report-dir>`; it sits beside `runs/`. A missing or unreadable file means a full run.
+
 **Done when:** an authorized, ignored destination is ready to receive evidence.
 
 ## 2. Organize evidence
@@ -38,17 +40,17 @@ Capture directly under `<report-dir>/evidence/` when the browser tool can write 
 
 ## 3. Write the report
 
-Read [report-template.html](report-template.html) once before writing `index.html`. Reproduce its header metadata, scenario index, per-scenario sections with assertions and evidence, and boundaries. Repeat marked blocks as needed and omit inapplicable optional blocks. Keep displayed status text and its lowercase, hyphenated `data-status` value in sync, and embed each screenshot once. Marker attributes (`data-template`, `data-optional`) and `<template>` elements are guides only; do not emit them in `index.html`. Use the same scenario structure for selected and deferred entries; a deferred entry needs only its ID, source, deferral reason, and user approval. Include each required path and why it was unexercised. Retain already recorded observations if a selected scenario later becomes deferred.
+When writing `index.html` directly, read [report-template.html](report-template.html) once first and reproduce its header metadata, scenario index, per-scenario sections with assertions and evidence, and boundaries. Repeat marked blocks as needed and omit inapplicable optional blocks. Keep displayed status text and its lowercase, hyphenated `data-status` value in sync, and embed each screenshot once. Marker attributes (`data-template`, `data-optional`) and `<template>` elements are guides only; do not emit them in `index.html`. Use the same scenario structure for selected and deferred entries; a deferred entry needs only its ID, source, deferral reason, and user approval. Include each required path and why it was unexercised. Retain already recorded observations if a selected scenario later becomes deferred.
 
 Focus the report on what was tested, the results, and evidence. Omit step-by-step instructions; include conditions, actions, or commands only when needed to understand a result. Use facts already in context and record shared context once rather than repeating it per scenario or capture:
 
 - **Run:** PR identity/link, branch and tested-state ledger, driver, environment/entry point, verdict, and scenario counts. Record each state entry (`T01`, `T02`, …) with its tested commit SHA (the local fix commit when one exists) and any uncommitted changes. Mixed or local tested states are proof boundaries, not verdict blockers.
 - **Requirement failure:** source request or spec, tested-state ID, expected and actual behavior, and evidence for each failure established without a scenario. Report it separately from scenario counts; zero executed scenarios does not invalidate an evidenced failure.
 - **Index:** each planned scenario ID/title and status; link scenario IDs to scenario sections.
-- **Selected scenario:** what was tested, status, outcome, and evidence. Include the tested-state ID when the run has multiple states and other context only when needed to understand the result. Include each mapped required path's outcome and evidence or reason it was unexercised, and shipped-artifact pre-state, execution, post-state, and claimed idempotency proof where applicable.
+- **Selected scenario:** what was tested, status, outcome, and evidence. A carried scenario names its prior run and evidence location in `fields`. Include the tested-state ID when the run has multiple states and other context only when needed to understand the result. Include each mapped required path's outcome and evidence or reason it was unexercised, and shipped-artifact pre-state, execution, post-state, and claimed idempotency proof where applicable.
 - **Assertion:** what was checked, outcome, and evidence references. For failures, include expected versus observed behavior. Record a behavioral finding when relevant, separate from capture completeness. Record unverified assertions as unverified, not passed or failed.
 - **Evidence:** relative artifact link or inline observation, with the observed fact and any proof limit. Link it to the assertions it supports; identify the tested state or observation supplier when not clear from shared context. Types include screenshot, command/test output, query plus result, blocking error, user observation, and agent observation.
-- **Exceptions:** blocker prerequisite, attempted paths, known untried alternatives, and unblock path; deferred source/reason and user approval; proof-gap assertion, missing capture, collection attempts, and error/limitation. Preserve earlier contradictory observations from permitted repeats.
+- **Exceptions:** `BLOCKED` scenarios carry `Missing prerequisite`, `Attempts / alternatives`, and `Unblock path` fields; `DEFERRED` scenarios carry `Source`, `Reason`, and `User approval`; proof-gap assertion, missing capture, collection attempts, and error/limitation. Preserve earlier contradictory observations from permitted repeats.
 - **Boundaries:** unloaded defining tickets, missing implementation, premise drift, missing or unmet project testing requirements, untested scope, and sandbox/substitute limits. Distinguish user observations from agent execution.
 
 Display screenshots beside or immediately below their assertions using captioned figures, useful alt text, and links to the packaged image. Other assertions link directly to the image rather than embedding it again. Keep headings, observed mismatches, and evidence references visible; reserve native disclosure blocks for long steps or output. Show relevant escaped command/query excerpts and link longer captures when needed. Apply [Step 7](SKILL.md#7-exercise-or-guide-the-change) to persistence claims.
@@ -82,6 +84,8 @@ Pass the reconciled working results to [render-report.py](render-report.py) to w
 - Findings and boundaries match what the evidence proves, including provenance, missing captures, and unresolved scope.
 
 Fix report errors directly using the reconciled results; never make claims the evidence does not support. If a report error cannot be fixed, preserve the captures and disclose the delivery blocker.
+
+Write `<pr-state-file>` per [SKILL.md](SKILL.md) Step 2 so the next invocation can carry unaffected `PASSED` scenarios.
 
 A finished run can still have an incomplete or failed verdict. Return the Step 8 chat handoff; keep details in the report, never in a PR comment.
 

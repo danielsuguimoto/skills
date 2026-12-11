@@ -10,7 +10,7 @@ At handoff, if `<previous-branch>` is the tested branch, leave fix changes in pl
 
 ## Record tested state
 
-When tested code changes, record the next state ID (`T02`, `T03`, ...) with the actual tested commit SHA (including a locally committed fix), uncommitted changes, and modified files. Set `<tested-state>` to that ID; retain it when tested code is unchanged. A local working tree is valid without commit, push, or PR-head update.
+When tested code changes, record the next state ID (`T02`, `T03`, ...) with the actual tested commit SHA (including a locally committed fix), uncommitted changes, and modified files. Set `<tested-state>` to that ID; retain it when tested code is unchanged. A local working tree is valid without commit, push, or PR-head update. When a fix already retested as uncommitted changes is committed without content changes, record the new commit SHA as the tested state without rerunning; when the commit adds untested content, record it and retest the affected scenarios below.
 
 ## Recover and preserve evidence
 
